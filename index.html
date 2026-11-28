@@ -312,7 +312,6 @@ html[data-theme=dark] .rtg{border-left-color:rgba(255,255,255,.7)}
 .hmenu{z-index:70}
 .greet{padding-right:48px}
 @media(min-width:780px){.grid2.one{grid-template-columns:1fr}}
-.hmenu button .ndot.inl{margin-left:auto;flex:none}
 .stwrap{display:flex;align-items:center;gap:10px}
 #tab-dash .stwrap .chart-box{flex:0 0 108px;width:108px;height:108px!important}
 .stwrap .stlg{flex:1;min-width:0;margin-top:0;gap:5px;grid-template-columns:minmax(0,1fr)}
@@ -529,7 +528,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Password</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-as</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-au</div>
         </div>
       </div>
     </div>
@@ -1580,7 +1579,6 @@ const colorOf = (s, i) => COLORS[s] || FALLBACK[(i || 0) % FALLBACK.length];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const localISO = d => { d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
 const todayStr = () => localISO(new Date());
-const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return localISO(d); };
 const fmtDate = s => s ? s.split('-').reverse().join('/') : '-';
 const initials = n => String(n).trim().split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase() || '?';
 const avColor = n => AVC[[...String(n)].reduce((a, c) => a + c.charCodeAt(0), 0) % AVC.length];
@@ -2158,11 +2156,6 @@ function drawCharts(r) {
   Chart.defaults.color = themeNow() === 'dark' ? '#97a6bd' : '#64748b';
   const leg = {position: 'bottom', labels: {boxWidth: 10, usePointStyle: true}};
   fwPaint(r);
-  if (false) charts.sales = new Chart($('chSales'), {
-    type: 'bar',
-    data: { labels: r.sales, datasets: r.statuses.map((st, i) => ({label: stL(st), data: r.sales.map(s => r.matrix[s][st]), backgroundColor: colorOf(st, i), borderRadius: 4})) },
-    options: { responsive: true, maintainAspectRatio: false, scales: {x: {stacked: true, grid: {display: false}}, y: {stacked: true, beginAtZero: true, ticks: {precision: 0}, grid: {color: gridC()}}}, plugins: {legend: leg} }
-  });
   charts.status = new Chart($('chStatus'), {
     type: 'doughnut',
     data: { labels: r.statuses.map(stL), datasets: [{data: r.statuses.map(s => r.byStatus[s]), backgroundColor: r.statuses.map(colorOf), borderWidth: 3, borderColor: '#fff'}] },
