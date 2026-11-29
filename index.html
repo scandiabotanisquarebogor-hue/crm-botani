@@ -528,7 +528,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Password</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-ay</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-az</div>
         </div>
       </div>
     </div>
@@ -1455,7 +1455,7 @@ const EN = {
  "Target": "Target",
  "Walk In": "Walk In",
  "Follow Up = nilai transaksi aplikasi ÷ 1,11. Walk In = selisih dari Pencapaian.": "Follow Up = app transaction value ÷ 1.11. Walk In = difference from Achievement.",
- "Follow Up {0} • Walk In {1}": "Follow Up {0} • Walk In {1}",
+ "Follow Up {0} • Walk In {1} • Target {2}": "Follow Up {0} • Walk In {1} • Target {2}",
  "potensi penjualan": "sales potential",
  "Capaian vs potensi penjualan": "Achievement vs sales potential",
  "Nilai prospek baru bulan ini": "New prospect value this month",
@@ -1990,13 +1990,13 @@ function paintRace(r) {
   rows.sort((a, b) => b.total - a.total || (b.cl || 0) - (a.cl || 0) || (b.tot || 0) - (a.tot || 0));
   const tgtMax = Math.max(1, ...rows.map(x => x.target)), ax = Math.max(tgtMax, ...rows.map(x => x.total)) * 1.08;
   const seg = (v, c) => { const w = v / ax * 100; return `<i class="${c}" style="width:${w}%">${w >= 15 ? 'Rp ' + rpc(v) : ''}</i>`; };
-  $('raceLg').innerHTML = `<span><i class="fu"></i>Follow Up</span><span><i class="wi"></i>Walk In</span><span class="tg">┆ ${tx('Target')} ${rp(tgtMax)}</span><div class="rnote">${tx('Follow Up = nilai transaksi aplikasi ÷ 1,11. Walk In = selisih dari Pencapaian.')}</div>`;
+  $('raceLg').innerHTML = `<span><i class="fu"></i>Follow Up</span><span><i class="wi"></i>Walk In</span><span class="tg">┆ ${tx('Target')}</span><div class="rnote">${tx('Follow Up = nilai transaksi aplikasi ÷ 1,11. Walk In = selisih dari Pencapaian.')}</div>`;
   $('leader').innerHTML = rows.length ? rows.map((x, k) =>
     `<div class="lb"><div class="medal ${k < 3 ? 'm' + (k + 1) : ''}">${k < 3 ? ic('crown', 15) : k + 1}</div>
      <div class="info" ${x.past ? '' : `onclick="goSales(${x.idx})"`}><div class="rh"><b>${esc(x.s)}</b><span class="rt">${rp(x.total)}<em>${Math.round(x.pct)}%</em></span></div>
      <div class="rbar"><div class="rtrack">${seg(x.fu, 'fu')}${seg(x.wi, 'wi')}<u class="rtg" style="left:${x.target / ax * 100}%"></u></div>${x.past ? '' : `<button class="iconwa rw" title="${esc(tx('Kirim pengingat ke WA Sales'))}" onclick="event.stopPropagation();remindSales(${x.idx})">${ic('phone-chat', 22)}</button>`}</div>
      ${x.past ? '' : `<small>${tx('{0} customer • {1} closing • {2}', x.tot, x.cl, rp(x.fr))}</small>`}
-     <small class="rsub">${tx('Follow Up {0} • Walk In {1}', rp(x.fu), rp(x.wi))}</small></div></div>`).join('')
+     <small class="rsub">${tx('Follow Up {0} • Walk In {1} • Target {2}', rp(x.fu), rp(x.wi), rp(x.target))}</small></div></div>`).join('')
     : emptyBox('users', 'Isi nama Sales di menu Admin.');
 }
 function renderDash(r) {
