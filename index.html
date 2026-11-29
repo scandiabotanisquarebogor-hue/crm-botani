@@ -264,7 +264,7 @@ html[data-theme=dark] .mini .tap small.tip.tip{background:rgba(220,38,38,.22);co
 .ba .bh b{flex:1;min-width:0}
 .ba .bn{width:22px;height:22px;border-radius:50%;background:#eef2f6;color:var(--muted);font-weight:700;font-size:11.5px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .ba .bn.top{background:#dc2626;color:#fff}
-.ba .bv{font-size:12px;color:var(--muted);white-space:nowrap}.ba .bv em{font-style:normal;font-weight:700;color:var(--ink);margin-left:4px}
+.ba .bv,.bsl .bv{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;justify-content:flex-end;align-items:baseline;font-variant-numeric:tabular-nums}.bv .c1{min-width:80px;text-align:right}.bv .c2{min-width:84px;text-align:right}.bv .c3{min-width:40px;text-align:right}.bv .c4{min-width:34px;text-align:right}.ba .bv em{font-style:normal;font-weight:700;color:var(--ink);margin-left:4px}
 .ba.ro{cursor:default}
 .ba .dl{font-style:normal;font-weight:700;font-size:11px;margin-left:6px}.ba .dl.up{color:#dc2626}.ba .dl.dn{color:#059669}
 .ba .bb{height:8px;border-radius:5px;background:#eef2f6;margin:7px 0 4px;overflow:hidden}.ba .bb i{display:block;height:100%;background:#f87171;border-radius:5px}
@@ -528,7 +528,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Password</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-au</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-av</div>
         </div>
       </div>
     </div>
@@ -1425,7 +1425,8 @@ const EN = {
  "Disetujui oleh (Approved by)": "Approved by",
  "Contoh: Scandia Botani": "Example: Scandia Botani",
  "Nama ini tampil di dalam tanda kurung ( ) pada kolom tanda tangan, di Preview dan PDF. Kosongkan jika tidak memakai kolom tanda tangan.": "This name appears inside the parentheses ( ) of the signature block, in the Preview and PDF. Leave empty to omit the signature block.",
- "Per Sales": "Per Sales",
+ "Per Sales": "By Sales",
+ "Per Alasan": "By Reason",
  "Pemberitahuan": "Notifications",
  "Hari ini: {0} • Terlambat: {1}": "Today: {0} • Overdue: {1}",
  "Deal": "Deals",
@@ -2071,15 +2072,15 @@ function openBatal(keep) {
     const go = (k, s) => isCur ? ` onclick="goBatal('${esc(k || '__none')}','${esc(s)}')"` : '';
     if (BA_V === 'alasan') {
       $('baList').innerHTML = keys.length ? keys.map((k, j) => { const o = d[k], p = Math.round(o.n / tn * 100);
-        return `<div class="ba ${isCur ? '' : 'ro'}"${go(k, '')}><div class="bh"><span class="bn ${j === 0 ? 'top' : ''}">${j + 1}</span><b translate="no">${esc(nm(k))}</b><span class="bv">${tx('{0} customer', o.n)} <em>${p}%</em>${dl(o.n, k)}</span></div>
+        return `<div class="ba ${isCur ? '' : 'ro'}"${go(k, '')}><div class="bh"><span class="bn ${j === 0 ? 'top' : ''}">${j + 1}</span><b translate="no">${esc(nm(k))}</b><span class="bv"><span class="c1">${tx('{0} customer', o.n)}</span><span class="c3"><em>${p}%</em></span><span class="c4">${dl(o.n, k)}</span></span></div>
           <div class="bb"><i style="width:${Math.max(4, o.n / mx * 100)}%"></i></div><small>${tx('Potensi Rp {0}', rpc(o.nilai))}</small></div>`; }).join('')
         : emptyBox('folder', isCur ? 'Belum ada customer Batal bulan ini.' : 'Belum ada data Batal pada arsip bulan ini.');
     } else {
       const bs = D.sales || {}, tot = s => Object.keys(bs[s]).reduce((a, k) => a + bs[s][k].n, 0), val = s => Object.keys(bs[s]).reduce((a, k) => a + bs[s][k].nilai, 0);
       const sl = Object.keys(bs).sort((a, b) => tot(b) - tot(a) || val(b) - val(a));
       $('baList').innerHTML = sl.length ? sl.map(s => { const o = bs[s], n = tot(s), ks = Object.keys(o).sort((a, b) => o[b].n - o[a].n || o[b].nilai - o[a].nilai);
-        return `<div class="bsl"><div class="bh"><b translate="no">${esc(s)}</b><span class="bv">${tx('{0} customer', n)} • Rp ${rpc(val(s))}</span></div>` +
-          ks.map(k => `<div class="ba sub ${isCur ? '' : 'ro'}"${go(k, s)}><div class="bh"><b translate="no">${esc(nm(k))}</b><span class="bv">${o[k].n} <em>${Math.round(o[k].n / n * 100)}%</em></span></div><div class="bb"><i style="width:${Math.max(4, o[k].n / o[ks[0]].n * 100)}%"></i></div></div>`).join('') + '</div>'; }).join('')
+        return `<div class="bsl"><div class="bh"><b translate="no">${esc(s)}</b><span class="bv"><span class="c1">${tx('{0} customer', n)}</span><span class="c2">Rp ${rpc(val(s))}</span></span></div>` +
+          ks.map(k => `<div class="ba sub ${isCur ? '' : 'ro'}"${go(k, s)}><div class="bh"><b translate="no">${esc(nm(k))}</b><span class="bv"><span class="c1">${o[k].n}</span><span class="c2"><em>${Math.round(o[k].n / n * 100)}%</em></span></span></div><div class="bb"><i style="width:${Math.max(4, o[k].n / o[ks[0]].n * 100)}%"></i></div></div>`).join('') + '</div>'; }).join('')
         : emptyBox('folder', isCur ? 'Belum ada customer Batal bulan ini.' : 'Belum ada data Batal pada arsip bulan ini.');
     }
     $('baHint').textContent = !tn ? '' : (isCur ? tx('Ketuk salah satu alasan untuk melihat daftar customer-nya.') : tx('Data dari arsip bulan tersebut.')) + (pv && ptn && BA_V === 'alasan' ? ' ' + tx('▲▼ = selisih dibanding {0}.', monLong(pym)) : '');
