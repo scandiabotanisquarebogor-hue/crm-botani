@@ -528,7 +528,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Password</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-av</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-aw</div>
         </div>
       </div>
     </div>
@@ -907,8 +907,8 @@ const EN = {
  "Capaian vs estimasi": "Achievement vs estimate",
  "Potensi penjualan": "Sales potential",
  "Rata-rata / deal": "Average / deal",
- "Estimasi vs Realisasi per Sales": "Estimate vs Actual per Sales",
- "Estimasi vs Realisasi Tiap Bulan": "Estimate vs Actual per Month",
+ "Estimasi vs Realisasi per Sales": "Estimate vs Actual by Sales",
+ "Estimasi vs Realisasi Tiap Bulan": "Estimate vs Actual by Month",
  "Nilai Prospek Baru Bulan Ini = total perkiraan nilai dari customer yang diinput bulan ini; Pipeline Penjualan = total estimasi customer yang masih diproses (belum Deal/Batal); Batal Transaksi = total estimasi customer berstatus Batal. Angka direset otomatis setiap awal bulan. Data bulan lalu tersimpan di sheet": "New Prospect Value This Month = total expected value of customers entered this month; Sales Pipeline = total estimate of customers still in progress (not yet Closed/Cancelled); Cancelled Deals = total estimate of customers with Cancelled status. Figures reset automatically at the start of every month. Last month's data is saved in the sheet",
  "dan": "and",
  "pada Google Sheets untuk dianalisa.": "in Google Sheets for analysis.",
@@ -1200,7 +1200,7 @@ const EN = {
  "Alasan batal wajib diisi.": "Cancellation reason is required.",
  "Hasil / catatan wajib diisi.": "Result / notes are required.",
  "Customer tidak ditemukan.": "Customer not found.",
- "Izin Google Drive/Docs belum diberikan. Buka Apps Script, jalankan fungsi \"otorisasiIzin\" lalu setujui, kemudian Deploy > Manage deployments > Edit > New version.": "Google Drive/Docs permission has not been granted. Open Apps Script, run the \"otorisasiIzin\" function and approve, then Deploy > Manage deployments > Edit > New version.",
+ "Izin Google Drive/Docs belum diberikan. Buka Apps Script, jalankan fungsi \"otorisasiIzin\" lalu setujui, kemudian Deploy > Manage deployments > Edit > New version.": "Google Drive/Docs permission has not been granted. Open Apps Script, run the \"otorisasiIzin\" function, approve it, then Deploy > Manage deployments > Edit > New version.",
  "Format foto tidak dikenali (gunakan JPG/PNG).": "Photo format not recognized (use JPG/PNG).",
  "Foto terlalu besar (maksimal 3 MB).": "Photo is too large (maximum 3 MB).",
  "Data penawaran kosong.": "Quotation data is empty.",
@@ -1385,7 +1385,7 @@ const EN = {
  "Customer ini bukan milik Anda.": "This customer is not yours.",
  "Username tidak ditemukan.": "Username not found.",
  "Akun admin tidak bisa dihapus.": "The admin account cannot be deleted.",
- "Perbandingan per Sales": "Comparison per Sales",
+ "Perbandingan per Sales": "Comparison by Sales",
  "Bulan Lalu vs Bulan Ini": "Last Month vs This Month",
  "Belum ada data pembanding.": "No comparison data yet.",
  "baru": "new",
@@ -1427,6 +1427,22 @@ const EN = {
  "Nama ini tampil di dalam tanda kurung ( ) pada kolom tanda tangan, di Preview dan PDF. Kosongkan jika tidak memakai kolom tanda tangan.": "This name appears inside the parentheses ( ) of the signature block, in the Preview and PDF. Leave empty to omit the signature block.",
  "Per Sales": "By Sales",
  "Per Alasan": "By Reason",
+ "Tutup": "Close",
+ "Customer Selesai": "Completed Customers",
+ "Aktivitas Follow Up": "Follow-up Activity",
+ "{0} customer • {1} closing • {2}": "{0} customers • {1} deals • {2}",
+ "Akun tidak valid.": "Invalid account.",
+ "Alasan batal wajib dipilih.": "Cancellation reason is required.",
+ "Bulan tidak valid.": "Invalid month.",
+ "Catatan / Remark wajib diisi untuk alasan Lainnya.": "Notes / Remark are required when the reason is Other.",
+ "Estimasi nilai closing wajib diisi.": "Estimated deal value is required.",
+ "Nilai closing wajib diisi.": "Deal value is required.",
+ "Format tanggal closing tidak valid.": "Invalid deal date format.",
+ "Tanggal closing tidak boleh di masa depan.": "Deal date cannot be in the future.",
+ "Tanggal follow up berikutnya harus besok atau setelahnya, agar customer hilang dari Pemberitahuan.": "The next follow-up date must be tomorrow or later so the customer leaves Notifications.",
+ "Status \"Closing\" dan \"Batal\" wajib ada dan namanya tidak boleh diubah.": "The \"Deal\" and \"Cancelled\" statuses are required and cannot be renamed.",
+ "Password admin belum diatur. Tambahkan ADMIN_PASSWORD di Apps Script > Project Settings > Script properties.": "Admin password is not set. Add ADMIN_PASSWORD in Apps Script > Project Settings > Script properties.",
+ "AUTH_EXPIRED: Sesi berakhir. Silakan login lagi.": "Session expired. Please sign in again.",
  "Pemberitahuan": "Notifications",
  "Hari ini: {0} • Terlambat: {1}": "Today: {0} • Overdue: {1}",
  "Deal": "Deals",
@@ -3047,7 +3063,7 @@ function renderAdmin() {
     <h2><i class="hi">${ic('lock', 17)}</i>Akses Sales</h2>
     <div class="arow" style="align-items:center;gap:12px"><div style="flex:1;min-width:0"><b>Buka semua akses untuk Sales</b><div class="sub" style="margin:3px 0 0">${(INIT && INIT.openAccess) ? tx('AKTIF - semua Sales mendapat akses penuh.') : tx('Nonaktif - Sales hanya melihat data miliknya.')}</div></div>
       <label class="sw"><input type="checkbox" id="openAcc" ${(INIT && INIT.openAccess) ? 'checked' : ''} onchange="setOpen(this.checked)"><span></span></label></div>
-    <div class="note" style="margin-top:10px">Jika aktif, semua akun Sales bisa: melihat semua customer & Sales (daftar, database, dashboard, riwayat), menambah/follow up customer Sales lain, memakai tombol Cari Customer di tab Quotation, dan Laporan Mingguan. Menu Admin tetap tertutup untuk Sales.</div>
+    <div class="note" style="margin-top:10px">Jika aktif, semua akun Sales bisa: melihat semua customer & Sales (daftar, database, dashboard, riwayat), menambah/follow up customer Sales lain, memakai tombol Cari Customer di tab Penawaran, dan Laporan Mingguan. Menu Admin tetap tertutup untuk Sales.</div>
   </div>
 
   <div class="card">
