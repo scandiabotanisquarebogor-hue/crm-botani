@@ -122,8 +122,11 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web != null && web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        if (web == null) { super.onBackPressed(); return; }
+        web.evaluateJavascript("(function(){try{return window.crmBack?window.crmBack():false}catch(e){return false}})()", v -> {
+            if ("true".equals(v)) return;
+            if (web.canGoBack()) web.goBack(); else MainActivity.super.onBackPressed();
+        });
     }
 
     /** Dipanggil dari JavaScript untuk menyimpan PDF/Doc ke folder Download lalu membukanya. */
