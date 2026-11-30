@@ -532,7 +532,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Password</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-bf</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-bg</div>
         </div>
       </div>
     </div>
@@ -1626,16 +1626,28 @@ function fmtNum(el) { const d = String(el.value).replace(/\D/g, ''); el.value = 
 let AUTH = {token: null, role: null, name: null};
 try { const a = JSON.parse(localStorage.getItem('crmAuth') || 'null'); if (a && a.token) AUTH = a; } catch (e) {}
 function setAuth(r) {
+  if (!r || r.name !== AUTH.name) cClear();
   AUTH = r ? {token: r.token, role: r.role, name: r.name} : {token: null, role: null, name: null};
   try { r ? localStorage.setItem('crmAuth', JSON.stringify(AUTH)) : localStorage.removeItem('crmAuth'); } catch (e) {}
 }
 const PUB_FN = {loginInfo: 1, login: 1, register: 1};
 const isExp = e => /AUTH_EXPIRED/.test((e && e.message) || String(e || ''));
+function cKey(fn, args) { return 'crmC_' + (AUTH.role || '') + '_' + (AUTH.name || '') + '_' + fn + '_' + JSON.stringify(args || []); }
+function cClear() { try { Object.keys(localStorage).filter(k => k.indexOf('crmC_') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+/** Seperti run(), tapi data tersimpan terakhir langsung ditampilkan (stale=true), lalu diganti data segar dari server (stale=false). */
+function runC(fn, args, ok, fail) {
+  const k = cKey(fn, args); let hit = false;
+  try { const o = JSON.parse(localStorage.getItem(k) || 'null'); if (o && o.d && Date.now() - o.t < 864e5) { hit = true; ok(o.d, true); } } catch (e) {}
+  run(fn, args, d => {
+    try { localStorage.setItem(k, JSON.stringify({t: Date.now(), d: d})); } catch (e) { cClear(); }
+    ok(d, false);
+  }, fail, hit);
+}
 function run(fn, args, ok, fail, quiet) {
   if (!quiet) loading(true);
   try {
     const g = google.script.run
-      .withSuccessHandler(r => { if (!quiet) loading(false); ok && ok(r); })
+      .withSuccessHandler(r => { if (!quiet) loading(false); if (/^(addCustomer|saveFollowUp|adminSaveMaster|adminTutupBulan|adminSetOpenAccess|adminResetUser|changeMyPassword)$/.test(fn)) cClear(); ok && ok(r); })
       .withFailureHandler(e => {
         if (!quiet) loading(false);
         if (isExp(e)) { goLogin(tx('Sesi berakhir. Silakan login lagi.')); return; }
@@ -1728,7 +1740,8 @@ let BOOTED = false;
 function enterApp() {
   $('loginOv').classList.remove('show'); document.body.classList.remove('lg-open');
   BOOTOK = false; applyRole();
-  run('getInitData', [], d => { INIT = d; BOOTOK = true; fillSelects(); show('dash'); });
+  let shown = false;
+  runC('getInitData', [], d => { INIT = d; BOOTOK = true; fillSelects(); if (!shown) { shown = true; show('dash'); } });
 }
 function boot() {
   if (BOOTED) return; BOOTED = true; window.__booted = true;
@@ -1958,7 +1971,7 @@ function laporanWA() {
 
 /* ============ DASHBOARD ============ */
 const emptyBox = (icon, txt) => `<div class="empty"><div class="ei">${ic(icon, 26)}</div>${txt}</div>`;
-function loadDash() { run('getRekap', [], r => { LAST = r; if (INIT && AUTH.role === 'sales' && INIT.openAccess !== r.openAccess) { INIT.openAccess = r.openAccess; applyRole(); } renderDash(r); if (r.overdue.length) beep('warn'); }); loadCmp(); }
+function loadDash() { runC('getRekap', [], (r, stale) => { LAST = r; if (INIT && AUTH.role === 'sales' && INIT.openAccess !== r.openAccess) { INIT.openAccess = r.openAccess; applyRole(); } renderDash(r); if (!stale && r.overdue.length) beep('warn'); }); loadCmp(); }
 let RACE_YM = null, RACE_D = null; const RACE_C = {}, RACE_BUSY = {};
 function raceGet(ym, cb) {
   const c = RACE_C[ym]; if (c && Date.now() - c.t < 300000) { cb(c.d); return; }
@@ -2034,16 +2047,18 @@ function renderDash(r) {
 let EXITING = false;
 function exitAsk() { $('exModal').classList.add('show'); }
 function exitNo() { $('exModal').classList.remove('show'); }
-function exitYes() { EXITING = true; $('exModal').classList.remove('show'); try { history.go(-2); } catch (e) {} setTimeout(() => { try { window.close(); } catch (e) {} }, 350); }
+function exitYes() { EXITING = true; $('exModal').classList.remove('show'); if (window.AndroidApp && AndroidApp.exitApp) { try { AndroidApp.exitApp(); return; } catch (e) {} } try { history.go(-history.length); } catch (e) {} setTimeout(() => { try { window.close(); } catch (e) {} }, 350); }
 (function () {
-  const arm = () => { try { if (!history.state || history.state.crm !== 'guard') history.pushState({ crm: 'guard' }, ''); } catch (e) {} };
-  try { history.replaceState({ crm: 'base' }, ''); arm(); } catch (e) { return; }
-  // Browser mengabaikan entri riwayat tanpa sentuhan pengguna -> pasang ulang saat disentuh
-  ['pointerdown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, arm, { capture: true, passive: true }));
+  let gOk = false;   // apakah entri pengaman terakhir dibuat lewat sentuhan pengguna (kalau tidak, browser bisa melewatinya)
+  const push = g => { try { history.pushState({ crm: 'guard' }, ''); gOk = g; } catch (e) {} };
+  try { history.replaceState({ crm: 'base' }, ''); push(false); } catch (e) { return; }
+  const gesture = () => { if (!gOk) push(true); };
+  ['pointerdown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, gesture, { capture: true, passive: true }));
+  const vis = el => !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
   function handleBack() {
     if (EXITING) return false;
-    const open = [...document.querySelectorAll('.modal.show')].pop();
-    if (open && open.id === 'exModal') { exitNo(); return true; }
+    const open = [...document.querySelectorAll('.modal.show')].filter(vis).pop();
+    if (open && open.id === 'exModal') return true;   // dialog keluar tetap tampil sampai dipilih Ya / Tetap di sini
     if (open) { open.dispatchEvent(new MouseEvent('click')); open.classList.remove('show'); return true; }
     if ($('loginOv').classList.contains('show')) return true;
     if ($('hMenu').classList.contains('show')) { closeMenu(); return true; }
@@ -2052,7 +2067,7 @@ function exitYes() { EXITING = true; $('exModal').classList.remove('show'); try 
     exitAsk(); return true;
   }
   window.crmBack = handleBack;
-  window.addEventListener('popstate', () => { if (EXITING) return; arm(); handleBack(); });
+  window.addEventListener('popstate', () => { if (EXITING) return; if (!history.state || history.state.crm !== 'guard') push(false); handleBack(); });
 })();
 function paintNotif(r) {
   const n = (r.overdue || []).length + (r.dueToday || []).length;
@@ -2213,7 +2228,7 @@ function drawCharts(r) {
 function goSales(i) { $('selSales').value = INIT.sales[i].nama; show('cust'); }
 
 /* ============ LIST CUSTOMER ============ */
-function loadCust() { run('getCustomers', [$('selSales').value || 'ALL'], d => { CUST = d; alKeep = false; renderChips(); renderCust(); }); }
+function loadCust() { runC('getCustomers', [$('selSales').value || 'ALL'], d => { CUST = d; alKeep = false; renderChips(); renderCust(); }); }
 function renderChips() {
   const cnt = {ALL: CUST.length}; INIT.statuses.forEach(s => cnt[s] = CUST.filter(c => c.status === s).length);
   $('chips').innerHTML = ['ALL'].concat(INIT.statuses).map(s =>
