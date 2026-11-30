@@ -532,7 +532,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Password</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-bi</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-bj</div>
         </div>
       </div>
     </div>
@@ -774,6 +774,11 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
   <section id="tab-admin" class="tab"><div id="adminBox"></div></section>
 </main>
 
+<div id="exDone" style="display:none;position:fixed;inset:0;z-index:500;background:#0f172a;color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:28px;text-align:center">
+  <div style="font-size:18px;font-weight:800">Selesai. Tekan tombol Back sekali lagi untuk menutup aplikasi.</div>
+  <div style="font-size:13px;opacity:.75">Atau tekan tombol Home.</div>
+  <button class="btn soft" style="margin-top:6px" onclick="exitBack()">Kembali ke aplikasi</button>
+</div>
 <!-- KONFIRMASI KELUAR -->
 <div class="modal" id="exModal" style="z-index:300;align-items:center;padding:20px" onclick="if(event.target===this)exitNo()">
   <div class="sheet" style="max-width:340px;border-radius:22px;text-align:center;padding:22px 20px 18px">
@@ -1459,6 +1464,12 @@ const EN = {
  "{0} nama dirapikan. Tekan Simpan untuk menerapkan.": "{0} name(s) fixed. Press Save to apply.",
  "Semua nama sudah rapi.": "All names are already tidy.",
  "Pipeline Penjualan": "Sales Pipeline",
+ "Memuat daftar Sales...": "Loading Sales list...",
+ "Memeriksa...": "Checking...",
+ "Tidak dapat terhubung ke server. Periksa sinyal lalu coba lagi.": "Cannot connect to the server. Check your signal and try again.",
+ "Selesai. Tekan tombol Back sekali lagi untuk menutup aplikasi.": "Done. Press the Back button once more to close the app.",
+ "Atau tekan tombol Home.": "Or press the Home button.",
+ "Kembali ke aplikasi": "Back to the app",
  "Penawaran": "Quotation",
  "Pengaturan": "Settings"
 };
@@ -2025,11 +2036,20 @@ function renderDash(r) {
 let EXITING = false;
 function exitAsk() { $('exModal').classList.add('show'); }
 function exitNo() { $('exModal').classList.remove('show'); }
-function exitYes() { EXITING = true; $('exModal').classList.remove('show'); if (window.AndroidApp && AndroidApp.exitApp) { try { AndroidApp.exitApp(); return; } catch (e) {} } try { history.go(-history.length); } catch (e) {} setTimeout(() => { try { window.close(); } catch (e) {} }, 350); }
+function exitYes() {
+  EXITING = true; $('exModal').classList.remove('show');
+  if (window.AndroidApp && AndroidApp.exitApp) { try { AndroidApp.exitApp(); return; } catch (e) {} }
+  const i = (history.state && history.state.i) || 0;
+  if (i > 0) { try { history.go(-i); } catch (e) { exitDone(); } } else exitDone();
+  setTimeout(() => { try { window.close(); } catch (e) {} }, 400);
+  setTimeout(exitDone, 700);
+}
+function exitDone() { if (EXITING) $('exDone').style.display = 'flex'; }
+function exitBack() { EXITING = false; $('exDone').style.display = 'none'; try { history.pushState({ crm: 'guard', i: ((history.state && history.state.i) || 0) + 1 }, ''); } catch (e) {} }
 (function () {
   let gOk = false;   // apakah entri pengaman terakhir dibuat lewat sentuhan pengguna (kalau tidak, browser bisa melewatinya)
-  const push = g => { try { history.pushState({ crm: 'guard' }, ''); gOk = g; } catch (e) {} };
-  try { history.replaceState({ crm: 'base' }, ''); push(false); } catch (e) { return; }
+  const push = g => { try { history.pushState({ crm: 'guard', i: ((history.state && history.state.i) || 0) + 1 }, ''); gOk = g; } catch (e) {} };
+  try { history.replaceState({ crm: 'base', i: 0 }, ''); push(false); } catch (e) { return; }
   const gesture = () => { if (!gOk) push(true); };
   ['pointerdown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, gesture, { capture: true, passive: true }));
   const vis = el => !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
@@ -2045,7 +2065,7 @@ function exitYes() { EXITING = true; $('exModal').classList.remove('show'); if (
     exitAsk(); return true;
   }
   window.crmBack = handleBack;
-  window.addEventListener('popstate', () => { if (EXITING) return; if (!history.state || history.state.crm !== 'guard') push(false); handleBack(); });
+  window.addEventListener('popstate', () => { if (EXITING) { exitDone(); return; } if (!history.state || history.state.crm !== 'guard') push(false); handleBack(); });
 })();
 function paintNotif(r) {
   const n = (r.overdue || []).length + (r.dueToday || []).length;
@@ -3212,7 +3232,7 @@ function goLogin(msg) {
   $('pwOv').classList.remove('show');
   $('loginOv').classList.add('show'); document.body.classList.add('lg-open');
   LG.mode = 'login'; lgPaint();
-  run('loginInfo', [], d => { LG.info = d; lgPaint(); });
+  lgLoad(0);
   if (msg) toast(msg, 'err');
 }
 function lgRole(r) { LG.role = r; if (r === 'admin') LG.mode = 'login'; lgPaint(); beep('tap'); }
@@ -3241,6 +3261,16 @@ function lgEye(id, btn) {
   const el = $(id), on = el.type === 'password'; el.type = on ? 'text' : 'password';
   $('lgPw2').type = $('lgPw').type; btn.textContent = tx(on ? 'Sembunyikan' : 'Tampilkan');
 }
+function lgLoad(n) {
+  if (n === 0) {
+    try { const c = JSON.parse(localStorage.getItem('crmLI') || 'null'); if (c && c.sales) { LG.info = c; lgPaint(); } } catch (e) {}
+    if (!(LG.info && LG.info.sales && LG.info.sales.length)) lgErr('');
+  }
+  const have = !!(LG.info && LG.info.sales && LG.info.sales.length);
+  if (!have) $('lgSub').textContent = tx('Memuat daftar Sales...');
+  run('loginInfo', [], d => { LG.info = d; try { localStorage.setItem('crmLI', JSON.stringify(d)); } catch (e) {} lgPaint(); },
+    () => { if (n < 5) setTimeout(() => { if ($('loginOv').classList.contains('show')) lgLoad(n + 1); }, 2500); else lgErr('Tidak dapat terhubung ke server. Periksa sinyal lalu coba lagi.'); }, true);
+}
 function lgErr(m) { const b = $('lgErr'); if (!b) return; b.classList.remove('show'); if (!m) { b.textContent = ''; return; } void b.offsetWidth; b.textContent = '⚠ ' + t_(m); b.classList.add('show'); }
 function lgSubmit() {
   const adm = LG.role === 'admin', reg = LG.mode === 'daftar' && !adm;
@@ -3251,12 +3281,12 @@ function lgSubmit() {
     if (pw.length < 6) { toast('Password minimal 6 karakter.', 'err'); return; }
     if (pw !== $('lgPw2').value) { toast('Konfirmasi password tidak sama.', 'err'); return; }
   }
-  $('lgBtn').disabled = true; lgErr('');
+  $('lgBtn').disabled = true; lgErr(''); $('lgBtn').textContent = tx('Memeriksa...');
   const done = r => {
     $('lgBtn').disabled = false; ['lgPw', 'lgPw2'].forEach(i => { $(i).value = ''; $(i).type = 'password'; });
     setAuth(r); toast(reg ? 'Akun berhasil dibuat' : 'Login berhasil', 'ok'); enterApp();
   };
-  const fail = e => { $('lgBtn').disabled = false; lgErr((e && e.message) || String(e || 'Login gagal')); try { $('lgPw').value = ''; $('lgPw').focus(); } catch (x) {} if (reg) run('loginInfo', [], d => { LG.info = d; lgPaint(); }, null, true); };
+  const fail = e => { $('lgBtn').disabled = false; lgErr((e && e.message) || String(e || 'Login gagal')); try { $('lgPw').value = ''; $('lgPw').focus(); } catch (x) {} lgPaint(); if (reg) lgLoad(0); };
   reg ? run('register', [user, pw], done, fail) : run('login', [LG.role, user, pw], done, fail);
 }
 function doLogout() { closeMenu(); setAuth(null); goLogin(); toast('Anda sudah keluar', 'ok'); }
