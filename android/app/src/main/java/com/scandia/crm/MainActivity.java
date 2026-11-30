@@ -132,6 +132,9 @@ public class MainActivity extends Activity {
     /** Dipanggil dari JavaScript untuk menyimpan PDF/Doc ke folder Download lalu membukanya. */
     public class Bridge {
         @JavascriptInterface
+        public void exitApp() { runOnUiThread(() -> finish()); }
+
+        @JavascriptInterface
         public void saveFile(final String name, final String mime, final String b64) {
             try {
                 byte[] data = Base64.decode(b64, Base64.DEFAULT);
