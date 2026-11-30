@@ -192,7 +192,7 @@ textarea{min-height:92px;resize:vertical}
 .note.bad{background:#fee2e2;color:#b91c1c}
 .note.info{background:var(--soft);color:var(--accent3)}
 .arow{display:flex;gap:8px;margin-bottom:8px;align-items:center}
-.arow{flex-wrap:wrap}.arow .se{order:5;flex:1 1 100%!important;max-width:none}.arow input{flex:1;min-width:0}.arow .sw{max-width:150px}
+.arow input{flex:1;min-width:0}.arow .sw{max-width:150px}
 .arow2{border:1.5px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;background:#fafcfd}
 .arow2 textarea{min-height:70px;margin-top:8px;font-size:13px}
 .xbtn{border:0;background:#fee2e2;color:#b91c1c;width:42px;height:44px;border-radius:12px;cursor:pointer;flex:none;display:grid;place-items:center}
@@ -532,7 +532,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Password</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-bg</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-bi</div>
         </div>
       </div>
     </div>
@@ -795,15 +795,6 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
 </div>
 
 <!-- ALASAN BATAL TERBANYAK -->
-<div class="modal" id="calModal" onclick="if(event.target===this)calClose()">
-  <div class="sheet">
-    <div class="grab"></div>
-    <h2><svg class="ic" width="20" height="20" style="vertical-align:-3px;margin-right:6px"><use href="#i-calendar"/></svg>Tambah ke Kalender HP</h2>
-    <p class="sub" id="calTxt"></p>
-    <div class="row" style="margin-top:12px"><button class="btn" onclick="calGoogle()">Google Calendar</button><button class="btn soft" onclick="calIcs()">Kalender lain (.ics)</button></div>
-    <div class="row" style="margin-top:8px"><button class="btn soft" onclick="calClose()">Nanti saja</button><button class="btn soft" onclick="calNever()">Jangan tanya lagi</button></div>
-  </div>
-</div>
 <div class="modal" id="baModal" onclick="if(event.target===this)closeBatal()">
   <div class="sheet">
     <div class="grab"></div>
@@ -1431,19 +1422,6 @@ const EN = {
  "Per Sales": "By Sales",
  "Per Alasan": "By Reason",
  "Tutup": "Close",
- "Tambah ke Kalender HP": "Add to Phone Calendar",
- "Kalender lain (.ics)": "Other calendar (.ics)",
- "Nanti saja": "Not now",
- "Jangan tanya lagi": "Don't ask again",
- "Pengingat follow up {0} pada {1} pukul 09.00.": "Follow-up reminder for {0} on {1} at 09:00.",
- "Follow up tersimpan & masuk kalender HP": "Follow-up saved & added to phone calendar",
- "Tombol kalender tetap ada di kartu customer": "The calendar button stays on each customer card",
- "Sinkron Follow Up ke Google Calendar": "Sync Follow Ups to Google Calendar",
- "Tanggal Follow Up Berikutnya otomatis menjadi acara pukul 09.00 di kalender HP Sales (isi Email Google tiap Sales di atas).": "The Next Follow-up date automatically becomes a 09:00 event in each Sales' phone calendar (fill in each Sales' Google Email above).",
- "Email Google (untuk Kalender HP)": "Google Email (for phone calendar)",
- "Izin Kalender belum diberikan. Jalankan fungsi otorisasiIzin di Apps Script, lalu Deploy versi baru.": "Calendar permission not granted. Run the otorisasiIzin function in Apps Script, then deploy a new version.",
- "Terhubung ke kalender: ": "Connected to calendar: ",
- "Format email Sales tidak valid.": "Invalid Sales email format.",
  "Customer Selesai": "Completed Customers",
  "Aktivitas Follow Up": "Follow-up Activity",
  "{0} customer • {1} closing • {2}": "{0} customers • {1} deals • {2}",
@@ -2249,7 +2227,7 @@ function custCard(c, cls, from) {
       ${c.catatan ? `<p translate="no">${ic('note', 13)}${esc(c.catatan)}</p>` : ''}
       <div class="acts"><button class="btn sm" onclick="openFU('${c.id}','${from}')">${ic('check', 14)}${tx('Follow Up')}</button>
       <button class="btn sm wa" onclick="quickWA('${c.id}','${from}')">${ic('phone-chat', 15)}WhatsApp</button>
-      <button class="btn sm soft" title="Telepon" onclick="callCust('${c.id}','${from}')">${ic('phone', 15)}</button>${c.nextFU && c.status !== 'Closing' && c.status !== 'Batal' ? `<button class="btn sm soft" title="${esc(tx('Tambah ke Kalender HP'))}" onclick="calCard('${c.id}','${from}')">${ic('calendar', 15)}</button>` : ''}</div>
+      <button class="btn sm soft" title="Telepon" onclick="callCust('${c.id}','${from}')">${ic('phone', 15)}</button></div>
     </div></div>`;
 }
 function renderCust() {
@@ -2289,12 +2267,11 @@ function submitAdd() {
              sales: $('fSales').value, status: st, nextFU: done ? '' : $('fNext').value, catatan: $('fCatatan').value.trim(), alasan: st === 'Batal' ? $('fAlasan').value : '',
              nilai: st === 'Closing' ? numVal($('fNilai').value) : 0, tglClosing: st === 'Closing' ? $('fTglClose').value : '', prospekId: PS.link ? PS.link.id : ''};
   $('btnAdd').disabled = true;
-  run('addCustomer', [d], rr => {
+  run('addCustomer', [d], () => {
     $('btnAdd').disabled = false; toast('Customer tersimpan', 'ok'); if (PS.link) { PS.link = null; PS.db = null; psBar(); }
     ['fNama','fHp','fProduk','fEst','fCatatan','fNilai','fNext','fTglClose'].forEach(i => $(i).value = '');
     $('fSales').value = AUTH.role === 'sales' ? AUTH.name : ''; $('fSumber').value = ''; $('fStatus').selectedIndex = 0; toggleFields('f'); paintAllSel();
     $('selSales').value = d.sales; show('cust');
-    if (d.nextFU && !['Closing', 'Batal'].includes(d.status) && !(rr && rr.cal) && calAskOn()) calOpen({id: rr && rr.id, nama: d.nama, produk: d.produk, hp: d.hp, sales: d.sales, status: d.status, catatan: d.catatan, nextFU: d.nextFU});
   }, () => $('btnAdd').disabled = false);
 }
 
@@ -2335,33 +2312,6 @@ function foldInit() {
     h.onclick = () => foldToggle(id); c.classList.toggle('fold', !!st[id]); h.setAttribute('aria-expanded', st[id] ? 'false' : 'true'); });
 }
 foldInit();
-let CAL_C = null;
-function calAskOn() { try { return localStorage.getItem('calAsk') !== '0'; } catch (e) { return true; } }
-function calNever() { try { localStorage.setItem('calAsk', '0'); } catch (e) {} calClose(); toast('Tombol kalender tetap ada di kartu customer', 'ok'); }
-function calClose() { $('calModal').classList.remove('show'); }
-function calOpen(c) {
-  if (!c || !c.nextFU) return;
-  CAL_C = c; $('calTxt').textContent = tx('Pengingat follow up {0} pada {1} pukul 09.00.', c.nama, fmtDate(c.nextFU));
-  $('calModal').classList.add('show');
-}
-function calCard(id, from) { const c = findCust(id, from); if (c) calOpen(c); }
-function calEvt(c) {
-  const p = c.nextFU.split('-').map(Number), st = new Date(Date.UTC(p[0], p[1] - 1, p[2], 2, 0)), en = new Date(st.getTime() + 30 * 60000);
-  const z = t => t.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
-  const desc = ['Customer: ' + c.nama, c.hp ? 'WhatsApp: ' + c.hp : '', c.sales ? 'Sales: ' + c.sales : '', c.status ? 'Status: ' + c.status : '', c.catatan ? 'Catatan: ' + c.catatan : ''].filter(Boolean).join('\n');
-  return {title: 'Follow Up: ' + c.nama + (c.produk ? ' - ' + c.produk : ''), desc, s: z(st), e: z(en), z};
-}
-function calGoogle() {
-  const c = CAL_C; if (!c) return; const v = calEvt(c);
-  const u = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(v.title) + '&dates=' + v.s + '/' + v.e + '&details=' + encodeURIComponent(v.desc);
-  calClose(); window.open(u, '_blank');
-}
-function calIcs() {
-  const c = CAL_C; if (!c) return; const v = calEvt(c), q = t => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Scandia CRM//ID', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:' + (c.id || v.s) + '-' + v.s + '@scandia-crm', 'DTSTAMP:' + v.z(new Date()), 'DTSTART:' + v.s, 'DTEND:' + v.e,
-    'SUMMARY:' + q(v.title), 'DESCRIPTION:' + q(v.desc), 'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:Follow Up', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-  calClose(); dlBase64(btoa(unescape(encodeURIComponent(ics))), 'text/calendar', 'follow-up-' + String(c.nama).replace(/[^A-Za-z0-9]+/g, '-') + '.ics');
-}
 function closeModal() { $('modal').classList.remove('show'); }
 function submitFU() {
   if (!curCust) return;
@@ -2380,11 +2330,10 @@ function submitFU() {
   const d = {id: curCust.id, status: st, nextFU: done ? '' : $('mNext').value, channel: $('mChannel').value, catatan: $('mNote').value.trim(), alasan: st === 'Batal' ? $('mAlasan').value : '',
              nilai: st === 'Closing' ? numVal($('mNilai').value) : 0, tglClosing: st === 'Closing' ? $('mTglClose').value : '', estimasi: done ? 0 : numVal($('mEst').value)};
   $('btnFu').disabled = true;
-  run('saveFollowUp', [d], rr => {
+  run('saveFollowUp', [d], () => {
     $('btnFu').disabled = false; closeModal();
     try { const gone = done || (d.nextFU && d.nextFU > todayStr()); if (gone && LAST) { LAST.overdue = LAST.overdue.filter(x => x.id !== d.id); LAST.dueToday = LAST.dueToday.filter(x => x.id !== d.id); renderDash(LAST); } } catch (e) {}
-    toast(st === 'Closing' ? tx('Closing! {0}', d.nilai ? rp(d.nilai) : tx('Selamat!')) : (rr && rr.cal ? tx('Follow up tersimpan & masuk kalender HP') : tx('Follow up tersimpan')), 'ok');
-    if (!done && d.nextFU && !(rr && rr.cal) && calAskOn()) calOpen({id: d.id, nama: curCust.nama, produk: curCust.produk, hp: curCust.hp, sales: curCust.sales, status: st, catatan: d.catatan, nextFU: d.nextFU});
+    toast(st === 'Closing' ? tx('Closing! {0}', d.nilai ? rp(d.nilai) : tx('Selamat!')) : tx('Follow up tersimpan'), 'ok');
     loadCust(); loadDash();
   }, () => $('btnFu').disabled = false);
 }
@@ -3040,11 +2989,19 @@ let ADM = {data: null, users: []};
 function showAdmin() { AUTH.role === 'admin' ? loadAdmin() : show('dash'); }
 function arun(fn, args, ok, fail) { run(fn, [AUTH.token].concat(args || []), ok, fail); }
 function loadAdmin() {
-  arun('adminGetMaster', [], d => { ADM.data = d; arun('adminListUsers', [], u => { ADM.users = u; renderAdmin(); }); });
+  let m = null, u = null;
+  const go = stale => {
+    if (!m || !u) return;
+    const a = document.activeElement;
+    if (!stale && a && a.closest && a.closest('#tab-admin') && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && ADM.data) { ADM.data = m; ADM.users = u; return; }   // jangan timpa isian yang sedang diketik
+    ADM.data = m; ADM.users = u; renderAdmin();
+  };
+  runC('adminGetMaster', [AUTH.token], (d, st) => { m = d; go(st); });
+  runC('adminListUsers', [AUTH.token], (d, st) => { u = d; go(st); });
 }
 
 const fixedSt = n => n === 'Closing' || n === 'Batal';
-const salesRow = s => `<div class="arow" data-old="${esc(s.old || '')}"><input class="sn" placeholder="Nama Sales" value="${esc(s.nama || '')}"><input class="sw" type="tel" placeholder="No WA 08xx" value="${esc(s.wa || '')}"><input class="se" type="email" placeholder="Email Google (untuk Kalender HP)" value="${esc(s.email || '')}"><button class="xbtn" title="Hapus" onclick="this.parentNode.remove()">${ic('trash', 16)}</button></div>`;
+const salesRow = s => `<div class="arow" data-old="${esc(s.old || '')}"><input class="sn" placeholder="Nama Sales" value="${esc(s.nama || '')}"><input class="sw" type="tel" placeholder="No WA 08xx" value="${esc(s.wa || '')}"><button class="xbtn" title="Hapus" onclick="this.parentNode.remove()">${ic('trash', 16)}</button></div>`;
 const stRow = s => `<div class="arow2" data-old="${esc(s.old || '')}"><input class="stn" value="${esc(s.nama)}" ${fixedSt(s.nama) ? 'disabled' : ''}>${fixedSt(s.nama) ? '<span class="badge-lock">dikunci</span>' : ''}<textarea class="stt" placeholder="Template pesan WhatsApp">${esc(s.template)}</textarea></div>`;
 
 /* panel admin berbentuk dropdown: judul diketuk baru isinya terbuka */
@@ -3082,9 +3039,7 @@ function renderAdmin() {
   </div>
   <div class="card">
     <h2><i class="hi">${ic('users', 17)}</i>Sales<small>maks 10</small></h2>
-    <div id="aSales">${d.sales.map(s => salesRow({old: s.nama, nama: s.nama, wa: s.wa, email: s.email})).join('')}</div>
-    <div class="arow" style="align-items:center;gap:12px;margin:2px 0 10px"><div style="flex:1;min-width:0"><b>Sinkron Follow Up ke Google Calendar</b><div class="sub" style="margin:3px 0 0">Tanggal Follow Up Berikutnya otomatis menjadi acara pukul 09.00 di kalender HP Sales (isi Email Google tiap Sales di atas).</div><div class="sub" id="calSt" style="margin:3px 0 0;font-weight:700">${d.calStatus === 'izin' ? 'Izin Kalender belum diberikan. Jalankan fungsi otorisasiIzin di Apps Script, lalu Deploy versi baru.' : (String(d.calStatus || '').indexOf('ok:') === 0 ? 'Terhubung ke kalender: ' + esc(String(d.calStatus).slice(3)) : '')}</div></div>
-      <label class="sw"><input type="checkbox" id="calOn" ${d.calOn ? 'checked' : ''}><span></span></label></div>
+    <div id="aSales">${d.sales.map(s => salesRow({old: s.nama, nama: s.nama, wa: s.wa})).join('')}</div>
     <button class="btn sm soft" onclick="addSalesRow()">${ic('plus', 15)}Tambah Sales</button>
     <button class="btn sm soft" onclick="rapikanNama()">Rapikan huruf nama</button>
     <div class="note info">Mengganti nama Sales ikut memperbarui data customer & riwayat yang sudah ada. Menghapus Sales tidak menghapus datanya.</div>
@@ -3159,11 +3114,11 @@ function addSalesRow() {
   box.insertAdjacentHTML('beforeend', salesRow({}));
 }
 function saveMaster() {
-  const sales = [...document.querySelectorAll('#aSales .arow')].map(r => ({old: r.dataset.old || '', nama: r.querySelector('.sn').value.trim(), wa: r.querySelector('.sw').value.trim(), email: r.querySelector('.se') ? r.querySelector('.se').value.trim() : ''}));
+  const sales = [...document.querySelectorAll('#aSales .arow')].map(r => ({old: r.dataset.old || '', nama: r.querySelector('.sn').value.trim(), wa: r.querySelector('.sw').value.trim()}));
   if (!sales.length) { toast('Minimal 1 Sales', 'err'); return; }
   if (sales.some(s => !s.nama)) { toast('Nama Sales tidak boleh kosong', 'err'); return; }
   const statuses = [...document.querySelectorAll('#aStatus .arow2')].map(r => ({old: r.dataset.old || '', nama: r.querySelector('.stn').value.trim(), template: r.querySelector('.stt').value}));
-  const data = {toko: $('aToko').value, leaderWa: $('aLeader').value, sales, statuses, calOn: !!($('calOn') && $('calOn').checked),
+  const data = {toko: $('aToko').value, leaderWa: $('aLeader').value, sales, statuses,
                 pt: {nama: $('aPtNama').value, npwp: $('aPtNpwp').value, alamat: $('aPtAlamat').value, folderFoto: $('aPtFolder').value},
                 sumber: $('aSumber').value.split('\n').map(s => s.trim()).filter(Boolean)};
   $('btnSaveMaster').disabled = true;
