@@ -459,7 +459,8 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
 .hist div{padding:8px 0;border-bottom:1px solid var(--line)}
 #toast{position:fixed;left:50%;bottom:106px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-size:13px;font-weight:600;opacity:0;transition:.25s;z-index:99;max-width:90%;text-align:center;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#toast.err{background:var(--bad)}#toast.ok{background:var(--accent3)}
+#toast.err{background:#b91c1c;color:#fff}#toast.ok{background:#047857;color:#fff}html[data-theme=dark] #toast{background:#e2e8f0;color:#0f172a}html[data-theme=dark] #toast.err{background:#fecaca;color:#7f1d1d}html[data-theme=dark] #toast.ok{background:#bbf7d0;color:#064e3b}#toast{box-shadow:0 6px 22px rgba(0,0,0,.35)}
+#lgErr{display:none;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#fee2e2;color:#991b1b;font-size:13px;font-weight:700;border:1px solid #fca5a5}#lgErr.show{display:block;animation:lgShake .4s}@keyframes lgShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}html[data-theme=dark] #lgErr{background:#450a0a;color:#fecaca;border-color:#991b1b}
 #loader{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);background-size:200% 100%;animation:ld 1s linear infinite;display:none;z-index:100}
 @keyframes ld{to{background-position:-200% 0}}
 @media(max-width:430px){.logo{height:42px}.brand{gap:8px}.brand .tt{padding-left:8px}.brand h1{font-size:14px}.brand small{font-size:10.5px}.hacts{gap:6px}.hbtn{width:36px;height:36px;border-radius:11px}.lang{height:36px;border-radius:11px}.lang button{min-width:28px;padding:0 5px;font-size:11px}}
@@ -531,7 +532,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Password</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-be</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-bf</div>
         </div>
       </div>
     </div>
@@ -871,6 +872,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
       <label>Password</label>
       <div class="lgpw"><input id="lgPw" type="password" autocomplete="current-password"><button type="button" onclick="lgEye('lgPw',this)">Tampilkan</button></div>
       <div id="lgPw2Box"><label>Ulangi password</label><input id="lgPw2" type="password" autocomplete="new-password"></div>
+      <div id="lgErr" role="alert"></div>
       <button class="btn block" id="lgBtn" type="submit"></button>
     </form>
     <div class="lglink" id="lgSwitch"></div>
@@ -2034,18 +2036,23 @@ function exitAsk() { $('exModal').classList.add('show'); }
 function exitNo() { $('exModal').classList.remove('show'); }
 function exitYes() { EXITING = true; $('exModal').classList.remove('show'); try { history.go(-2); } catch (e) {} setTimeout(() => { try { window.close(); } catch (e) {} }, 350); }
 (function () {
-  try { history.replaceState({ crm: 'base' }, ''); history.pushState({ crm: 'guard' }, ''); } catch (e) { return; }
-  window.addEventListener('popstate', () => {
-    if (EXITING) return;
-    try { history.pushState({ crm: 'guard' }, ''); } catch (e) {}
+  const arm = () => { try { if (!history.state || history.state.crm !== 'guard') history.pushState({ crm: 'guard' }, ''); } catch (e) {} };
+  try { history.replaceState({ crm: 'base' }, ''); arm(); } catch (e) { return; }
+  // Browser mengabaikan entri riwayat tanpa sentuhan pengguna -> pasang ulang saat disentuh
+  ['pointerdown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, arm, { capture: true, passive: true }));
+  function handleBack() {
+    if (EXITING) return false;
     const open = [...document.querySelectorAll('.modal.show')].pop();
-    if (open && open.id === 'exModal') { exitNo(); return; }
-    if (open) { open.dispatchEvent(new MouseEvent('click')); open.classList.remove('show'); return; }
-    if ($('hMenu').classList.contains('show')) { closeMenu(); return; }
+    if (open && open.id === 'exModal') { exitNo(); return true; }
+    if (open) { open.dispatchEvent(new MouseEvent('click')); open.classList.remove('show'); return true; }
+    if ($('loginOv').classList.contains('show')) return true;
+    if ($('hMenu').classList.contains('show')) { closeMenu(); return true; }
     const act = document.querySelector('.tab.active');
-    if (act && act.id !== 'tab-dash') { show('dash'); return; }
-    exitAsk();
-  });
+    if (act && act.id !== 'tab-dash') { show('dash'); return true; }
+    exitAsk(); return true;
+  }
+  window.crmBack = handleBack;
+  window.addEventListener('popstate', () => { if (EXITING) return; arm(); handleBack(); });
 })();
 function paintNotif(r) {
   const n = (r.overdue || []).length + (r.dueToday || []).length;
@@ -3264,6 +3271,7 @@ function lgEye(id, btn) {
   const el = $(id), on = el.type === 'password'; el.type = on ? 'text' : 'password';
   $('lgPw2').type = $('lgPw').type; btn.textContent = tx(on ? 'Sembunyikan' : 'Tampilkan');
 }
+function lgErr(m) { const b = $('lgErr'); if (!b) return; b.classList.remove('show'); if (!m) { b.textContent = ''; return; } void b.offsetWidth; b.textContent = '⚠ ' + t_(m); b.classList.add('show'); }
 function lgSubmit() {
   const adm = LG.role === 'admin', reg = LG.mode === 'daftar' && !adm;
   const user = adm ? 'admin' : $('lgUser').value, pw = $('lgPw').value;
@@ -3273,12 +3281,12 @@ function lgSubmit() {
     if (pw.length < 6) { toast('Password minimal 6 karakter.', 'err'); return; }
     if (pw !== $('lgPw2').value) { toast('Konfirmasi password tidak sama.', 'err'); return; }
   }
-  $('lgBtn').disabled = true;
+  $('lgBtn').disabled = true; lgErr('');
   const done = r => {
     $('lgBtn').disabled = false; ['lgPw', 'lgPw2'].forEach(i => { $(i).value = ''; $(i).type = 'password'; });
     setAuth(r); toast(reg ? 'Akun berhasil dibuat' : 'Login berhasil', 'ok'); enterApp();
   };
-  const fail = () => { $('lgBtn').disabled = false; if (reg) run('loginInfo', [], d => { LG.info = d; lgPaint(); }, null, true); };
+  const fail = e => { $('lgBtn').disabled = false; lgErr((e && e.message) || String(e || 'Login gagal')); try { $('lgPw').value = ''; $('lgPw').focus(); } catch (x) {} if (reg) run('loginInfo', [], d => { LG.info = d; lgPaint(); }, null, true); };
   reg ? run('register', [user, pw], done, fail) : run('login', [LG.role, user, pw], done, fail);
 }
 function doLogout() { closeMenu(); setAuth(null); goLogin(); toast('Anda sudah keluar', 'ok'); }
