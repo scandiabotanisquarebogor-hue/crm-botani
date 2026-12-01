@@ -463,7 +463,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
 #toast{position:fixed;left:50%;bottom:106px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-size:13px;font-weight:600;opacity:0;transition:.25s;z-index:99;max-width:90%;text-align:center;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{background:#b91c1c;color:#fff}#toast.ok{background:#047857;color:#fff}html[data-theme=dark] #toast{background:#e2e8f0;color:#0f172a}html[data-theme=dark] #toast.err{background:#fecaca;color:#7f1d1d}html[data-theme=dark] #toast.ok{background:#bbf7d0;color:#064e3b}#toast{box-shadow:0 6px 22px rgba(0,0,0,.35)}
-#lgErr{display:none;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#fee2e2;color:#991b1b;font-size:13px;font-weight:700;border:1px solid #fca5a5}#lgErr.show{display:block;animation:lgShake .4s}@keyframes lgShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}html[data-theme=dark] #lgErr{background:#450a0a;color:#fecaca;border-color:#991b1b}
+#lgErr{display:none;margin:14px 2px 0;padding:0;background:none;color:#dc2626;font-size:13px;font-weight:700;line-height:1.4}#lgErr.show{display:block;animation:lgShake .4s}@keyframes lgShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}html[data-theme=dark] #lgErr{color:#f87171}
 #loader{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);background-size:200% 100%;animation:ld 1s linear infinite;display:none;z-index:100}
 @keyframes ld{to{background-position:-200% 0}}
 @media(max-width:430px){.logo{height:42px}.brand{gap:8px}.brand .tt{padding-left:8px}.brand h1{font-size:14px}.brand small{font-size:10.5px}.hacts{gap:6px}.hbtn{width:36px;height:36px;border-radius:11px}.lang{height:36px;border-radius:11px}.lang button{min-width:28px;padding:0 5px;font-size:11px}}
@@ -535,7 +535,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Password</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-bk</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-bl</div>
         </div>
       </div>
     </div>
@@ -1468,6 +1468,9 @@ const EN = {
  "Semua nama sudah rapi.": "All names are already tidy.",
  "Pipeline Penjualan": "Sales Pipeline",
  "Memuat daftar Sales...": "Loading Sales list...",
+ "Server terlalu lama merespons. Periksa sinyal lalu coba lagi.": "The server took too long to respond. Check your signal and try again.",
+ "Tidak dapat terhubung ke server. Periksa sinyal internet lalu coba lagi.": "Cannot connect to the server. Check your internet signal and try again.",
+ "Tidak ada koneksi internet.": "No internet connection.",
  "Memeriksa...": "Checking...",
  "Tidak dapat terhubung ke server. Periksa sinyal lalu coba lagi.": "Cannot connect to the server. Check your signal and try again.",
  "Selesai. Tekan tombol Back sekali lagi untuk menutup aplikasi.": "Done. Press the Back button once more to close the app.",
