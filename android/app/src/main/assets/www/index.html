@@ -535,8 +535,8 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <button role="menuitem" onclick="menuRefresh()"><svg class="ic" width="18" height="18"><use href="#i-refresh"/></svg><span>Muat Ulang</span></button>
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
-          <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Password</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.12.02-br</div>
+          <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Kata Sandi</span></button>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.12.03-bs</div>
         </div>
       </div>
     </div>
@@ -879,22 +879,22 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
     <div class="lgseg" role="tablist"><button id="lgRoleS" onclick="lgRole('sales')"><svg class="ic" width="16" height="16"><use href="#i-user"/></svg>Sales</button><button id="lgRoleA" onclick="lgRole('admin')"><svg class="ic" width="16" height="16"><use href="#i-gear"/></svg>Admin / Store Leader</button></div>
     <div class="lgh" id="lgTitle"></div><p class="lgs" id="lgSub"></p>
     <form onsubmit="lgSubmit();return false" autocomplete="on">
-      <div id="lgUserBox"><label>Username</label><select id="lgUser" translate="no"></select></div>
-      <label>Password</label>
+      <div id="lgUserBox"><label>Nama pengguna</label><select id="lgUser" translate="no"></select></div>
+      <label>Kata sandi</label>
       <div class="lgpw"><input id="lgPw" type="password" autocomplete="current-password"><button type="button" onclick="lgEye('lgPw',this)">Tampilkan</button></div>
-      <div id="lgPw2Box"><label>Ulangi password</label><input id="lgPw2" type="password" autocomplete="new-password"></div>
+      <div id="lgPw2Box"><label>Ulangi kata sandi</label><input id="lgPw2" type="password" autocomplete="new-password"></div>
       <div id="lgErr" role="alert"></div>
       <button class="btn block" id="lgBtn" type="submit"></button>
     </form>
     <div class="lglink" id="lgSwitch"></div>
-    <div class="lglink" id="srvLink" style="margin-top:8px"><a href="#" onclick="srvOpen();return false">Ganti toko / server</a></div>
+    <div class="lglink" id="srvLink" style="margin-top:8px;display:none"><a href="#" onclick="srvOpen();return false">Ganti toko / server</a></div>
   </div></div><div class="lgfoot" translate="no">Scandia Lifestyle &amp; Home</div></div>
 <div id="pwOv" class="lgov" role="dialog" aria-modal="true" onclick="if(event.target===this)closePw()"><div class="lgw"><div class="lgcard">
-  <div class="lgh" style="margin-top:0">Ubah Password</div>
-  <label>Password lama</label><input id="pmOld" type="password" autocomplete="current-password">
-  <label>Password baru (min. 6 karakter)</label><input id="pmNew" type="password" autocomplete="new-password">
-  <label>Ulangi password baru</label><input id="pmNew2" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')savePw()">
-  <button class="btn block" onclick="savePw()">Simpan Password</button>
+  <div class="lgh" style="margin-top:0">Ubah Kata Sandi</div>
+  <label>Kata sandi lama</label><input id="pmOld" type="password" autocomplete="current-password">
+  <label>Kata sandi baru (min. 6 karakter)</label><input id="pmNew" type="password" autocomplete="new-password">
+  <label>Ulangi kata sandi baru</label><input id="pmNew2" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')savePw()">
+  <button class="btn block" onclick="savePw()">Simpan Kata Sandi</button>
   <button class="btn block dark" style="margin-top:8px" onclick="closePw()">Batal</button>
 </div></div></div>
 <div id="toast"></div>
@@ -1147,12 +1147,12 @@ const EN = {
  "Riwayat": "History",
  "Masuk Admin": "Admin Login",
  "Khusus untuk mengubah data Master: Sales, Status, Template WhatsApp, Sumber dan Pengaturan Toko.": "Only for changing Master data: Sales, Status, WhatsApp Templates, Sources and Store Settings.",
- "Password admin belum diatur. Tambahkan": "Admin password has not been set. Add",
+ "Kata sandi admin belum diatur. Tambahkan": "Admin password has not been set. Add",
  "di Apps Script > Project Settings > Script properties.": "in Apps Script > Project Settings > Script properties.",
- "Password Admin": "Admin Password",
+ "Kata Sandi Admin": "Admin Password",
  "Masuk": "Added",
  "Berhasil masuk sebagai admin": "Admin login successful",
- "Isi password admin": "Enter the admin password",
+ "Isi kata sandi admin": "Enter the admin password",
  "Anda sudah keluar dari admin": "You have logged out of admin",
  "Pengaturan Toko": "Store Settings",
  "Keluar": "Log out",
@@ -1184,18 +1184,18 @@ const EN = {
  "Arsipkan & kosongkan sekarang": "Archive & reset now",
  "Ketuk lagi untuk konfirmasi": "Tap again to confirm",
  "\"Arsipkan & kosongkan sekarang\" ikut memindahkan Deal/Batal bulan berjalan, jadi dashboard kembali kosong. Ketuk dua kali untuk konfirmasi.": "\"Archive & reset now\" also moves the current month's Deal/Cancelled customers, so the dashboard becomes empty. Tap twice to confirm.",
- "Ubah Password Admin": "Change Password",
- "Password lama": "Old password",
- "Password baru (min. 6 karakter)": "New password (min. 6 characters)",
- "Ubah Password": "Change Password",
+ "Ubah Kata Sandi Admin": "Change Password",
+ "Kata sandi lama": "Old password",
+ "Kata sandi baru (min. 6 karakter)": "New password (min. 6 characters)",
+ "Ubah Kata Sandi": "Change Password",
  "Maksimal 10 Sales": "Maximum 10 Sales",
  "Minimal 1 Sales": "At least 1 Sales is required",
  "Nama Sales tidak boleh kosong": "Sales name cannot be empty",
  "Master tersimpan": "Master saved",
  "{0} data diarsipkan ke sheet {1}": "{0} {0|record|records} archived to sheet {1}",
  "Tidak ada data yang perlu diarsipkan": "No data needs to be archived",
- "Isi password lama dan baru": "Enter the old and new passwords",
- "Password diubah": "Password changed",
+ "Isi kata sandi lama dan baru": "Enter the old and new passwords",
+ "Kata sandi diubah": "Password changed",
  "Data customer kosong.": "Customer data is empty.",
  "Nama customer wajib diisi.": "Customer name is required.",
  "No WhatsApp wajib diisi.": "WhatsApp number is required.",
@@ -1228,12 +1228,12 @@ const EN = {
  "Penawaran tidak ditemukan.": "Quotation not found.",
  "ID penawaran kosong.": "Quotation ID is empty.",
  "Penawaran tidak ditemukan (mungkin sudah dihapus).": "Quotation not found (it may have been deleted).",
- "Password admin belum diatur. Tambahkan ADMIN_PASSWORD di Script Properties.": "Admin password has not been set. Add ADMIN_PASSWORD in Script Properties.",
+ "Kata sandi admin belum diatur. Tambahkan ADMIN_PASSWORD di Script Properties.": "Admin password has not been set. Add ADMIN_PASSWORD in Script Properties.",
  "Terlalu banyak percobaan salah. Coba lagi 10 menit lagi.": "Too many wrong attempts. Try again in 10 minutes.",
- "Password salah.": "Wrong password.",
+ "Kata sandi salah.": "Wrong password.",
  "Sesi admin berakhir. Silakan masuk lagi.": "Admin session expired. Please log in again.",
- "Password lama salah.": "Old password is wrong.",
- "Password baru minimal 6 karakter.": "New password must be at least 6 characters.",
+ "Kata sandi lama salah.": "Old password is wrong.",
+ "Kata sandi baru minimal 6 karakter.": "New password must be at least 6 characters.",
  "Data kosong.": "Data is empty.",
  "Jumlah Sales harus 1 sampai 10.": "The number of Sales must be between 1 and 10.",
  "Nama Sales tidak boleh kosong.": "Sales name cannot be empty.",
@@ -1353,7 +1353,7 @@ const EN = {
  "Daftar Akun Sales": "Sales Account Sign-up",
  "Masuk sebagai Admin / Store Leader": "Log in as Admin / Store Leader",
  "Masuk sebagai Sales": "Log in as Sales",
- "Pilih username Anda dari daftar Sales, lalu buat password.": "Choose your username from the Sales list, then create a password.",
+ "Pilih nama pengguna Anda dari daftar Sales, lalu buat kata sandi.": "Choose your username from the Sales list, then create a password.",
  "Akses penuh termasuk menu Admin.": "Full access, including the Admin menu.",
  "Anda hanya melihat daftar customer milik Anda.": "You only see your own customers.",
  "Daftar & Masuk": "Sign up & Log in",
@@ -1361,7 +1361,7 @@ const EN = {
  "Sudah punya akun?": "Already have an account?",
  "Belum punya akun?": "No account yet?",
  "Daftar akun": "Sign up",
- "Pilih username": "Select username",
+ "Pilih nama pengguna": "Select username",
  "sudah terdaftar": "already registered",
  "belum terdaftar": "not registered",
  "terdaftar": "registered",
@@ -1371,33 +1371,33 @@ const EN = {
  "Tampilkan": "Show",
  "Sembunyikan": "Hide",
  "Username": "Username",
- "Ulangi password": "Repeat password",
- "Pilih username terlebih dulu.": "Please select a username first.",
- "Password wajib diisi.": "Password is required.",
- "Password minimal 6 karakter.": "Password must be at least 6 characters.",
- "Konfirmasi password tidak sama.": "Password confirmation does not match.",
+ "Ulangi kata sandi": "Repeat password",
+ "Pilih nama pengguna terlebih dulu.": "Please select a username first.",
+ "Kata sandi wajib diisi.": "Password is required.",
+ "Kata sandi minimal 6 karakter.": "Password must be at least 6 characters.",
+ "Konfirmasi kata sandi tidak sama.": "Password confirmation does not match.",
  "Akun berhasil dibuat": "Account created",
  "Berhasil masuk": "Logged in",
  "Anda sudah keluar": "You have been logged out",
  "Admin / Store Leader": "Admin / Store Leader",
  "Sales": "Sales",
  "Pilih akun": "Select account",
- "Ulangi password baru": "Repeat new password",
- "Mengubah password akun Anda sendiri: password lama diperlukan.": "Changing your own password: the old password is required.",
- "Sebagai admin, Anda dapat mengubah password akun ini tanpa password lama. Jika akun Sales belum terdaftar, akunnya dibuatkan.": "As admin you can change this account's password without the old one. If the Sales account is not registered yet, it will be created.",
- "Isi password lama": "Enter the old password",
+ "Ulangi kata sandi baru": "Repeat new password",
+ "Mengubah kata sandi akun Anda sendiri: kata sandi lama diperlukan.": "Changing your own password: the old password is required.",
+ "Sebagai admin, Anda dapat mengubah kata sandi akun ini tanpa kata sandi lama. Jika akun Sales belum terdaftar, akunnya dibuatkan.": "As admin you can change this account's password without the old one. If the Sales account is not registered yet, it will be created.",
+ "Isi kata sandi lama": "Enter the old password",
  "Akun Pengguna": "User Accounts",
  "Atur ulang akun": "Reset account",
  "Akun diatur ulang": "Account reset",
  "Belum ada Sales.": "No Sales yet.",
- "Username Sales mengikuti daftar Sales di atas. Sales mendaftar sendiri lewat halaman login. Atur ulang akun jika Sales lupa password atau ingin daftar ulang.": "Sales usernames follow the Sales list above. Sales sign up themselves on the login page. Reset an account if a Sales forgets the password or needs to sign up again.",
- "Simpan Password": "Save Password",
- "Username tidak ditemukan di daftar Sales.": "Username not found in the Sales list.",
+ "Nama pengguna Sales mengikuti daftar Sales di atas. Sales mendaftar sendiri lewat halaman login. Atur ulang akun jika Sales lupa kata sandi atau ingin daftar ulang.": "Sales usernames follow the Sales list above. Sales sign up themselves on the login page. Reset an account if a Sales forgets the password or needs to sign up again.",
+ "Simpan Kata Sandi": "Save Password",
+ "Nama pengguna tidak ditemukan di daftar Sales.": "Username not found in the Sales list.",
  "Akun belum terdaftar. Silakan daftar akun dulu.": "Account not registered yet. Please sign up first.",
- "Username harus dipilih dari daftar Sales.": "Username must be chosen from the Sales list.",
+ "Nama pengguna harus dipilih dari daftar Sales.": "Username must be chosen from the Sales list.",
  "Akses ditolak: khusus admin.": "Access denied: admin only.",
  "Customer ini bukan milik Anda.": "This customer is not yours.",
- "Username tidak ditemukan.": "Username not found.",
+ "Nama pengguna tidak ditemukan.": "Username not found.",
  "Akun admin tidak bisa dihapus.": "The admin account cannot be deleted.",
  "Perbandingan per Sales": "Comparison by Sales",
  "Bulan Lalu vs Bulan Ini": "Last Month vs This Month",
@@ -1455,7 +1455,7 @@ const EN = {
  "Tanggal transaksi tidak boleh di masa depan.": "Deal date cannot be in the future.",
  "Tanggal follow up berikutnya harus besok atau setelahnya, agar customer hilang dari Pemberitahuan.": "The next follow-up date must be tomorrow or later so the customer leaves Notifications.",
  "Status \"Transaksi\" dan \"Batal\" wajib ada dan namanya tidak boleh diubah.": "The \"Deal\" and \"Cancelled\" statuses are required and cannot be renamed.",
- "Password admin belum diatur. Tambahkan ADMIN_PASSWORD di Apps Script > Project Settings > Script properties.": "Admin password is not set. Add ADMIN_PASSWORD in Apps Script > Project Settings > Script properties.",
+ "Kata sandi admin belum diatur. Tambahkan ADMIN_PASSWORD di Apps Script > Project Settings > Script properties.": "Admin password is not set. Add ADMIN_PASSWORD in Apps Script > Project Settings > Script properties.",
  "AUTH_EXPIRED: Sesi berakhir. Silakan masuk lagi.": "Session expired. Please sign in again.",
  "Pemberitahuan": "Notifications",
  "Hari ini: {0} • Terlambat: {1}": "Today: {0} • Overdue: {1}",
@@ -1509,6 +1509,9 @@ const EN = {
  "Jumlah": "Quantity",
  "Keterangan": "Remarks",
  "Rp 0": "IDR 0",
+ "Nama pengguna": "Username",
+ "Kata sandi": "Password",
+ "Gagal masuk": "Login failed",
  "Kembali": "Back"
 };
 const STEN = {Baru: 'New', Dihubungi: 'Contacted', Tertarik: 'Interested', Negosiasi: 'Negotiation', Closing: 'Deal\u200b', Batal: 'Cancelled'};
@@ -3137,14 +3140,14 @@ function renderAdmin() {
   </div>
 
   <div class="card">
-    <h2><i class="hi">${ic('lock', 17)}</i>Ubah Password</h2>
+    <h2><i class="hi">${ic('lock', 17)}</i>Ubah Kata Sandi</h2>
     <label style="margin-top:0">Pilih akun</label>
     <select id="pwUser" translate="no" onchange="pwUserChg()">${ADM.users.map(u => `<option value="${esc(u.nama)}"${u.nama === AUTH.name ? ' selected' : ''}>${esc(u.nama)}${u.role === 'admin' ? ' (Admin / Store Leader)' : u.registered ? '' : ' - ' + tx('belum terdaftar')}</option>`).join('')}</select>
-    <div id="pwOldBox"><label>Password lama</label><input id="pwOld" type="password" autocomplete="current-password"></div>
-    <label>Password baru (min. 6 karakter)</label><input id="pwNew" type="password" autocomplete="new-password">
-    <label>Ulangi password baru</label><input id="pwNew2" type="password" autocomplete="new-password">
+    <div id="pwOldBox"><label>Kata sandi lama</label><input id="pwOld" type="password" autocomplete="current-password"></div>
+    <label>Kata sandi baru (min. 6 karakter)</label><input id="pwNew" type="password" autocomplete="new-password">
+    <label>Ulangi kata sandi baru</label><input id="pwNew2" type="password" autocomplete="new-password">
     <div class="note" id="pwNote" style="margin-top:10px"></div>
-    <button class="btn sm dark block" onclick="changePw()">Ubah Password</button>
+    <button class="btn sm dark block" onclick="changePw()">Ubah Kata Sandi</button>
   </div>
 
   <div class="card">
@@ -3163,7 +3166,7 @@ function renderAdmin() {
 
   <div class="card">
     <h2><i class="hi">${ic('users', 17)}</i>Akun Pengguna</h2>
-    <p class="sub" style="margin:0 0 8px">Username Sales mengikuti daftar Sales di atas. Sales mendaftar sendiri lewat halaman login. Atur ulang akun jika Sales lupa password atau ingin daftar ulang.</p>
+    <p class="sub" style="margin:0 0 8px">Nama pengguna Sales mengikuti daftar Sales di atas. Sales mendaftar sendiri lewat halaman login. Atur ulang akun jika Sales lupa kata sandi atau ingin daftar ulang.</p>
     ${ADM.users.filter(u => u.role === 'sales').map(u => `<div class="arow" style="align-items:center;gap:8px"><b translate="no" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">${esc(u.nama)}</b>
       <span class="badge-lock" style="${u.registered ? 'background:#d1fae5;color:#047857' : ''}">${u.registered ? tx('terdaftar') : tx('belum daftar')}</span>
       ${u.registered ? `<button class="btn sm dark" data-u="${esc(u.nama)}" onclick="arm(this,'ru'+this.dataset.u,()=>resetUser(this.dataset.u))">Atur ulang akun</button>` : ''}</div>`).join('') || '<div class="sub">Belum ada Sales.</div>'}
@@ -3213,15 +3216,15 @@ function tutup(incl) {
 function pwUserChg() {
   const me = $('pwUser').value === AUTH.name;
   $('pwOldBox').style.display = me ? 'block' : 'none';
-  $('pwNote').textContent = me ? tx('Mengubah password akun Anda sendiri: password lama diperlukan.') : tx('Sebagai admin, Anda dapat mengubah password akun ini tanpa password lama. Jika akun Sales belum terdaftar, akunnya dibuatkan.');
+  $('pwNote').textContent = me ? tx('Mengubah kata sandi akun Anda sendiri: kata sandi lama diperlukan.') : tx('Sebagai admin, Anda dapat mengubah kata sandi akun ini tanpa kata sandi lama. Jika akun Sales belum terdaftar, akunnya dibuatkan.');
 }
 function changePw() {
   const u = $('pwUser').value, o = $('pwOld').value, n = $('pwNew').value;
   const me = u === AUTH.name;
-  if (me && !o) { toast('Isi password lama', 'err'); return; }
-  if (n.length < 6) { toast('Password baru minimal 6 karakter.', 'err'); return; }
-  if (n !== $('pwNew2').value) { toast('Konfirmasi password tidak sama.', 'err'); return; }
-  const done = r => { if (r && r.token) setAuth(r); ['pwOld', 'pwNew', 'pwNew2'].forEach(i => $(i).value = ''); toast('Password diubah', 'ok'); loadAdmin(); };
+  if (me && !o) { toast('Isi kata sandi lama', 'err'); return; }
+  if (n.length < 6) { toast('Kata sandi baru minimal 6 karakter.', 'err'); return; }
+  if (n !== $('pwNew2').value) { toast('Konfirmasi kata sandi tidak sama.', 'err'); return; }
+  const done = r => { if (r && r.token) setAuth(r); ['pwOld', 'pwNew', 'pwNew2'].forEach(i => $(i).value = ''); toast('Kata sandi diubah', 'ok'); loadAdmin(); };
   me ? run('changeMyPassword', [o, n], done) : arun('adminSetPassword', [u, n], done);
 }
 function setOpen(on) {
@@ -3294,7 +3297,7 @@ function lgPaint() {
   $('lgRoleS').classList.toggle('on', !adm); $('lgRoleA').classList.toggle('on', adm);
   $('lgI2').classList.toggle('on', LANG === 'id'); $('lgE2').classList.toggle('on', LANG === 'en');
   $('lgTitle').textContent = reg ? tx('Daftar Akun Sales') : adm ? tx('Masuk sebagai Admin / Store Leader') : tx('Masuk sebagai Sales');
-  $('lgSub').textContent = reg ? tx('Pilih username Anda dari daftar Sales, lalu buat password.') : adm ? tx('Akses penuh termasuk menu Admin.') : tx('Anda hanya melihat daftar customer milik Anda.');
+  $('lgSub').textContent = reg ? tx('Pilih nama pengguna Anda dari daftar Sales, lalu buat kata sandi.') : adm ? tx('Akses penuh termasuk menu Admin.') : tx('Anda hanya melihat daftar customer milik Anda.');
   $('lgUserBox').style.display = adm ? 'none' : 'block';
   $('lgPw2Box').style.display = reg ? 'block' : 'none';
   $('lgBtn').innerHTML = '<svg class="ic" width="16" height="16"><use href="#i-' + (reg ? 'user-plus' : 'lock') + '"/></svg>' + esc(reg ? tx('Daftar & Masuk') : tx('Masuk ke aplikasi'));
@@ -3304,7 +3307,7 @@ function lgPaint() {
   if (LG.info && LG.info.toko) document.querySelector('.lgbrand small').textContent = LG.info.toko;
   const cur = $('lgUser').value, sl = (LG.info && LG.info.sales) || [];
   setTimeout(() => paintSel('lgUser'), 0);
-  $('lgUser').innerHTML = '<option value="">' + esc(tx('Pilih username')) + '</option>' + sl.map(x =>
+  $('lgUser').innerHTML = '<option value="">' + esc(tx('Pilih nama pengguna')) + '</option>' + sl.map(x =>
     `<option value="${esc(x.nama)}"${reg && x.registered ? ' disabled' : ''}>${esc(x.nama)}${reg && x.registered ? ' - ' + esc(tx('sudah terdaftar')) : ''}</option>`).join('');
   if (cur && !(reg && sl.some(x => x.nama === cur && x.registered))) $('lgUser').value = cur;
   paintSel('lgUser');
@@ -3322,6 +3325,7 @@ function srvOpen(m) {
   $('srvCancel').style.display = window.crmGetUrl && crmGetUrl() ? '' : 'none';
 }
 window.crmShowServer = () => { if (!$('srvOv').classList.contains('show')) srvOpen(); };
+try { if (window.CRM_CONFIG && CRM_CONFIG.multiStore) document.addEventListener('DOMContentLoaded', () => { const e = document.getElementById('srvLink'); if (e) e.style.display = ''; }); } catch (e) {}
 function srvClose() { srvStop(); $('srvOv').classList.remove('show'); }
 function srvParse(s) {
   s = String(s || '').trim();
@@ -3370,18 +3374,18 @@ function lgErr(m) { const b = $('lgErr'); if (!b) return; b.classList.remove('sh
 function lgSubmit() {
   const adm = LG.role === 'admin', reg = LG.mode === 'daftar' && !adm;
   const user = adm ? 'admin' : $('lgUser').value, pw = $('lgPw').value;
-  if (!user) { toast('Pilih username terlebih dulu.', 'err'); return; }
-  if (!pw) { toast('Password wajib diisi.', 'err'); return; }
+  if (!user) { toast('Pilih nama pengguna terlebih dulu.', 'err'); return; }
+  if (!pw) { toast('Kata sandi wajib diisi.', 'err'); return; }
   if (reg) {
-    if (pw.length < 6) { toast('Password minimal 6 karakter.', 'err'); return; }
-    if (pw !== $('lgPw2').value) { toast('Konfirmasi password tidak sama.', 'err'); return; }
+    if (pw.length < 6) { toast('Kata sandi minimal 6 karakter.', 'err'); return; }
+    if (pw !== $('lgPw2').value) { toast('Konfirmasi kata sandi tidak sama.', 'err'); return; }
   }
   $('lgBtn').disabled = true; lgErr(''); $('lgBtn').textContent = tx('Memeriksa...');
   const done = r => {
     $('lgBtn').disabled = false; ['lgPw', 'lgPw2'].forEach(i => { $(i).value = ''; $(i).type = 'password'; });
     setAuth(r); toast(reg ? 'Akun berhasil dibuat' : 'Berhasil masuk', 'ok'); enterApp();
   };
-  const fail = e => { $('lgBtn').disabled = false; lgErr((e && e.message) || String(e || 'Login gagal')); try { $('lgPw').value = ''; $('lgPw').focus(); } catch (x) {} lgPaint(); if (reg) lgLoad(0); };
+  const fail = e => { $('lgBtn').disabled = false; lgErr((e && e.message) || String(e || 'Gagal masuk')); try { $('lgPw').value = ''; $('lgPw').focus(); } catch (x) {} lgPaint(); if (reg) lgLoad(0); };
   reg ? run('register', [user, pw], done, fail) : run('login', [LG.role, user, pw], done, fail);
 }
 function doLogout() { closeMenu(); setAuth(null); goLogin(); toast('Anda sudah keluar', 'ok'); }
@@ -3403,10 +3407,10 @@ function openPw() { closeMenu(); ['pmOld', 'pmNew', 'pmNew2'].forEach(i => $(i).
 function closePw() { $('pwOv').classList.remove('show'); }
 function savePw() {
   const o = $('pmOld').value, n = $('pmNew').value;
-  if (!o) { toast('Isi password lama', 'err'); return; }
-  if (n.length < 6) { toast('Password baru minimal 6 karakter.', 'err'); return; }
-  if (n !== $('pmNew2').value) { toast('Konfirmasi password tidak sama.', 'err'); return; }
-  run('changeMyPassword', [o, n], r => { setAuth(r); closePw(); toast('Password diubah', 'ok'); });
+  if (!o) { toast('Isi kata sandi lama', 'err'); return; }
+  if (n.length < 6) { toast('Kata sandi baru minimal 6 karakter.', 'err'); return; }
+  if (n !== $('pmNew2').value) { toast('Konfirmasi kata sandi tidak sama.', 'err'); return; }
+  run('changeMyPassword', [o, n], r => { setAuth(r); closePw(); toast('Kata sandi diubah', 'ok'); });
 }
 </script>
 </body>
