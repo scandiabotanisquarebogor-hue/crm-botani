@@ -3326,7 +3326,8 @@ function srvClose() { srvStop(); $('srvOv').classList.remove('show'); }
 function srvParse(s) {
   s = String(s || '').trim();
   try { if (/[?&]s=/.test(s)) s = new URL(s).searchParams.get('s') || s; } catch (e) {}
-  return crmValidUrl(s) ? s : '';
+  const okU = window.crmValidUrl ? crmValidUrl(s) : /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec\/?$/.test(s);
+  return okU ? s : '';
 }
 function srvStop() { clearInterval(srvTimer); if (srvStream) { srvStream.getTracks().forEach(t => t.stop()); srvStream = null; } $('srvVid').style.display = 'none'; }
 async function srvScan() {
