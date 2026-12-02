@@ -1,10 +1,30 @@
 /* Pengganti google.script.run untuk PWA: meneruskan panggilan ke Apps Script Web App lewat fetch. */
 (function () {
+  var RE = /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[A-Za-z0-9_-]+\/exec$/;
   function cfg() {
-    var url = (window.CRM_CONFIG && window.CRM_CONFIG.apiUrl) || '', key = (window.CRM_CONFIG && window.CRM_CONFIG.apiKey) || '';
-    try { url = url || localStorage.getItem('crm_api_url') || ''; key = key || localStorage.getItem('crm_api_key') || ''; } catch (e) {}
+    var url = '', key = '';
+    try { url = localStorage.getItem('crm_api_url') || ''; key = localStorage.getItem('crm_api_key') || ''; } catch (e) {}
+    url = url || (window.CRM_CONFIG && window.CRM_CONFIG.apiUrl) || '';
+    key = key || (window.CRM_CONFIG && window.CRM_CONFIG.apiKey) || '';
     return { url: url, key: key };
   }
+  /** Simpan alamat server toko; bila berbeda dari sebelumnya, hapus cache & sesi toko lama. */
+  window.crmSetServer = function (url) {
+    try {
+      var prev = localStorage.getItem('crm_api_url') || '';
+      if (prev !== url) {
+        Object.keys(localStorage).forEach(function (k) { if (k.indexOf('crmC_') === 0 || k === 'crmLI' || k === 'crmAuth' || k === 'crm_api_key') localStorage.removeItem(k); });
+      }
+      localStorage.setItem('crm_api_url', url);
+    } catch (e) {}
+  };
+  window.crmGetUrl = function () { return cfg().url; };
+  window.crmValidUrl = function (u) { return RE.test(String(u || '')); };
+  // Tautan dari Store Leader: https://.../?s=<alamat server> -> otomatis terhubung
+  try {
+    var qs = new URLSearchParams(location.search), sv = qs.get('s');
+    if (sv && RE.test(sv)) { window.crmSetServer(sv); history.replaceState(null, '', location.pathname + location.hash); }
+  } catch (e) {}
   function setup(msg) {
     var u = prompt((msg ? msg + '\n\n' : '') + 'Tempel URL Web App Apps Script (berakhiran /exec):', cfg().url || '');
     if (!u) return false;
@@ -15,8 +35,7 @@
   window.crmSetup = function () { if (setup()) location.reload(); };
   function call(fn, args, ok, fail, retried) {
     var c = cfg();
-    if (!/^https:/.test(c.url)) { if (setup('URL server belum diatur.')) c = cfg(); }
-    if (!/^https:/.test(c.url)) { fail && fail(new Error('URL server belum diatur.')); return; }
+    if (!/^https:/.test(c.url)) { if (window.crmShowServer) window.crmShowServer(); fail && fail(new Error('Alamat server belum diatur.')); return; }
     // Batas waktu 25 dtk (supaya tidak menggantung selamanya) + coba ulang otomatis 2x untuk panggilan baca/login (aman diulang)
     var safe = /^(get|login|loginInfo|admin(Get|List|Banding)|list|cari|unduh)/.test(String((args && args[0]) || ''));
     var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null, tm = ctl ? setTimeout(function () { ctl.abort(); }, 25000) : 0;
