@@ -225,6 +225,7 @@ body.lg-open{overflow:hidden}
 .lgtop{display:flex;justify-content:flex-end;margin-bottom:10px}
 .lgbrand{text-align:center;color:#fff;margin-bottom:16px}
 #loginOv{align-items:flex-start;padding-top:max(18px,env(safe-area-inset-top,0px));padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}#loginOv .lgw{margin:0 auto}#loginOv .lgtop{height:40px;margin-bottom:8px}#loginOv .lgbrand{min-height:132px}
+#srvOv{background:radial-gradient(900px 520px at 12% 0%,rgba(20,184,166,.38),transparent 60%),linear-gradient(160deg,#0f172a,#134e4a);z-index:160;align-items:flex-start;padding-top:max(8vh,18px)}#srvOv .lgw{margin:0 auto}#srvOv .btn{margin-top:10px}#srvMsg.err{color:#dc2626}html[data-theme=dark] #srvMsg.err{color:#f87171}
 .lgfoot{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;color:rgba(255,255,255,.7);font-size:12.5px;letter-spacing:.3px;pointer-events:none}
 @media (min-height:760px){#loginOv{padding-top:max(8vh,env(safe-area-inset-top,0px))}}
 .lgbrand img{width:66px;height:66px;border-radius:19px;background:linear-gradient(135deg,#0f172a,#134e4a);border:1px solid rgba(255,255,255,.18);padding:8px;box-shadow:0 10px 26px rgba(0,0,0,.35);object-fit:contain}
@@ -535,7 +536,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Password</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.11.16-bl</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.12.02-bq</div>
         </div>
       </div>
     </div>
@@ -676,7 +677,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
       </div>
     </div>
     <div class="card hm-hide" id="hAll">
-      <h2><i class="hi"><svg class="ic" width="17" height="17"><use href="#i-database"/></svg></i>Database Semua Customer<small id="acCount"></small></h2>
+      <h2><i class="hi"><svg class="ic" width="17" height="17"><use href="#i-database"/></svg></i>Daftar Semua Customer<small id="acCount"></small></h2>
       <div class="search"><svg class="ic" width="16" height="16"><use href="#i-search"/></svg><input id="acQ" type="search" placeholder="Cari nama / nomor HP / sales..." oninput="acLim=100;acRender()"></div>
       <div class="row" style="margin-top:8px">
         <div class="sales-filter"><label>Sales</label><select id="acSales" translate="no" onchange="AC.sales=this.value;acLim=100;acRender()"></select></div>
@@ -685,7 +686,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
       <div class="chips" id="acChips"></div>
       <div id="acAlBox" style="display:none;margin:2px 0 8px"><label style="margin-top:0">Alasan Batal</label><select id="acAlSel" onchange="AC.al=this.value;acLim=100;acRender()"></select></div>
       <div id="acSum"></div>
-      <div class="acbtn" style="margin:2px 0 4px"><button class="btn sm soft" onclick="acReset()">Reset filter</button><button class="btn sm" onclick="acExport()">Unduh Excel</button></div>
+      <div class="acbtn" style="margin:2px 0 4px"><button class="btn sm soft" onclick="acReset()">Atur ulang filter</button><button class="btn sm" onclick="acExport()">Unduh Excel</button></div>
       <div id="acList" style="margin-top:8px"></div>
     </div>
     <div class="card hm-b">
@@ -711,13 +712,13 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
         <button class="chip on" id="pcBuat" onclick="projView('buat')">Buat Penawaran</button>
         <button class="chip" id="pcList" onclick="projView('list')">Riwayat Penawaran</button>
         <button class="chip adm-open" id="pcCari" onclick="projView('cari')">Cari Customer</button>
-        <button class="chip" id="pcDb" onclick="projView('db')">Database</button>
+        <button class="chip" id="pcDb" onclick="projView('db')">Daftar Prospek</button>
       </div>
     </div>
     <div id="projCari" style="display:none">
       <div class="card">
         <h2><i class="hi"><svg class="ic" width="17" height="17"><use href="#i-search"/></svg></i>Cari Customer Baru</h2>
-        <p class="hint" style="margin:-4px 0 8px">Temukan calon customer (toko, kantor, hotel, dll.) di suatu kota, simpan ke Database, lalu follow up.</p>
+        <p class="hint" style="margin:-4px 0 8px">Temukan calon customer (toko, kantor, hotel, dll.) di suatu kota, simpan ke Daftar Prospek, lalu follow up.</p>
         <label style="margin-top:6px">Sumber data</label>
         <div class="seg"><button id="psOsm" class="on" onclick="psSrc('osm')">OpenStreetMap</button><button id="psGoo" onclick="psSrc('google')">Google Maps</button></div>
         <p class="hint" id="psSrcInfo" style="margin-top:6px"></p>
@@ -742,12 +743,12 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
     </div>
     <div id="projDb" style="display:none">
       <div class="card">
-        <h2><i class="hi"><svg class="ic" width="17" height="17"><use href="#i-database"/></svg></i>Database Prospek<small id="dbCount"></small></h2>
+        <h2><i class="hi"><svg class="ic" width="17" height="17"><use href="#i-database"/></svg></i>Daftar Prospek<small id="dbCount"></small></h2>
         <input id="dbQ" placeholder="Cari nama / alamat / telepon..." oninput="dbRender()">
         <div id="dbSel" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0"></div>
         <div class="chips" id="dbChips"></div>
         <div id="dbList"></div>
-        <p class="hint">Database ini tersimpan di sheet "Prospek" (terpisah dari sheet Customer). Tombol Follow Up memindahkan data ke menu Tambah sebagai customer baru.</p>
+        <p class="hint">Daftar ini tersimpan di sheet "Prospek" (terpisah dari sheet Customer). Tombol Follow Up memindahkan data ke menu Tambah sebagai customer baru.</p>
       </div>
     </div>
     <div id="projBuat">
@@ -758,16 +759,16 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
         <label>Dibuat oleh (Sales) <span class="req">*</span></label><select id="pSales"></select>
       </div>
       <div id="pItems"></div>
-      <button class="btn soft block" style="margin:0 0 14px" onclick="pAdd()"><svg class="ic" width="16" height="16"><use href="#i-plus"/></svg>Tambah Item</button>
+      <button class="btn soft block" style="margin:0 0 14px" onclick="pAdd()"><svg class="ic" width="16" height="16"><use href="#i-plus"/></svg>Tambah Barang</button>
       <div class="card">
         <h2><i class="hi"><svg class="ic" width="17" height="17"><use href="#i-wallet"/></svg></i>Total & Ketentuan</h2>
         <div class="bigval"><div><small>Total harga normal</small><b id="pTotN" style="font-size:19px">Rp 0</b></div><div class="bv2"><span id="pTotP">Rp 0</span><small>total harga promo</small></div></div>
         <label>Syarat & ketentuan</label><textarea id="pSyarat" style="min-height:104px"></textarea>
-        <label>Catatan (Note)</label><textarea id="pCatatan" style="min-height:62px"></textarea>
-        <label>Disetujui oleh (Approved by)</label><input id="pApproved" maxlength="80" placeholder="Contoh: Scandia Botani">
-        <p class="hint" style="margin:6px 0 0">Nama ini tampil di dalam tanda kurung ( ) pada kolom tanda tangan, di Preview dan PDF. Kosongkan jika tidak memakai kolom tanda tangan.</p>
+        <label>Catatan</label><textarea id="pCatatan" style="min-height:62px"></textarea>
+        <label>Disetujui oleh</label><input id="pApproved" maxlength="80" placeholder="Contoh: Scandia Botani">
+        <p class="hint" style="margin:6px 0 0">Nama ini tampil di dalam tanda kurung ( ) pada kolom tanda tangan, di Pratinjau dan PDF. Kosongkan jika tidak memakai kolom tanda tangan.</p>
       </div>
-      <div class="row"><button class="btn" onclick="pPreview()">Preview</button><button class="btn soft" onclick="pSimpan()">Simpan Draft</button></div>
+      <div class="row"><button class="btn" onclick="pPreview()">Pratinjau</button><button class="btn soft" onclick="pSimpan()">Simpan Draf</button></div>
     </div>
     <div id="projList" style="display:none"><div class="card"><h2><i class="hi"><svg class="ic" width="17" height="17"><use href="#i-history"/></svg></i>Riwayat Penawaran</h2><div id="pListBox"></div>
     <p class="hint">Tombol Hapus hanya menghapus catatan penawaran di aplikasi. File PDF/Doc yang sudah dibuat tetap ada di folder Google Drive "CRM Quotation".</p></div></div>
@@ -777,6 +778,17 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
   <section id="tab-admin" class="tab"><div id="adminBox"></div></section>
 </main>
 
+<div id="srvOv" class="lgov" role="dialog" aria-modal="true"><div class="lgw"><div class="lgcard">
+  <div class="lgh" style="margin-top:0">Hubungkan ke Toko</div>
+  <p class="lgs">Tempel alamat server atau tautan dari Store Leader, atau pindai kode QR.</p>
+  <label>Alamat server / tautan</label>
+  <input id="srvIn" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec" onkeydown="if(event.key==='Enter')srvConnect()">
+  <video id="srvVid" playsinline muted style="display:none;width:100%;border-radius:14px;margin-top:12px;background:#000"></video>
+  <div id="srvMsg" style="font-size:13px;font-weight:700;margin-top:12px;min-height:18px"></div>
+  <button class="btn block" id="srvScanBtn" type="button" onclick="srvScan()" style="background:#334155">Pindai QR</button>
+  <button class="btn block" id="srvGo" type="button" onclick="srvConnect()">Hubungkan</button>
+  <div class="lglink" id="srvCancel"><a href="#" onclick="srvClose();return false">Batal</a></div>
+</div></div></div>
 <div id="exDone" style="display:none;position:fixed;inset:0;z-index:500;background:#0f172a;color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:28px;text-align:center">
   <div style="font-size:18px;font-weight:800">Selesai. Tekan tombol Back sekali lagi untuk menutup aplikasi.</div>
   <div style="font-size:13px;opacity:.75">Atau tekan tombol Home.</div>
@@ -845,9 +857,9 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
 <div class="modal" id="pvModal" onclick="if(event.target===this)pvClose()">
   <div class="sheet" style="max-width:880px">
     <div class="grab"></div>
-    <h2>Preview Penawaran</h2><p class="sub">Periksa dulu sebelum diunduh.</p>
+    <h2>Pratinjau Penawaran</h2><p class="sub">Periksa dulu sebelum diunduh.</p>
     <div class="paperwrap" id="pvWrap" style="margin-top:10px"><div id="pvPaper" translate="no"></div></div>
-    <div class="row" style="margin-top:14px"><button class="btn" onclick="pDownload('pdf')">Download PDF</button><button class="btn dark" onclick="pDownload('docx')">Download Doc</button></div>
+    <div class="row" style="margin-top:14px"><button class="btn" onclick="pDownload('pdf')">Unduh PDF</button><button class="btn dark" onclick="pDownload('docx')">Unduh Word</button></div>
     <div class="row" style="margin-top:8px"><button class="btn soft" onclick="pvClose()">Kembali edit</button></div>
     <p class="hint" id="pvLink"></p>
   </div>
@@ -875,6 +887,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
       <button class="btn block" id="lgBtn" type="submit"></button>
     </form>
     <div class="lglink" id="lgSwitch"></div>
+    <div class="lglink" id="srvLink" style="margin-top:8px"><a href="#" onclick="srvOpen();return false">Ganti toko / server</a></div>
   </div></div><div class="lgfoot" translate="no">Scandia Lifestyle &amp; Home</div></div>
 <div id="pwOv" class="lgov" role="dialog" aria-modal="true" onclick="if(event.target===this)closePw()"><div class="lgw"><div class="lgcard">
   <div class="lgh" style="margin-top:0">Ubah Password</div>
@@ -938,11 +951,10 @@ const EN = {
  "% Follow Up": "% Follow Up",
  "% Walk In": "% Walk In",
  "Batal Transaksi": "Cancelled Deals",
- "Catatan / Remark": "Notes / Remark",
- "Pilih alasan batal": "Select cancellation reason",
+  "Pilih alasan batal": "Select cancellation reason",
  "Semua alasan": "All reasons",
  "Belum diisi": "Not filled in",
- "Jelaskan alasan lainnya di Catatan / Remark": "Explain the other reason in Notes / Remark",
+ "Jelaskan alasan lainnya di Catatan": "Explain the other reason in Notes / Remark",
  "Jelaskan alasan lainnya...": "Explain the other reason...",
  "Penjelasan lebih detail (opsional)...": "More detailed explanation (optional)...",
  "Beli di tempat lain": "Bought elsewhere",
@@ -958,7 +970,7 @@ const EN = {
  "Hanya survei harga": "Just comparing prices",
  "{0} customer": "{0} {0|customer|customers}",
  "Alasan Batal Terbanyak": "Top Cancellation Reasons",
- "{0} customer Batal • potensi Rp {1} • {2}": "{0} cancelled {0|customer|customers} • potential Rp {1} • {2}",
+ "{0} customer Batal • potensi Rp {1} • {2}": "{0} cancelled {0|customer|customers} • potential IDR {1} • {2}",
  "Ketuk salah satu alasan untuk melihat daftar customer-nya.": "Tap a reason to see its customers.",
  "Belum ada customer Batal bulan ini.": "No cancelled customers this month.",
  "Belum ada data Batal pada arsip bulan ini.": "No cancelled data in this month's archive.",
@@ -997,10 +1009,10 @@ const EN = {
  "Nama Customer": "Customer Name",
  "No WhatsApp": "WhatsApp No.",
  "Produk Diminati": "Product of Interest",
- "Estimasi Nilai Deal (Rp)": "Estimated Deal Value (Rp)",
+ "Estimasi Nilai Deal (Rp)": "Estimated Deal Value (IDR)",
  "Sumber": "Source",
  "Follow Up Berikutnya": "Next Follow-up",
- "Nilai Deal (Rp)": "Deal Value (Rp)",
+ "Nilai Deal (Rp)": "Deal Value (IDR)",
  "Catatan": "Notes",
  "Pilih sumber": "Select source",
  "Nama lengkap": "Full name",
@@ -1087,7 +1099,7 @@ const EN = {
  "(opsional)": "(optional)",
  "Ambil / pilih foto": "Take / choose photo",
  "Lepas foto": "Remove photo",
- "Hapus item": "Delete item",
+ "Hapus barang": "Delete item",
  "Isi SKU dulu supaya foto tersimpan dan dipakai lagi nanti.": "Enter the SKU first so the photo is saved and can be reused later.",
  "Foto terpasang di penawaran ini.": "Photo attached to this quotation.",
  "Memproses foto...": "Processing photo...",
@@ -1097,19 +1109,19 @@ const EN = {
  "promo {0}": "promo {0}",
  "Normal {0}": "Normal {0}",
  "Promo {0}": "Promo {0}",
- "Tambah Item": "Add Item",
+ "Tambah Barang": "Add Item",
  "Total & Ketentuan": "Total & Terms",
  "Total harga normal": "Total normal price",
  "total harga promo": "total promo price",
  "Syarat & ketentuan": "Terms & conditions",
- "Catatan (Note)": "Notes",
- "Simpan Draft": "Save Draft",
+ "Catatan": "Notes",
+ "Simpan Draf": "Save Draft",
  "Duplikat": "Duplicate",
  "Hapus": "Delete",
  "Hapus dari riwayat": "Remove from history",
  "Tombol Hapus hanya menghapus catatan penawaran di aplikasi. File PDF/Doc yang sudah dibuat tetap ada di folder Google Drive \"CRM Quotation\".": "The Delete button only removes the quotation record in the app. PDF/Doc files already created remain in the Google Drive folder \"CRM Quotation\".",
  "Belum ada penawaran. Buat yang pertama di tab \"Buat Penawaran\".": "No quotations yet. Create the first one in the \"Create Quotation\" tab.",
- "Preview Penawaran": "Quotation Preview",
+ "Pratinjau Penawaran": "Quotation Preview",
  "Periksa dulu sebelum diunduh.": "Check it before downloading.",
  "Kembali edit": "Back to edit",
  "Kolom \"Kepada\" wajib diisi": "The \"To\" field is required",
@@ -1117,11 +1129,11 @@ const EN = {
  "Nomor penawaran wajib diisi": "Quotation number is required",
  "Pilih Sales pembuat penawaran": "Select the Sales who created the quotation",
  "Deskripsi wajib diisi": "Description is required",
- "Qty wajib diisi": "Quantity is required",
+ "Jumlah wajib diisi": "Quantity is required",
  "Harga normal wajib diisi": "Normal price is required",
  "Penawaran tersimpan": "Quotation saved",
  "Penawaran dihapus dari riwayat": "Quotation removed from history",
- "Penawaran diduplikat. Periksa lalu preview.": "Quotation duplicated. Review it, then preview.",
+ "Penawaran diduplikat. Periksa lalu pratinjau.": "Quotation duplicated. Review it, then preview.",
  "Membuat file {0}...": "Creating {0} file...",
  "File siap: {0}": "File ready: {0}",
  "Tersimpan di Google Drive:": "Saved to Google Drive:",
@@ -1133,13 +1145,13 @@ const EN = {
  "Customer": "Customers",
  "Tambah": "Add",
  "Riwayat": "History",
- "Login Admin": "Admin Login",
+ "Masuk Admin": "Admin Login",
  "Khusus untuk mengubah data Master: Sales, Status, Template WhatsApp, Sumber dan Pengaturan Toko.": "Only for changing Master data: Sales, Status, WhatsApp Templates, Sources and Store Settings.",
  "Password admin belum diatur. Tambahkan": "Admin password has not been set. Add",
  "di Apps Script > Project Settings > Script properties.": "in Apps Script > Project Settings > Script properties.",
  "Password Admin": "Admin Password",
  "Masuk": "Added",
- "Login admin berhasil": "Admin login successful",
+ "Berhasil masuk sebagai admin": "Admin login successful",
  "Isi password admin": "Enter the admin password",
  "Anda sudah keluar dari admin": "You have logged out of admin",
  "Pengaturan Toko": "Store Settings",
@@ -1164,14 +1176,14 @@ const EN = {
  "Sumber Customer": "Customer Sources",
  "satu per baris": "one per line",
  "Simpan Master": "Save Master",
- "Arsip & Reset Bulanan": "Monthly Archive & Reset",
+ "Arsip & Pengosongan Bulanan": "Monthly Archive & Reset",
  "Setiap awal bulan, customer Deal/Batal bulan lalu otomatis dipindah ke sheet": "At the start of each month, last month's Deal/Cancelled customers are automatically moved to the sheet",
  ", ringkasannya masuk sheet": ", their summary goes into the sheet",
  ", lalu angka dashboard mulai dari nol. Customer yang masih berjalan tetap dibawa.": ", then the dashboard figures start from zero. Customers still in progress are carried over.",
  "Arsipkan bulan lalu": "Archive last month",
- "Arsipkan & reset sekarang": "Archive & reset now",
+ "Arsipkan & kosongkan sekarang": "Archive & reset now",
  "Ketuk lagi untuk konfirmasi": "Tap again to confirm",
- "\"Arsipkan & reset sekarang\" ikut memindahkan Deal/Batal bulan berjalan, jadi dashboard kembali kosong. Ketuk dua kali untuk konfirmasi.": "\"Archive & reset now\" also moves the current month's Deal/Cancelled customers, so the dashboard becomes empty. Tap twice to confirm.",
+ "\"Arsipkan & kosongkan sekarang\" ikut memindahkan Deal/Batal bulan berjalan, jadi dashboard kembali kosong. Ketuk dua kali untuk konfirmasi.": "\"Archive & reset now\" also moves the current month's Deal/Cancelled customers, so the dashboard becomes empty. Tap twice to confirm.",
  "Ubah Password Admin": "Change Password",
  "Password lama": "Old password",
  "Password baru (min. 6 karakter)": "New password (min. 6 characters)",
@@ -1211,15 +1223,15 @@ const EN = {
  "Pembuat penawaran (Sales) wajib dipilih.": "The quotation creator (Sales) must be selected.",
  "Tanggal wajib diisi.": "Date is required.",
  "Nomor penawaran wajib diisi.": "Quotation number is required.",
- "Minimal 1 item produk.": "At least 1 product item is required.",
- "Terlalu banyak item untuk disimpan.": "Too many items to save.",
+ "Minimal 1 barang.": "At least 1 product item is required.",
+ "Terlalu banyak barang untuk disimpan.": "Too many items to save.",
  "Penawaran tidak ditemukan.": "Quotation not found.",
  "ID penawaran kosong.": "Quotation ID is empty.",
  "Penawaran tidak ditemukan (mungkin sudah dihapus).": "Quotation not found (it may have been deleted).",
  "Password admin belum diatur. Tambahkan ADMIN_PASSWORD di Script Properties.": "Admin password has not been set. Add ADMIN_PASSWORD in Script Properties.",
  "Terlalu banyak percobaan salah. Coba lagi 10 menit lagi.": "Too many wrong attempts. Try again in 10 minutes.",
  "Password salah.": "Wrong password.",
- "Sesi admin berakhir. Silakan login lagi.": "Admin session expired. Please log in again.",
+ "Sesi admin berakhir. Silakan masuk lagi.": "Admin session expired. Please log in again.",
  "Password lama salah.": "Old password is wrong.",
  "Password baru minimal 6 karakter.": "New password must be at least 6 characters.",
  "Data kosong.": "Data is empty.",
@@ -1237,7 +1249,7 @@ const EN = {
  "Cari Customer": "Find Customers",
  "Database": "Database",
  "Cari Customer Baru": "Find New Customers",
- "Temukan calon customer (toko, kantor, hotel, dll.) di suatu kota, simpan ke Database, lalu follow up.": "Find prospective customers (stores, offices, hotels, etc.) in a city, save them to the Database, then follow up.",
+ "Temukan calon customer (toko, kantor, hotel, dll.) di suatu kota, simpan ke Daftar Prospek, lalu follow up.": "Find prospective customers (stores, offices, hotels, etc.) in a city, save them to the Database, then follow up.",
  "Sumber data": "Data source",
  "Gratis, tanpa API key. Nomor telepon hanya muncul bila sudah diisi di OpenStreetMap.": "Free, no API key needed. Phone numbers only appear if they have been added on OpenStreetMap.",
  "Google Places API (memakai API key Anda).": "Google Places API (uses your API key).",
@@ -1268,23 +1280,23 @@ const EN = {
  "Sumber: Google Maps (Places API).": "Source: Google Maps (Places API).",
  "Sumber: © kontributor OpenStreetMap (ODbL).": "Source: © OpenStreetMap contributors (ODbL).",
  "{0} prospek disimpan ({1} sudah ada)": "{0} saved ({1} already existed)",
- "{0} prospek disimpan ke Database": "{0} saved to the Database",
- "Database Prospek": "Prospect Database",
+ "{0} prospek disimpan ke Daftar Prospek": "{0} saved to the Database",
+ "Daftar Prospek": "Prospect Database",
  "Cari nama / alamat / telepon...": "Search name / address / phone...",
  "{0} prospek": "{0} {0|prospect|prospects}",
- "Belum Follow Up": "Not Followed Up",
- "Sudah Follow Up": "Followed Up",
+ "Belum Dihubungi": "Not Followed Up",
+ "Sudah Dihubungi": "Followed Up",
  "Tidak ada data yang cocok.": "No matching data.",
- "Database masih kosong. Cari customer di menu \"Cari Customer\" lalu simpan hasilnya.": "The database is empty. Find customers in the \"Find Customers\" menu, then save the results.",
+ "Daftar prospek masih kosong. Cari customer di menu \"Cari Customer\" lalu simpan hasilnya.": "The database is empty. Find customers in the \"Find Customers\" menu, then save the results.",
  "Di-follow up pada {0}": "Followed up on {0}",
  "Lihat peta": "View map",
  "Prospek dihapus": "Prospect deleted",
- "Database ini tersimpan di sheet \"Prospek\" (terpisah dari sheet Customer). Tombol Follow Up memindahkan data ke menu Tambah sebagai customer baru.": "This database is stored in the \"Prospek\" sheet (separate from the Customer sheet). The Follow Up button moves the data to the Add menu as a new customer.",
+ "Daftar ini tersimpan di sheet \"Prospek\" (terpisah dari sheet Customer). Tombol Follow Up memindahkan data ke menu Tambah sebagai customer baru.": "This database is stored in the \"Prospek\" sheet (separate from the Customer sheet). The Follow Up button moves the data to the Add menu as a new customer.",
  "Prospek dari pencarian ({0}).": "Prospect from search ({0}).",
  "Alamat: {0}": "Address: {0}",
  "Data prospek dibawa ke form. Lengkapi lalu simpan.": "Prospect data brought to the form. Complete it, then save.",
  "Data prospek dibawa. Periksa nomor WhatsApp (nomor ini mungkin telepon kantor).": "Prospect data brought to the form. Check the WhatsApp number (this may be an office landline).",
- "Dari Database Prospek:": "From Prospect Database:",
+ "Dari Daftar Prospek:": "From Prospect Database:",
  "Lepas": "Detach",
  "Prospek": "Prospecting",
  "API key Google belum diatur (Script properties: GOOGLE_PLACES_API_KEY).": "Google API key has not been set (Script properties: GOOGLE_PLACES_API_KEY).",
@@ -1313,7 +1325,7 @@ const EN = {
  "Contoh: BPK. FERRY KOST. DRAMAGA": "e.g. MR. FERRY KOST. DRAMAGA",
  "Per Bulan": "By Month",
  "Semua Customer": "All Customers",
- "Database Semua Customer": "All Customers Database",
+ "Daftar Semua Customer": "All Customers Database",
  "Cari nama / nomor HP / sales...": "Search name / phone / sales...",
  "Semua sales": "All sales",
  "Semua bulan": "All months",
@@ -1330,14 +1342,14 @@ const EN = {
  "Data customer dibawa ke form. Periksa lalu simpan.": "Customer data copied to the form. Review, then save.",
  "Selesai dari": "Finished from",
  "Sampai": "To",
- "Reset filter": "Reset filters",
+ "Atur ulang filter": "Atur ulang filters",
  "Unduh Excel": "Download Excel",
  "Tidak ada data untuk diunduh.": "No data to download.",
  "{0} customer diunduh": "{0} customers downloaded",
  "dari {0} customer": "of {0} customers",
- "Potensi Rp {0}": "Potential Rp {0}",
+ "Potensi Rp {0}": "Potential IDR {0}",
  "Ketuk judul untuk membuka atau menutup pengaturan.": "Tap a title to open or close its settings.",
- "Sesi berakhir. Silakan login lagi.": "Session expired. Please log in again.",
+ "Sesi berakhir. Silakan masuk lagi.": "Session expired. Please log in again.",
  "Daftar Akun Sales": "Sales Account Sign-up",
  "Masuk sebagai Admin / Store Leader": "Log in as Admin / Store Leader",
  "Masuk sebagai Sales": "Log in as Sales",
@@ -1365,7 +1377,7 @@ const EN = {
  "Password minimal 6 karakter.": "Password must be at least 6 characters.",
  "Konfirmasi password tidak sama.": "Password confirmation does not match.",
  "Akun berhasil dibuat": "Account created",
- "Login berhasil": "Logged in",
+ "Berhasil masuk": "Logged in",
  "Anda sudah keluar": "You have been logged out",
  "Admin / Store Leader": "Admin / Store Leader",
  "Sales": "Sales",
@@ -1375,10 +1387,10 @@ const EN = {
  "Sebagai admin, Anda dapat mengubah password akun ini tanpa password lama. Jika akun Sales belum terdaftar, akunnya dibuatkan.": "As admin you can change this account's password without the old one. If the Sales account is not registered yet, it will be created.",
  "Isi password lama": "Enter the old password",
  "Akun Pengguna": "User Accounts",
- "Reset akun": "Reset account",
- "Akun direset": "Account reset",
+ "Atur ulang akun": "Reset account",
+ "Akun diatur ulang": "Account reset",
  "Belum ada Sales.": "No Sales yet.",
- "Username Sales mengikuti daftar Sales di atas. Sales mendaftar sendiri lewat halaman login. Reset akun jika Sales lupa password atau ingin daftar ulang.": "Sales usernames follow the Sales list above. Sales sign up themselves on the login page. Reset an account if a Sales forgets the password or needs to sign up again.",
+ "Username Sales mengikuti daftar Sales di atas. Sales mendaftar sendiri lewat halaman login. Atur ulang akun jika Sales lupa password atau ingin daftar ulang.": "Sales usernames follow the Sales list above. Sales sign up themselves on the login page. Reset an account if a Sales forgets the password or needs to sign up again.",
  "Simpan Password": "Save Password",
  "Username tidak ditemukan di daftar Sales.": "Username not found in the Sales list.",
  "Akun belum terdaftar. Silakan daftar akun dulu.": "Account not registered yet. Please sign up first.",
@@ -1395,7 +1407,7 @@ const EN = {
  "Buka semua akses untuk Sales": "Open full access for Sales",
  "AKTIF - semua Sales mendapat akses penuh.": "ACTIVE - all Sales have full access.",
  "Nonaktif - Sales hanya melihat data miliknya.": "Off - Sales only see their own data.",
- "Jika aktif, semua akun Sales bisa: melihat semua customer & Sales (daftar, database, dashboard, riwayat), menambah/follow up customer Sales lain, memakai tombol Cari Customer di tab Penawaran, dan Laporan Mingguan. Menu Admin tetap tertutup untuk Sales.": "When on, every Sales account can: see all customers & Sales (list, database, dashboard, history), add/follow up other Sales' customers, use the Find Customers button in the Quotation tab, and the Weekly Report. The Admin menu stays closed to Sales.",
+ "Jika aktif, semua akun Sales bisa: melihat semua customer & Sales (daftar, prospek, dashboard, riwayat), menambah/follow up customer Sales lain, memakai tombol Cari Customer di tab Penawaran, dan Laporan Mingguan. Menu Admin tetap tertutup untuk Sales.": "When on, every Sales account can: see all customers & Sales (list, database, dashboard, history), add/follow up other Sales' customers, use the Find Customers button in the Quotation tab, and the Weekly Report. The Admin menu stays closed to Sales.",
  "Akses penuh Sales diaktifkan": "Full Sales access enabled",
  "Akses penuh Sales dinonaktifkan": "Full Sales access disabled",
  "Pilih Periode": "Choose Period",
@@ -1424,9 +1436,9 @@ const EN = {
  "Telepon (bukan WhatsApp)": "Phone (non-WhatsApp)",
  "Punya website": "Has website",
  "Tanpa nomor telepon": "No phone number",
- "Disetujui oleh (Approved by)": "Approved by",
+ "Disetujui oleh": "Approved by",
  "Contoh: Scandia Botani": "Example: Scandia Botani",
- "Nama ini tampil di dalam tanda kurung ( ) pada kolom tanda tangan, di Preview dan PDF. Kosongkan jika tidak memakai kolom tanda tangan.": "This name appears inside the parentheses ( ) of the signature block, in the Preview and PDF. Leave empty to omit the signature block.",
+ "Nama ini tampil di dalam tanda kurung ( ) pada kolom tanda tangan, di Pratinjau dan PDF. Kosongkan jika tidak memakai kolom tanda tangan.": "This name appears inside the parentheses ( ) of the signature block, in the Preview and PDF. Leave empty to omit the signature block.",
  "Per Sales": "By Sales",
  "Per Alasan": "By Reason",
  "Tutup": "Close",
@@ -1436,7 +1448,7 @@ const EN = {
  "Akun tidak valid.": "Invalid account.",
  "Alasan batal wajib dipilih.": "Cancellation reason is required.",
  "Bulan tidak valid.": "Invalid month.",
- "Catatan / Remark wajib diisi untuk alasan Lainnya.": "Notes / Remark are required when the reason is Other.",
+ "Catatan wajib diisi untuk alasan Lainnya.": "Notes / Remark are required when the reason is Other.",
  "Estimasi nilai transaksi wajib diisi.": "Estimated deal value is required.",
  "Nilai transaksi wajib diisi.": "Deal value is required.",
  "Format tanggal transaksi tidak valid.": "Invalid deal date format.",
@@ -1444,7 +1456,7 @@ const EN = {
  "Tanggal follow up berikutnya harus besok atau setelahnya, agar customer hilang dari Pemberitahuan.": "The next follow-up date must be tomorrow or later so the customer leaves Notifications.",
  "Status \"Transaksi\" dan \"Batal\" wajib ada dan namanya tidak boleh diubah.": "The \"Deal\" and \"Cancelled\" statuses are required and cannot be renamed.",
  "Password admin belum diatur. Tambahkan ADMIN_PASSWORD di Apps Script > Project Settings > Script properties.": "Admin password is not set. Add ADMIN_PASSWORD in Apps Script > Project Settings > Script properties.",
- "AUTH_EXPIRED: Sesi berakhir. Silakan login lagi.": "Session expired. Please sign in again.",
+ "AUTH_EXPIRED: Sesi berakhir. Silakan masuk lagi.": "Session expired. Please sign in again.",
  "Pemberitahuan": "Notifications",
  "Hari ini: {0} • Terlambat: {1}": "Today: {0} • Overdue: {1}",
  "Deal": "Deals",
@@ -1468,6 +1480,19 @@ const EN = {
  "Semua nama sudah rapi.": "All names are already tidy.",
  "Pipeline Penjualan": "Sales Pipeline",
  "Memuat daftar Sales...": "Loading Sales list...",
+ "Hubungkan ke Toko": "Connect to a Store",
+ "Tempel alamat server atau tautan dari Store Leader, atau pindai kode QR.": "Paste the server address or link from the Store Leader, or scan the QR code.",
+ "Alamat server / tautan": "Server address / link",
+ "Pindai QR": "Scan QR",
+ "Hubungkan": "Connect",
+ "Ganti toko / server": "Change store / server",
+ "Memeriksa server...": "Checking server...",
+ "Arahkan kamera ke kode QR toko.": "Point the camera at the store QR code.",
+ "QR bukan dari toko CRM.": "This QR is not from a CRM store.",
+ "Kamera tidak dapat dibuka. Tempel alamat server saja.": "Cannot open the camera. Just paste the server address.",
+ "Alamat tidak valid. Gunakan alamat Web App berakhiran /exec atau tautan dari Store Leader.": "Invalid address. Use the Web App address ending in /exec or the link from the Store Leader.",
+ "Tidak dapat terhubung ke server itu. Periksa alamatnya dan pastikan Web App sudah di-deploy (akses: Anyone).": "Cannot connect to that server. Check the address and make sure the Web App is deployed (access: Anyone).",
+ "Alamat server belum diatur.": "Server address is not set yet.",
  "Server terlalu lama merespons. Periksa sinyal lalu coba lagi.": "The server took too long to respond. Check your signal and try again.",
  "Tidak dapat terhubung ke server. Periksa sinyal internet lalu coba lagi.": "Cannot connect to the server. Check your internet signal and try again.",
  "Tidak ada koneksi internet.": "No internet connection.",
@@ -1477,16 +1502,23 @@ const EN = {
  "Atau tekan tombol Home.": "Or press the Home button.",
  "Kembali ke aplikasi": "Back to the app",
  "Penawaran": "Quotation",
- "Pengaturan": "Settings"
+ "Pengaturan": "Settings",
+ "Pratinjau": "Preview",
+ "Unduh PDF": "Download PDF",
+ "Unduh Word": "Download Word",
+ "Jumlah": "Quantity",
+ "Keterangan": "Remarks",
+ "Rp 0": "IDR 0",
+ "Kembali": "Back"
 };
 const STEN = {Baru: 'New', Dihubungi: 'Contacted', Tertarik: 'Interested', Negosiasi: 'Negotiation', Closing: 'Deal\u200b', Batal: 'Cancelled'};
 const stL = s => LANG === 'en' ? (STEN[s] || DL(s)) : DL(s);           // label status untuk tampilan (nilai asli tetap Indonesia)
 const fmtT = (s, a) => s.replace(/\{(\d+)\|([^|}]*)\|([^}]*)\}/g, (m, i, one, many) => Number(a[i]) === 1 ? one : many)   // {0|follow-up|follow-ups}: pilih bentuk tunggal/jamak
                        .replace(/\{(\d+)\}/g, (m, i) => a[i] == null ? '' : a[i]);
 const RXEN = [
-  [/^(Item \d+): deskripsi wajib diisi\.$/, (m, a) => a + ': description is required.'],
-  [/^(Item \d+): qty wajib diisi\.$/, (m, a) => a + ': quantity is required.'],
-  [/^(Item \d+): harga normal wajib diisi\.$/, (m, a) => a + ': normal price is required.'],
+  [/^(Barang \d+): deskripsi wajib diisi\.$/, (m, a) => a.replace('Barang', 'Item') + ': description is required.'],
+  [/^(Barang \d+): jumlah wajib diisi\.$/, (m, a) => a.replace('Barang', 'Item') + ': quantity is required.'],
+  [/^(Barang \d+): harga normal wajib diisi\.$/, (m, a) => a.replace('Barang', 'Item') + ': normal price is required.'],
   [/^Gagal menyusun dokumen pada tahap "(.+)": (.+)$/, (m, a, b) => 'Failed to build the document at step "' + a + '": ' + b],
   [/^Google Places: (.+)$/, (m, a) => 'Google Places: ' + a],
   [/^Gagal kirim WA: (.+)$/, (m, a) => 'Failed to send WhatsApp: ' + a],
@@ -1611,7 +1643,8 @@ const fmtDate = s => s ? s.split('-').reverse().join('/') : '-';
 const initials = n => String(n).trim().split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase() || '?';
 const avColor = n => AVC[[...String(n)].reduce((a, c) => a + c.charCodeAt(0), 0) % AVC.length];
 const salesNames = () => INIT.sales.map(s => s.nama);
-const rp = n => 'Rp ' + Math.round(n || 0).toLocaleString(LOC());
+const CUR = () => LANG === 'en' ? 'IDR' : 'Rp';
+const rp = n => CUR() + ' ' + Math.round(n || 0).toLocaleString(LOC());
 const rpc = n => { n = n || 0; const u = LANG === 'en' ? [' B', ' m', ' k'] : [' M', ' jt', ' rb']; if (n >= 1e9) return (n / 1e9).toFixed(1).replace('.0', '') + u[0]; if (n >= 1e6) return (n / 1e6).toFixed(1).replace('.0', '') + u[1]; if (n >= 1e3) return Math.round(n / 1e3) + u[2]; return String(Math.round(n)); };
 const monLbl = ym => { const p = String(ym).split('-'); return (MONS[LANG][+p[1] - 1] || p[1]) + ' ' + String(p[0]).slice(2); };
 const monLong = ym => { const p = String(ym).split('-'); return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString(LOC(), {month:'long', year:'numeric'}); };
@@ -1645,7 +1678,7 @@ function run(fn, args, ok, fail, quiet) {
       .withSuccessHandler(r => { if (!quiet) loading(false); if (/^(addCustomer|saveFollowUp|adminSaveMaster|adminTutupBulan|adminSetOpenAccess|adminResetUser|changeMyPassword)$/.test(fn)) cClear(); ok && ok(r); })
       .withFailureHandler(e => {
         if (!quiet) loading(false);
-        if (isExp(e)) { goLogin(tx('Sesi berakhir. Silakan login lagi.')); return; }
+        if (isExp(e)) { goLogin(tx('Sesi berakhir. Silakan masuk lagi.')); return; }
         if (!quiet) toast((e && e.message) || String(e), 'err');
         fail && fail(e);
       });
@@ -1801,7 +1834,7 @@ function toggleFields(p) {
   if (!bt) { $(p + 'Alasan').value = ''; clearErr($(p + 'Alasan')); }
   if (!lain) clearErr($(p === 'm' ? 'mNote' : 'fCatatan'));
   const nl = $(p === 'm' ? 'mNoteLbl' : 'fNoteLbl'), nt = $(p === 'm' ? 'mNote' : 'fCatatan');
-  if (bt) { nl.innerHTML = 'Catatan / Remark' + (lain ? ' <span class="req">*</span>' : ''); nt.placeholder = lain ? 'Jelaskan alasan lainnya...' : 'Penjelasan lebih detail (opsional)...'; }
+  if (bt) { nl.innerHTML = 'Catatan' + (lain ? ' <span class="req">*</span>' : ''); nt.placeholder = lain ? 'Jelaskan alasan lainnya...' : 'Penjelasan lebih detail (opsional)...'; }
   else if (p === 'm') { nl.innerHTML = 'Hasil / Catatan <span class="req">*</span>'; nt.placeholder = st === 'Closing' ? 'Catatan closing...' : 'Apa hasil follow up hari ini?'; }
   else { nl.innerHTML = 'Catatan <span class="req">*</span>'; nt.placeholder = 'Catatan awal...'; }
 }
@@ -2001,7 +2034,7 @@ function paintRace(r) {
   } else { $('raceLg').innerHTML = ''; $('leader').innerHTML = '<div class="sub" style="padding:14px 0">' + esc(tx('Memuat...')) + '</div>'; return; }
   rows.sort((a, b) => b.total - a.total || (b.cl || 0) - (a.cl || 0) || (b.tot || 0) - (a.tot || 0));
   const tgtMax = Math.max(1, ...rows.map(x => x.target)), ax = Math.max(tgtMax, ...rows.map(x => x.total)) * 1.08;
-  const seg = (v, c) => { const w = v / ax * 100; return `<i class="${c}" style="width:${w}%">${w >= 15 ? 'Rp ' + rpc(v) : ''}</i>`; };
+  const seg = (v, c) => { const w = v / ax * 100; return `<i class="${c}" style="width:${w}%">${w >= 15 ? CUR() + ' ' + rpc(v) : ''}</i>`; };
   $('raceLg').innerHTML = `<span><i class="fu"></i>Follow Up</span><span><i class="wi"></i>Walk In</span><span class="tg">┆ ${tx('Target')}</span><div class="rnote">${tx('Follow Up = nilai transaksi aplikasi ÷ 1,11. Walk In = selisih dari Pencapaian.')}</div>`;
   $('leader').innerHTML = rows.length ? rows.map((x, k) =>
     `<div class="lb"><div class="medal ${k < 3 ? 'm' + (k + 1) : ''}">${k < 3 ? ic('crown', 15) : k + 1}</div>
@@ -2019,8 +2052,8 @@ function renderDash(r) {
     $('kNilai').textContent = rp(r.nilaiTotal);
     $('kEst').textContent = rp(r.estimasiBulan);
     $('kCapai').textContent = r.estimasiBulan ? Math.round(r.nilaiTotal / r.estimasiBulan * 100) + '%' : '-';
-    $('kPot').textContent = 'Rp ' + rpc(r.potensiTotal || 0);
-    $('kAvg').textContent = 'Rp ' + rpc((r.nilaiByStatus || {})['Batal'] || 0); baCoachShow(r);
+    $('kPot').textContent = CUR() + ' ' + rpc(r.potensiTotal || 0);
+    $('kAvg').textContent = CUR() + ' ' + rpc((r.nilaiByStatus || {})['Batal'] || 0); baCoachShow(r);
     $('ring').style.setProperty('--p', Math.min(r.rate, 100) + '%');
     $('greetTxt').textContent = r.overdue.length ? tx('{0} follow up menunggu tindakan', r.overdue.length) : tx('Semua follow up on track');
     paintRace(r);
@@ -2123,7 +2156,7 @@ function openBatal(keep) {
       const bs = D.sales || {}, tot = s => Object.keys(bs[s]).reduce((a, k) => a + bs[s][k].n, 0), val = s => Object.keys(bs[s]).reduce((a, k) => a + bs[s][k].nilai, 0);
       const sl = Object.keys(bs).sort((a, b) => tot(b) - tot(a) || val(b) - val(a));
       $('baList').innerHTML = sl.length ? sl.map(s => { const o = bs[s], n = tot(s), ks = Object.keys(o).sort((a, b) => o[b].n - o[a].n || o[b].nilai - o[a].nilai);
-        return `<div class="bsl"><div class="bh"><b translate="no">${esc(s)}</b><span class="bv"><span class="c1">${tx('{0} customer', n)}</span><span class="c2">Rp ${rpc(val(s))}</span></span></div>` +
+        return `<div class="bsl"><div class="bh"><b translate="no">${esc(s)}</b><span class="bv"><span class="c1">${tx('{0} customer', n)}</span><span class="c2">${CUR()} ${rpc(val(s))}</span></span></div>` +
           ks.map(k => `<div class="ba sub ${isCur ? '' : 'ro'}"${go(k, s)}><div class="bh"><b translate="no">${esc(nm(k))}</b><span class="bv"><span class="c1">${o[k].n}</span><span class="c2"><em>${Math.round(o[k].n / n * 100)}%</em></span></span></div><div class="bb"><i style="width:${Math.max(4, o[k].n / o[ks[0]].n * 100)}%"></i></div></div>`).join('') + '</div>'; }).join('')
         : emptyBox('folder', isCur ? 'Belum ada customer Batal bulan ini.' : 'Belum ada data Batal pada arsip bulan ini.');
     }
@@ -2172,9 +2205,9 @@ function fwPaint(r) {
   const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
   const chg = (a, b) => (!pv || !b || !Math.round((a - b) / b * 100)) ? '' : `<em class="${a >= b ? 'up' : 'dn'}">${a >= b ? '▲' : '▼'} ${Math.abs(Math.round((a - b) / b * 100))}%</em>`;
   $('fwKpi').innerHTML =
-    `<div class="fk fu"><span>Follow Up</span><b title="${esc(rp(d.fu))}">Rp ${rpc(d.fu)}</b><small>${pct(d.fu, d.total)}% ${tx('dari total')} ${chg(d.fu, pv && pv.fu)}</small></div>` +
-    `<div class="fk wi"><span>Walk In</span><b title="${esc(rp(d.wi))}">Rp ${rpc(d.wi)}</b><small>${d.total ? 100 - pct(d.fu, d.total) : 0}% ${tx('dari total')} ${chg(d.wi, pv && pv.wi)}</small></div>` +
-    `<div class="fk"><span>Total</span><b title="${esc(rp(d.total))}">Rp ${rpc(d.total)}</b><small>${esc(monLong(sel))} ${chg(d.total, pv && pv.total)}</small></div>`;
+    `<div class="fk fu"><span>Follow Up</span><b title="${esc(rp(d.fu))}">${CUR()} ${rpc(d.fu)}</b><small>${pct(d.fu, d.total)}% ${tx('dari total')} ${chg(d.fu, pv && pv.fu)}</small></div>` +
+    `<div class="fk wi"><span>Walk In</span><b title="${esc(rp(d.wi))}">${CUR()} ${rpc(d.wi)}</b><small>${d.total ? 100 - pct(d.fu, d.total) : 0}% ${tx('dari total')} ${chg(d.wi, pv && pv.wi)}</small></div>` +
+    `<div class="fk"><span>Total</span><b title="${esc(rp(d.total))}">${CUR()} ${rpc(d.total)}</b><small>${esc(monLong(sel))} ${chg(d.total, pv && pv.total)}</small></div>`;
   const bars = d.rows.slice().sort((a, b) => (b.fu + b.wi) - (a.fu + a.wi)).map(x => { const t = x.fu + x.wi, f = pct(x.fu, t);
     return `<div class="fr"><b>${esc(x.s)}</b><div class="fb">${t ? `<i class="fu" style="width:${f}%">${f >= 14 ? f + '%' : ''}</i><i class="wi" style="width:${100 - f}%">${100 - f >= 14 ? (100 - f) + '%' : ''}</i>` : '<i class="no" style="width:100%"></i>'}</div><span>${rp(t)}</span></div>`; }).join('');
   $('fwSales').innerHTML = bars || '<div class="sub">-</div>';
@@ -2207,7 +2240,7 @@ function drawCharts(r) {
     options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => { const st = r.statuses[c.dataIndex]; return stL(st) + ': ' + c.parsed + ' (' + rp((r.nilaiByStatus || {})[st] || 0) + ')'; }}}} }
   });
   $('stLegend').innerHTML = r.statuses.map((st, i) => { const n = r.byStatus[st] || 0, v = (r.nilaiByStatus || {})[st] || 0;
-    return `<div class="stl" title="${esc(rp(v))}"><i style="background:${colorOf(st, i)}"></i><span class="stn">${esc(stL(st))}</span><b>${n}</b><span class="stv"><span class="f">${rp(v)}</span><span class="c">Rp ${rpc(v)}</span></span></div>`; }).join('');
+    return `<div class="stl" title="${esc(rp(v))}"><i style="background:${colorOf(st, i)}"></i><span class="stn">${esc(stL(st))}</span><b>${n}</b><span class="stv"><span class="f">${rp(v)}</span><span class="c">${CUR()} ${rpc(v)}</span></span></div>`; }).join('');
   const lbl = c => c.dataset.label + ': ' + rp(c.parsed.x !== undefined && c.chart.options.indexAxis === 'y' ? c.parsed.x : c.parsed.y);
   charts.nilai = new Chart($('chNilai'), {
     type: 'bar',
@@ -2286,7 +2319,7 @@ function submitAdd() {
     ['fNilai', 'Nilai closing wajib diisi (lebih dari 0)', st !== 'Closing' || numVal($('fNilai').value) > 0],
     ['fTglClose', 'Tanggal closing wajib diisi', st !== 'Closing' || !!$('fTglClose').value],
     ['fAlasan', 'Pilih alasan batal', st !== 'Batal' || $('fAlasan').value !== ''],
-    ['fCatatan', st === 'Batal' ? 'Jelaskan alasan lainnya di Catatan / Remark' : 'Catatan wajib diisi', st === 'Batal' ? ($('fAlasan').value !== 'Lainnya' || $('fCatatan').value.trim() !== '') : $('fCatatan').value.trim() !== '']
+    ['fCatatan', st === 'Batal' ? 'Jelaskan alasan lainnya di Catatan' : 'Catatan wajib diisi', st === 'Batal' ? ($('fAlasan').value !== 'Lainnya' || $('fCatatan').value.trim() !== '') : $('fCatatan').value.trim() !== '']
   ]);
   if (!ok) return;
   const d = {nama: $('fNama').value.trim(), hp: $('fHp').value.trim(), produk: $('fProduk').value.trim(), estimasi: numVal($('fEst').value), sumber: $('fSumber').value,
@@ -2350,7 +2383,7 @@ function submitFU() {
     ['mNilai', 'Nilai closing wajib diisi (lebih dari 0)', st !== 'Closing' || numVal($('mNilai').value) > 0],
     ['mTglClose', 'Tanggal closing wajib diisi', st !== 'Closing' || !!$('mTglClose').value],
     ['mAlasan', 'Pilih alasan batal', st !== 'Batal' || $('mAlasan').value !== ''],
-    ['mNote', st === 'Batal' ? 'Jelaskan alasan lainnya di Catatan / Remark' : 'Hasil / catatan wajib diisi', st === 'Batal' ? ($('mAlasan').value !== 'Lainnya' || $('mNote').value.trim() !== '') : $('mNote').value.trim() !== '']
+    ['mNote', st === 'Batal' ? 'Jelaskan alasan lainnya di Catatan' : 'Hasil / catatan wajib diisi', st === 'Batal' ? ($('mAlasan').value !== 'Lainnya' || $('mNote').value.trim() !== '') : $('mNote').value.trim() !== '']
   ]);
   if (!ok) return;
   const d = {id: curCust.id, status: st, nextFU: done ? '' : $('mNext').value, channel: $('mChannel').value, catatan: $('mNote').value.trim(), alasan: st === 'Batal' ? $('mAlasan').value : '',
@@ -2388,7 +2421,7 @@ function renderBulan() {
     <h2><i class="hi">${ic('list', 17)}</i>${tx('Ringkasan {0}', monLong(d.bulan))}<small>${d.sumber === 'arsip' ? tx('dari arsip') : tx('dihitung langsung')}</small></h2>
     <div class="bigval"><div><small>Total nilai closing</small><b>${rp(t.nilai)}</b></div><div class="bv2"><span>${tx('{0} closing', t.closing)}</span><small>${tx('Win rate {0}%', t.win)}</small></div></div>
     <div class="mini mini3" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px">
-      <div><b>${t.baru}</b><span>Customer baru</span></div><div><b>${t.fu}</b><span>Follow up</span></div><div><b>Rp ${rpc(t.est)}</b><span>Estimasi nilai</span></div>
+      <div><b>${t.baru}</b><span>Customer baru</span></div><div><b>${t.fu}</b><span>Follow up</span></div><div><b>${CUR()} ${rpc(t.est)}</b><span>Estimasi nilai</span></div>
     </div>
     ${d.ringkasan.length ? `<div class="wrap-x"><table>${tb}</table></div>` : emptyBox('folder', 'Belum ada data untuk bulan ini.')}
     ${d.isCurrent ? '<p class="hint">Bulan berjalan: angka bertambah seiring follow up dan closing. Customer yang masih berjalan ada di menu Customer.</p>' : ''}</div>`;
@@ -2469,7 +2502,7 @@ function acRender() {
   const sumN = a => a.reduce((t, x) => t + (Number(x.nilai) || 0), 0), sumE = a => a.reduce((t, x) => t + (Number(x.est) || 0), 0);
   $('acSum').innerHTML = `<div class="acs">
     <div class="all"><span class="l">${tx('Ditampilkan')}</span><b>${v.length}</b><small>${tx('dari {0} customer', all.length)}</small></div>
-    <div class="ok"><span class="l">${esc(stL('Closing'))}</span><b>${cl.length}</b><small>Rp ${rpc(sumN(cl))}</small></div>
+    <div class="ok"><span class="l">${esc(stL('Closing'))}</span><b>${cl.length}</b><small>${CUR()} ${rpc(sumN(cl))}</small></div>
     <div class="bad"><span class="l">${esc(stL('Batal'))}</span><b>${bt.length}</b><small>${tx('Potensi Rp {0}', rpc(sumE(bt)))}</small></div></div>`;
   const row = x => {
     const done = acDone(x.status), ok = hpOk(x.hp);
@@ -2543,7 +2576,7 @@ function acExport() {
   const v = AC.view || []; if (!v.length) { toast(tx('Tidak ada data untuk diunduh.'), 'err'); return; }
   const en = LANG === 'en';
   const head = en ? ['Name', 'Phone', 'Sales', 'Product', 'Source', 'Status', 'Date added', 'Date finished', 'Closing value', 'Estimate', 'Cancellation reason', 'Remark', 'Data origin']
-                  : ['Nama Customer', 'No HP', 'Sales', 'Produk', 'Sumber', 'Status', 'Tanggal Masuk', 'Tanggal Selesai', 'Nilai Closing', 'Estimasi', 'Alasan Batal', 'Catatan / Remark', 'Asal Data'];
+                  : ['Nama Customer', 'No HP', 'Sales', 'Produk', 'Sumber', 'Status', 'Tanggal Masuk', 'Tanggal Selesai', 'Nilai Closing', 'Estimasi', 'Alasan Batal', 'Catatan', 'Asal Data'];
   const rows = [head].concat(v.map(x => [x.nama, x.hp, x.sales, x.produk, x.sumber, stL(x.status), x.tglInput || '', x.tglSelesai || '', Number(x.nilai) || 0, Number(x.est) || 0, x.status === 'Batal' ? alL(x.alasan) : '', x.catatan || '', x.src === 'arsip' ? (en ? 'Archive' : 'Arsip') : (en ? 'Active' : 'Aktif')]));
   const d = new Date(), p = n => String(n).padStart(2, '0');
   const name = 'semua-customer-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.xlsx';
@@ -2665,7 +2698,7 @@ function psSimpan() {
   $('btnPsSave').disabled = true;
   run('simpanProspek', [items, PS.meta], r => {
     items.forEach(x => x.tersimpan = true); PS.sel = new Set(); PS.db = null; psRender(); beep('ok');
-    toast(r.lewati ? tx('{0} prospek disimpan ({1} sudah ada)', r.tambah, r.lewati) : tx('{0} prospek disimpan ke Database', r.tambah), 'ok');
+    toast(r.lewati ? tx('{0} prospek disimpan ({1} sudah ada)', r.tambah, r.lewati) : tx('{0} prospek disimpan ke Daftar Prospek', r.tambah), 'ok');
   }, () => psRender());
 }
 
@@ -2693,9 +2726,9 @@ function dbKontakOpts(l, cur) {
 function dbRender() {
   const box = $('dbList'); if (!box) return;
   const l = PS.db; if (!l) { box.innerHTML = ''; return; }
-  const cnt = {ALL: l.length, BELUM: l.filter(x => x.status !== 'Sudah Follow Up').length, SUDAH: l.filter(x => x.status === 'Sudah Follow Up').length};
+  const cnt = {ALL: l.length, BELUM: l.filter(x => x.status !== 'Sudah Dihubungi').length, SUDAH: l.filter(x => x.status === 'Sudah Dihubungi').length};
   $('dbCount').textContent = tx('{0} prospek', l.length);
-  const F = {ALL: tx('Semua'), BELUM: tx('Belum Follow Up'), SUDAH: tx('Sudah Follow Up')};
+  const F = {ALL: tx('Semua'), BELUM: tx('Belum Dihubungi'), SUDAH: tx('Sudah Dihubungi')};
   $('dbChips').innerHTML = Object.keys(F).map(k => `<button class="chip${PS.filter === k ? ' on' : ''}" onclick="PS.filter='${k}';dbRender()">${F[k]} (${cnt[k]})</button>`).join('');
   if (PS.fk && !l.some(x => String(x.kategori || '').trim().toLowerCase() === PS.fk)) PS.fk = '';
   if (PS.fl && !l.some(x => String(x.lokasi || '').trim().toLowerCase() === PS.fl)) PS.fl = '';
@@ -2704,13 +2737,13 @@ function dbRender() {
     <select translate="no" aria-label="${tx('Jenis kontak')}" style="grid-column:1/-1" onchange="PS.fc=this.value;dbRender()">${dbKontakOpts(l, PS.fc)}</select>`;
   const q = $('dbQ').value.trim().toLowerCase();
   const v = l.filter(x => (!PS.fk || String(x.kategori || '').trim().toLowerCase() === PS.fk) && (!PS.fl || String(x.lokasi || '').trim().toLowerCase() === PS.fl) && (!PS.fc || kontakTipe(x).includes(PS.fc))
-    && (PS.filter === 'ALL' || (PS.filter === 'SUDAH') === (x.status === 'Sudah Follow Up'))
+    && (PS.filter === 'ALL' || (PS.filter === 'SUDAH') === (x.status === 'Sudah Dihubungi'))
     && (!q || (x.nama + ' ' + x.alamat + ' ' + x.telp + ' ' + x.kategori).toLowerCase().includes(q)));
-  if (!v.length) { box.innerHTML = emptyBox('database', l.length ? tx('Tidak ada data yang cocok.') : tx('Database masih kosong. Cari customer di menu "Cari Customer" lalu simpan hasilnya.')); return; }
+  if (!v.length) { box.innerHTML = emptyBox('database', l.length ? tx('Tidak ada data yang cocok.') : tx('Daftar prospek masih kosong. Cari customer di menu "Cari Customer" lalu simpan hasilnya.')); return; }
   box.innerHTML = v.map(x => {
-    const done = x.status === 'Sudah Follow Up', num = psHp(x.telp);
+    const done = x.status === 'Sudah Dihubungi', num = psHp(x.telp);
     return `<div class="dbit"><div><span class="nm" translate="no">${esc(x.nama)}</span>${x.kategori ? `<span class="tag" translate="no">${esc(x.kategori)}</span>` : ''}
-      ${done ? `<span class="tag ok">${tx('Sudah Follow Up')}</span>` : `<span class="tag pu">${tx('Belum Follow Up')}</span>`}</div>
+      ${done ? `<span class="tag ok">${tx('Sudah Dihubungi')}</span>` : `<span class="tag pu">${tx('Belum Dihubungi')}</span>`}</div>
       <small translate="no">${x.alamat ? esc(x.alamat) : '-'}</small>
       <small translate="no">${ic('phone', 12)} ${x.telp ? esc(x.telp) : '-'} &bull; ${esc(x.sumber)}${x.lokasi ? ' &bull; ' + esc(x.lokasi) : ''}</small>
       ${done ? `<small>${tx('Di-follow up pada {0}', x.tglFU || '-')}</small>` : ''}
@@ -2749,7 +2782,7 @@ function psBar() {
   const b = $('fProspekBar'); if (!b) return;
   if (!PS.link) { b.style.display = 'none'; b.innerHTML = ''; return; }
   b.style.display = 'flex';
-  b.innerHTML = `<span>${ic('database', 14)} ${tx('Dari Database Prospek:')} <b translate="no">${esc(PS.link.nama)}</b></span><button class="btn sm soft" onclick="psUnlink()">${tx('Lepas')}</button>`;
+  b.innerHTML = `<span>${ic('database', 14)} ${tx('Dari Daftar Prospek:')} <b translate="no">${esc(PS.link.nama)}</b></span><button class="btn sm soft" onclick="psUnlink()">${tx('Lepas')}</button>`;
 }
 function psUnlink() { PS.link = null; psBar(); }
 
@@ -2769,15 +2802,15 @@ function pReset() {
 }
 function pItemHTML(it, i) {
   return `<div class="card">
-    <h2><i class="hi">${ic('box', 17)}</i>Item ${i + 1}<small><button class="xbtn" style="width:36px;height:34px" title="Hapus item" onclick="pDel(${i})">${ic('trash', 15)}</button></small></h2>
+    <h2><i class="hi">${ic('box', 17)}</i>${LANG === 'en' ? 'Item' : 'Barang'} ${i + 1}<small><button class="xbtn" style="width:36px;height:34px" title="Hapus barang" onclick="pDel(${i})">${ic('trash', 15)}</button></small></h2>
     <label style="margin-top:0">SKU / cari produk</label>
     <input id="pSku_${i}" value="${esc(it.sku)}" placeholder="Ketik SKU atau nama produk" autocomplete="off" oninput="pSkuInput(${i}, this.value)">
     <div id="pSug_${i}"></div>
     <label>Deskripsi <span class="req">*</span></label><textarea id="pDesk_${i}" style="min-height:64px" oninput="pSet(${i}, 'desk', this.value)">${esc(it.desk)}</textarea>
-    <div class="row"><div><label>Qty <span class="req">*</span></label><input id="pQty_${i}" inputmode="numeric" value="${nilaiFmt(it.qty)}" oninput="pNum(${i}, 'qty', this)"></div>
+    <div class="row"><div><label>Jumlah <span class="req">*</span></label><input id="pQty_${i}" inputmode="numeric" value="${nilaiFmt(it.qty)}" oninput="pNum(${i}, 'qty', this)"></div>
     <div><label>Harga Normal <span class="req">*</span></label><input id="pNor_${i}" inputmode="numeric" value="${nilaiFmt(it.normal)}" oninput="pNum(${i}, 'normal', this)"></div></div>
     <div class="row"><div><label>Harga Promo</label><input id="pPro_${i}" inputmode="numeric" value="${nilaiFmt(it.promo)}" oninput="pNum(${i}, 'promo', this)"></div>
-    <div><label>Remark</label><input id="pRem_${i}" value="${esc(it.remark)}" oninput="pSet(${i}, 'remark', this.value)"></div></div>
+    <div><label>Keterangan</label><input id="pRem_${i}" value="${esc(it.remark)}" oninput="pSet(${i}, 'remark', this.value)"></div></div>
     <p class="hint" id="pSub_${i}"></p>
     <label>Foto produk <span style="font-weight:500">(opsional)</span></label>
     <div class="fotoRow"><div class="fthumb" id="pThumb_${i}">${thumbHTML(it)}</div>
@@ -2898,7 +2931,7 @@ function pValidate() {
   ];
   P.items.forEach((it, i) => {
     rules.push(['pDesk_' + i, 'Deskripsi wajib diisi', String(it.desk).trim() !== '']);
-    rules.push(['pQty_' + i, 'Qty wajib diisi', numVal(it.qty) > 0]);
+    rules.push(['pQty_' + i, 'Jumlah wajib diisi', numVal(it.qty) > 0]);
     rules.push(['pNor_' + i, 'Harga normal wajib diisi', numVal(it.normal) > 0]);
   });
   return validate(rules);
@@ -2926,15 +2959,15 @@ function paperHTML(q) {
   const tg = q.tanggal ? q.tanggal.split('-').reverse().join('/') : '';
   const syarat = String(q.syarat || '').split('\n').filter(x => x.trim()).map(x => `<div>${esc(x)}</div>`).join('');
   const notes = String(q.catatan || '').split('\n').filter(x => x.trim());
-  const note = notes.length ? `<div style="height:14px"></div><div>Note:</div>` + notes.map(x => `<div>${esc(x)}</div>`).join('') : '';
+  const note = notes.length ? `<div style="height:14px"></div><div>${en ? 'Note:' : 'Catatan:'}</div>` + notes.map(x => `<div>${esc(x)}</div>`).join('') : '';
   return `<table style="margin-bottom:12px"><tr>
       <td style="width:55%;vertical-align:top"><img src="${logo}" style="width:150px;display:block"></td>
       <td style="vertical-align:top;text-align:right;font-family:'Times New Roman',serif;font-size:10px;line-height:1.35"><b style="font-family:Arial">${esc(pt.nama)}</b><br>${en ? 'Tax ID (NPWP) : ' : 'NPWP : '}${esc(pt.npwp)}<br>${esc(pt.alamat).replace(/\n/g, '<br>')}</td></tr></table>
     <div style="text-align:center;font-weight:bold;font-size:17px;margin:14px 0 2px">${en ? 'QUOTATION' : 'PENAWARAN HARGA'}</div>
     <div style="text-align:center;font-size:10px;margin-bottom:10px">${esc(q.nomor)} &nbsp;&bull;&nbsp; ${esc(tg)}</div>
-    <div style="border-top:4px double #000;padding:5px 0 6px;font-weight:bold;font-size:13px;margin-bottom:6px">TO : ${esc(q.kepada).toUpperCase()}</div>
+    <div style="border-top:4px double #000;padding:5px 0 6px;font-weight:bold;font-size:13px;margin-bottom:6px">${en ? 'TO' : 'KEPADA'} : ${esc(q.kepada).toUpperCase()}</div>
     <table style="table-layout:fixed"><colgroup><col style="width:11%"><col style="width:16%"><col style="width:28%"><col style="width:6%"><col style="width:13%"><col style="width:13%"><col style="width:13%"></colgroup>
-      <tr><th style="${th}">SKU</th><th style="${th}">PHOTO</th><th style="${th}">DESCRIPTION</th><th style="${th}">QTY</th><th style="${th}">${en ? 'NORMAL PRICE' : 'HARGA NORMAL'}</th><th style="${th}">${en ? 'PROMO PRICE' : 'HARGA PROMO'}</th><th style="${th}">REMARK</th></tr>
+      <tr><th style="${th}">SKU</th><th style="${th}">${en ? 'PHOTO' : 'FOTO'}</th><th style="${th}">${en ? 'DESCRIPTION' : 'DESKRIPSI'}</th><th style="${th}">${en ? 'QTY' : 'JML'}</th><th style="${th}">${en ? 'NORMAL PRICE' : 'HARGA NORMAL'}</th><th style="${th}">${en ? 'PROMO PRICE' : 'HARGA PROMO'}</th><th style="${th}">${en ? 'REMARK' : 'KETERANGAN'}</th></tr>
       ${rows}
       <tr><td colspan="4" style="background:#ffff00;border:1px solid #000;padding:5px"></td><td style="background:#ffff00;border:1px solid #000;padding:5px;text-align:right;font-weight:bold">${fmtC(tn)}</td><td style="background:#ffff00;border:1px solid #000;padding:5px;text-align:right;font-weight:bold">${tp ? fmtC(tp) : ''}</td><td style="background:#ffff00;border:1px solid #000"></td></tr>
     </table>
@@ -3003,7 +3036,7 @@ function pLoad(q, baru) {
 }
 function pEdit(id) { run('getProject', [id], q => { pLoad(q, false); projView('buat'); }); }
 function pDup(id) {
-  run('getProject', [id], q => run('getProjectInit', [], d => { P.init = d; pLoad(q, true); projView('buat'); toast('Penawaran diduplikat. Periksa lalu preview.', 'ok'); }));
+  run('getProject', [id], q => run('getProjectInit', [], d => { P.init = d; pLoad(q, true); projView('buat'); toast('Penawaran diduplikat. Periksa lalu pratinjau.', 'ok'); }));
 }
 function pQuick(id, fmt) {
   toast(tx('Membuat file {0}...', fmt === 'pdf' ? 'PDF' : 'Word'));
@@ -3082,13 +3115,13 @@ function renderAdmin() {
   <button class="btn block" id="btnSaveMaster" onclick="saveMaster()">${ic('save', 17)}Simpan Master</button>
 
   <div class="card" style="margin-top:14px">
-    <h2><i class="hi">${ic('archive', 17)}</i>Arsip & Reset Bulanan</h2>
+    <h2><i class="hi">${ic('archive', 17)}</i>Arsip & Pengosongan Bulanan</h2>
     <p class="sub" style="margin:0 0 8px">Setiap awal bulan, customer Closing/Batal bulan lalu otomatis dipindah ke sheet <b translate="no">Rekap YYYY-MM</b>, ringkasannya masuk sheet <b translate="no">Riwayat</b>, lalu angka dashboard mulai dari nol. Customer yang masih berjalan tetap dibawa.</p>
     <div class="row">
       <button class="btn sm soft" onclick="arm(this,'a1',()=>tutup(false))">${ic('archive', 15)}Arsipkan bulan lalu</button>
-      <button class="btn sm danger" onclick="arm(this,'a2',()=>tutup(true))">${ic('archive', 15)}Arsipkan & reset sekarang</button>
+      <button class="btn sm danger" onclick="arm(this,'a2',()=>tutup(true))">${ic('archive', 15)}Arsipkan & kosongkan sekarang</button>
     </div>
-    <div class="note">"Arsipkan & reset sekarang" ikut memindahkan Closing/Batal bulan berjalan, jadi dashboard kembali kosong. Ketuk dua kali untuk konfirmasi.</div>
+    <div class="note">"Arsipkan & kosongkan sekarang" ikut memindahkan Closing/Batal bulan berjalan, jadi dashboard kembali kosong. Ketuk dua kali untuk konfirmasi.</div>
   </div>
 
   <div class="card">
@@ -3113,15 +3146,15 @@ function renderAdmin() {
     <h2><i class="hi">${ic('lock', 17)}</i>Akses Sales</h2>
     <div class="arow" style="align-items:center;gap:12px"><div style="flex:1;min-width:0"><b>Buka semua akses untuk Sales</b><div class="sub" style="margin:3px 0 0">${(INIT && INIT.openAccess) ? tx('AKTIF - semua Sales mendapat akses penuh.') : tx('Nonaktif - Sales hanya melihat data miliknya.')}</div></div>
       <label class="sw"><input type="checkbox" id="openAcc" ${(INIT && INIT.openAccess) ? 'checked' : ''} onchange="setOpen(this.checked)"><span></span></label></div>
-    <div class="note" style="margin-top:10px">Jika aktif, semua akun Sales bisa: melihat semua customer & Sales (daftar, database, dashboard, riwayat), menambah/follow up customer Sales lain, memakai tombol Cari Customer di tab Penawaran, dan Laporan Mingguan. Menu Admin tetap tertutup untuk Sales.</div>
+    <div class="note" style="margin-top:10px">Jika aktif, semua akun Sales bisa: melihat semua customer & Sales (daftar, prospek, dashboard, riwayat), menambah/follow up customer Sales lain, memakai tombol Cari Customer di tab Penawaran, dan Laporan Mingguan. Menu Admin tetap tertutup untuk Sales.</div>
   </div>
 
   <div class="card">
     <h2><i class="hi">${ic('users', 17)}</i>Akun Pengguna</h2>
-    <p class="sub" style="margin:0 0 8px">Username Sales mengikuti daftar Sales di atas. Sales mendaftar sendiri lewat halaman login. Reset akun jika Sales lupa password atau ingin daftar ulang.</p>
+    <p class="sub" style="margin:0 0 8px">Username Sales mengikuti daftar Sales di atas. Sales mendaftar sendiri lewat halaman login. Atur ulang akun jika Sales lupa password atau ingin daftar ulang.</p>
     ${ADM.users.filter(u => u.role === 'sales').map(u => `<div class="arow" style="align-items:center;gap:8px"><b translate="no" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">${esc(u.nama)}</b>
       <span class="badge-lock" style="${u.registered ? 'background:#d1fae5;color:#047857' : ''}">${u.registered ? tx('terdaftar') : tx('belum daftar')}</span>
-      ${u.registered ? `<button class="btn sm dark" data-u="${esc(u.nama)}" onclick="arm(this,'ru'+this.dataset.u,()=>resetUser(this.dataset.u))">Reset akun</button>` : ''}</div>`).join('') || '<div class="sub">Belum ada Sales.</div>'}
+      ${u.registered ? `<button class="btn sm dark" data-u="${esc(u.nama)}" onclick="arm(this,'ru'+this.dataset.u,()=>resetUser(this.dataset.u))">Atur ulang akun</button>` : ''}</div>`).join('') || '<div class="sub">Belum ada Sales.</div>'}
   </div>`;
   accInit($('adminBox'));
   pwUserChg(); paintSel('pwUser'); paintTheme();
@@ -3182,7 +3215,7 @@ function changePw() {
 function setOpen(on) {
   arun('adminSetOpenAccess', [on], r => { INIT.openAccess = !!(r && r.openAccess); toast(INIT.openAccess ? 'Akses penuh Sales diaktifkan' : 'Akses penuh Sales dinonaktifkan', 'ok'); renderAdmin(); }, () => { $('openAcc').checked = !on; });
 }
-function resetUser(u) { arun('adminResetUser', [u], () => { toast('Akun direset', 'ok'); loadAdmin(); }); }
+function resetUser(u) { arun('adminResetUser', [u], () => { toast('Akun diatur ulang', 'ok'); loadAdmin(); }); }
 
 /* ============ TEMA ============ */
 let THEME = 'system';
@@ -3239,6 +3272,7 @@ function goLogin(msg) {
   $('loginOv').classList.add('show'); document.body.classList.add('lg-open');
   LG.mode = 'login'; lgPaint();
   lgLoad(0);
+  if (!(window.crmGetUrl && crmGetUrl())) srvOpen();
   if (msg) toast(msg, 'err');
 }
 function lgRole(r) { LG.role = r; if (r === 'admin') LG.mode = 'login'; lgPaint(); beep('tap'); }
@@ -3255,6 +3289,7 @@ function lgPaint() {
   $('lgSwitch').style.display = adm ? 'none' : 'block';
   $('lgSwitch').innerHTML = reg ? tx('Sudah punya akun?') + ' <a href="#" onclick="lgMode(\'login\');return false">' + esc(tx('Masuk di sini')) + '</a>' : tx('Belum punya akun?') + ' <a href="#" onclick="lgMode(\'daftar\');return false">' + esc(tx('Daftar akun')) + '</a>';
   $('lgPw').setAttribute('autocomplete', reg ? 'new-password' : 'current-password');
+  if (LG.info && LG.info.toko) document.querySelector('.lgbrand small').textContent = LG.info.toko;
   const cur = $('lgUser').value, sl = (LG.info && LG.info.sales) || [];
   setTimeout(() => paintSel('lgUser'), 0);
   $('lgUser').innerHTML = '<option value="">' + esc(tx('Pilih username')) + '</option>' + sl.map(x =>
@@ -3266,6 +3301,47 @@ function lgPaint() {
 function lgEye(id, btn) {
   const el = $(id), on = el.type === 'password'; el.type = on ? 'text' : 'password';
   $('lgPw2').type = $('lgPw').type; btn.textContent = tx(on ? 'Sembunyikan' : 'Tampilkan');
+}
+let srvStream = null, srvTimer = null;
+function srvMsg(m, err) { const e = $('srvMsg'); e.textContent = m ? tx(m) : ''; e.className = err ? 'err' : ''; }
+function srvOpen(m) {
+  $('srvOv').classList.add('show'); $('srvIn').value = ''; srvMsg(m || '', !!m);
+  $('srvScanBtn').style.display = (window.BarcodeDetector && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) ? '' : 'none';
+  $('srvCancel').style.display = window.crmGetUrl && crmGetUrl() ? '' : 'none';
+}
+window.crmShowServer = () => { if (!$('srvOv').classList.contains('show')) srvOpen(); };
+function srvClose() { srvStop(); $('srvOv').classList.remove('show'); }
+function srvParse(s) {
+  s = String(s || '').trim();
+  try { if (/[?&]s=/.test(s)) s = new URL(s).searchParams.get('s') || s; } catch (e) {}
+  return crmValidUrl(s) ? s : '';
+}
+function srvStop() { clearInterval(srvTimer); if (srvStream) { srvStream.getTracks().forEach(t => t.stop()); srvStream = null; } $('srvVid').style.display = 'none'; }
+async function srvScan() {
+  try {
+    const det = new BarcodeDetector({ formats: ['qr_code'] });
+    srvStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    const v = $('srvVid'); v.srcObject = srvStream; v.style.display = 'block'; await v.play(); srvMsg('Arahkan kamera ke kode QR toko.');
+    srvTimer = setInterval(async () => {
+      try {
+        const c = await det.detect(v);
+        if (c.length) { const u = srvParse(c[0].rawValue); if (u) { $('srvIn').value = u; srvStop(); srvConnect(); } else srvMsg('QR bukan dari toko CRM.', true); }
+      } catch (e) {}
+    }, 350);
+  } catch (e) { srvStop(); srvMsg('Kamera tidak dapat dibuka. Tempel alamat server saja.', true); }
+}
+async function srvConnect() {
+  const url = srvParse($('srvIn').value);
+  if (!url) { srvMsg('Alamat tidak valid. Gunakan alamat Web App berakhiran /exec atau tautan dari Store Leader.', true); return; }
+  $('srvGo').disabled = true; srvMsg('Memeriksa server...');
+  try {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 25000);
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'apiCall', args: ['loginInfo', [], ''], key: '' }), signal: ctl.signal });
+    clearTimeout(tm);
+    const j = JSON.parse(await r.text());
+    if (!j.ok && !/Kunci akses/.test(j.error || '')) throw new Error('bukan CRM');
+    crmSetServer(url); location.reload();
+  } catch (e) { $('srvGo').disabled = false; srvMsg('Tidak dapat terhubung ke server itu. Periksa alamatnya dan pastikan Web App sudah di-deploy (akses: Anyone).', true); }
 }
 function lgLoad(n) {
   if (n === 0) {
@@ -3290,7 +3366,7 @@ function lgSubmit() {
   $('lgBtn').disabled = true; lgErr(''); $('lgBtn').textContent = tx('Memeriksa...');
   const done = r => {
     $('lgBtn').disabled = false; ['lgPw', 'lgPw2'].forEach(i => { $(i).value = ''; $(i).type = 'password'; });
-    setAuth(r); toast(reg ? 'Akun berhasil dibuat' : 'Login berhasil', 'ok'); enterApp();
+    setAuth(r); toast(reg ? 'Akun berhasil dibuat' : 'Berhasil masuk', 'ok'); enterApp();
   };
   const fail = e => { $('lgBtn').disabled = false; lgErr((e && e.message) || String(e || 'Login gagal')); try { $('lgPw').value = ''; $('lgPw').focus(); } catch (x) {} lgPaint(); if (reg) lgLoad(0); };
   reg ? run('register', [user, pw], done, fail) : run('login', [LG.role, user, pw], done, fail);
