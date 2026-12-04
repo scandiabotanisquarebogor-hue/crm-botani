@@ -469,7 +469,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
 @keyframes ld{to{background-position:-200% 0}}
 @media(max-width:430px){.logo{height:42px}.brand{gap:8px}.brand .tt{padding-left:8px}.brand h1{font-size:14px}.brand small{font-size:10.5px}.hacts{gap:6px}.hbtn{width:36px;height:36px;border-radius:11px}.lang{height:36px;border-radius:11px}.lang button{min-width:28px;padding:0 5px;font-size:11px}}
 @media(max-width:350px){.logo{height:36px}.brand .tt{display:none}.brand{flex:none}}
-</style>
+.cu{display:flex;justify-content:space-between;gap:.5em;white-space:nowrap;font-variant-numeric:tabular-nums}td .cu,th .cu{min-width:7.4em}.fws .fr{grid-template-columns:minmax(70px,26%) minmax(0,1fr) 104px}.fws .fr>span{min-width:0;font-size:11.5px}.stl .stv .f{display:block}.stl .stv .f .cu{min-width:0}\n</style>
 </head>
 <body>
 <!-- ===== SET IKON (garis, konsisten) ===== -->
@@ -536,7 +536,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Kata Sandi</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.12.03-bs</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.12.04-bt</div>
         </div>
       </div>
     </div>
@@ -1648,6 +1648,7 @@ const initials = n => String(n).trim().split(/\s+/).slice(0,2).map(w => w[0]).jo
 const avColor = n => AVC[[...String(n)].reduce((a, c) => a + c.charCodeAt(0), 0) % AVC.length];
 const salesNames = () => INIT.sales.map(s => s.nama);
 const CUR = () => LANG === 'en' ? 'IDR' : 'Rp';
+const rpa = n => `<span class="cu"><span class="cc">${CUR()}</span><span class="cn">${Math.round(n || 0).toLocaleString(LOC())}</span></span>`;
 const rp = n => CUR() + ' ' + Math.round(n || 0).toLocaleString(LOC());
 const rpc = n => { n = n || 0; const u = LANG === 'en' ? [' B', ' m', ' k'] : [' M', ' jt', ' rb']; if (n >= 1e9) return (n / 1e9).toFixed(1).replace('.0', '') + u[0]; if (n >= 1e6) return (n / 1e6).toFixed(1).replace('.0', '') + u[1]; if (n >= 1e3) return Math.round(n / 1e3) + u[2]; return String(Math.round(n)); };
 const monLbl = ym => { const p = String(ym).split('-'); return (MONS[LANG][+p[1] - 1] || p[1]) + ' ' + String(p[0]).slice(2); };
@@ -2064,9 +2065,9 @@ function renderDash(r) {
     let h = '<tr><th>Sales</th>' + r.statuses.map(s => `<th>${esc(stL(s))}</th>`).join('') + '<th>Total</th><th>Estimasi</th><th>Nilai Closing</th></tr>';
     r.sales.forEach(s => {
       const tot = r.statuses.reduce((a, st) => a + r.matrix[s][st], 0);
-      h += `<tr><td><b>${esc(s)}</b></td>` + r.statuses.map(st => `<td>${r.matrix[s][st]}</td>`).join('') + `<td><b>${tot}</b></td><td>${rp((r.estimasiBySales || {})[s])}</td><td>${rp(r.nilaiBySales[s])}</td></tr>`;
+      h += `<tr><td><b>${esc(s)}</b></td>` + r.statuses.map(st => `<td>${r.matrix[s][st]}</td>`).join('') + `<td><b>${tot}</b></td><td>${rpa((r.estimasiBySales || {})[s])}</td><td>${rpa(r.nilaiBySales[s])}</td></tr>`;
     });
-    h += '<tr><td><b>TOTAL</b></td>' + r.statuses.map(st => `<td><b>${r.byStatus[st]}</b></td>`).join('') + `<td><b>${r.total}</b></td><td><b>${rp(r.estimasiBulan)}</b></td><td><b>${rp(r.nilaiTotal)}</b></td></tr>`;
+    h += '<tr><td><b>TOTAL</b></td>' + r.statuses.map(st => `<td><b>${r.byStatus[st]}</b></td>`).join('') + `<td><b>${r.total}</b></td><td><b>${rpa(r.estimasiBulan)}</b></td><td><b>${rpa(r.nilaiTotal)}</b></td></tr>`;
     $('tbRekap').innerHTML = h;
     drawCharts(r);
     const all = r.overdue.map(c => ({c, late: true})).concat(r.dueToday.map(c => ({c, late: false})));
@@ -2213,10 +2214,10 @@ function fwPaint(r) {
     `<div class="fk wi"><span>Walk In</span><b title="${esc(rp(d.wi))}">${CUR()} ${rpc(d.wi)}</b><small>${d.total ? 100 - pct(d.fu, d.total) : 0}% ${tx('dari total')} ${chg(d.wi, pv && pv.wi)}</small></div>` +
     `<div class="fk"><span>Total</span><b title="${esc(rp(d.total))}">${CUR()} ${rpc(d.total)}</b><small>${esc(monLong(sel))} ${chg(d.total, pv && pv.total)}</small></div>`;
   const bars = d.rows.slice().sort((a, b) => (b.fu + b.wi) - (a.fu + a.wi)).map(x => { const t = x.fu + x.wi, f = pct(x.fu, t);
-    return `<div class="fr"><b>${esc(x.s)}</b><div class="fb">${t ? `<i class="fu" style="width:${f}%">${f >= 14 ? f + '%' : ''}</i><i class="wi" style="width:${100 - f}%">${100 - f >= 14 ? (100 - f) + '%' : ''}</i>` : '<i class="no" style="width:100%"></i>'}</div><span>${rp(t)}</span></div>`; }).join('');
+    return `<div class="fr"><b>${esc(x.s)}</b><div class="fb">${t ? `<i class="fu" style="width:${f}%">${f >= 14 ? f + '%' : ''}</i><i class="wi" style="width:${100 - f}%">${100 - f >= 14 ? (100 - f) + '%' : ''}</i>` : '<i class="no" style="width:100%"></i>'}</div><span>${rpa(t)}</span></div>`; }).join('');
   $('fwSales').innerHTML = bars || '<div class="sub">-</div>';
   $('fwTb').innerHTML = `<tr><th>${tx('Bulan')}</th><th>Follow Up</th><th>Walk In</th><th>Total</th><th>% Follow Up</th><th>% Walk In</th></tr>` +
-    D.map(x => `<tr class="${x.ym === sel ? 'sel' : ''}" onclick="fwSel('${x.ym}')"><td><b>${esc(monLong(x.ym))}</b></td><td>${rp(x.fu)}</td><td>${rp(x.wi)}</td><td><b>${rp(x.total)}</b></td><td>${pct(x.fu, x.total)}%</td><td>${x.total ? 100 - pct(x.fu, x.total) : 0}%</td></tr>`).join('');
+    D.map(x => `<tr class="${x.ym === sel ? 'sel' : ''}" onclick="fwSel('${x.ym}')"><td><b>${esc(monLong(x.ym))}</b></td><td>${rpa(x.fu)}</td><td>${rpa(x.wi)}</td><td><b>${rpa(x.total)}</b></td><td>${pct(x.fu, x.total)}%</td><td>${x.total ? 100 - pct(x.fu, x.total) : 0}%</td></tr>`).join('');
   $('fwNote').textContent = tx('Follow Up = nilai transaksi aplikasi ÷ 1,11. Walk In = selisih dari Pencapaian.');
   if (typeof Chart === 'undefined') return;
   const lbl = ms.map(m => { const p = m.split('-'); return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString(LOC(), {month: 'short', year: '2-digit'}); });
@@ -2244,7 +2245,7 @@ function drawCharts(r) {
     options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => { const st = r.statuses[c.dataIndex]; return stL(st) + ': ' + c.parsed + ' (' + rp((r.nilaiByStatus || {})[st] || 0) + ')'; }}}} }
   });
   $('stLegend').innerHTML = r.statuses.map((st, i) => { const n = r.byStatus[st] || 0, v = (r.nilaiByStatus || {})[st] || 0;
-    return `<div class="stl" title="${esc(rp(v))}"><i style="background:${colorOf(st, i)}"></i><span class="stn">${esc(stL(st))}</span><b>${n}</b><span class="stv"><span class="f">${rp(v)}</span><span class="c">${CUR()} ${rpc(v)}</span></span></div>`; }).join('');
+    return `<div class="stl" title="${esc(rp(v))}"><i style="background:${colorOf(st, i)}"></i><span class="stn">${esc(stL(st))}</span><b>${n}</b><span class="stv"><span class="f">${rpa(v)}</span><span class="c">${CUR()} ${rpc(v)}</span></span></div>`; }).join('');
   const lbl = c => c.dataset.label + ': ' + rp(c.parsed.x !== undefined && c.chart.options.indexAxis === 'y' ? c.parsed.x : c.parsed.y);
   charts.nilai = new Chart($('chNilai'), {
     type: 'bar',
@@ -2419,8 +2420,8 @@ function renderBulan() {
   $('hvCust').textContent = tx('Customer Selesai ({0})', d.customers.length);
   $('hvLog').textContent = tx('Aktivitas Follow Up ({0})', d.logCount);
   let tb = '<tr><th>Sales</th><th>' + stL('Baru') + '</th><th>FU</th><th>Closing</th><th>Estimasi</th><th>Nilai Closing</th><th>' + stL('Batal') + '</th><th>Win Rate</th></tr>';
-  d.ringkasan.forEach(o => { tb += `<tr><td><b>${esc(o.sales)}</b></td><td>${o.baru}</td><td>${o.fu}</td><td>${o.closing}</td><td>${rp(o.est)}</td><td>${rp(o.nilai)}</td><td>${o.batal}</td><td>${o.win}%</td></tr>`; });
-  tb += `<tr><td><b>TOTAL</b></td><td><b>${t.baru}</b></td><td><b>${t.fu}</b></td><td><b>${t.closing}</b></td><td><b>${rp(t.est)}</b></td><td><b>${rp(t.nilai)}</b></td><td><b>${t.batal}</b></td><td><b>${t.win}%</b></td></tr>`;
+  d.ringkasan.forEach(o => { tb += `<tr><td><b>${esc(o.sales)}</b></td><td>${o.baru}</td><td>${o.fu}</td><td>${o.closing}</td><td>${rpa(o.est)}</td><td>${rpa(o.nilai)}</td><td>${o.batal}</td><td>${o.win}%</td></tr>`; });
+  tb += `<tr><td><b>TOTAL</b></td><td><b>${t.baru}</b></td><td><b>${t.fu}</b></td><td><b>${t.closing}</b></td><td><b>${rpa(t.est)}</b></td><td><b>${rpa(t.nilai)}</b></td><td><b>${t.batal}</b></td><td><b>${t.win}%</b></td></tr>`;
   $('hSum').innerHTML = `<div class="card">
     <h2><i class="hi">${ic('list', 17)}</i>${tx('Ringkasan {0}', monLong(d.bulan))}<small>${d.sumber === 'arsip' ? tx('dari arsip') : tx('dihitung langsung')}</small></h2>
     <div class="bigval"><div><small>Total nilai closing</small><b>${rp(t.nilai)}</b></div><div class="bv2"><span>${tx('{0} closing', t.closing)}</span><small>${tx('Win rate {0}%', t.win)}</small></div></div>
