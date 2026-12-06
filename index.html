@@ -536,7 +536,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Kata Sandi</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.12.04-bt</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.12.06-bu</div>
         </div>
       </div>
     </div>
@@ -674,6 +674,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
       <div class="chips" style="padding:0">
         <button class="chip on" id="hmBulan" onclick="setHMode('bulan')">Per Bulan</button>
         <button class="chip" id="hmAll" onclick="setHMode('all')">Semua Customer</button>
+        <button class="chip" id="hmThn" onclick="setHMode('tahun')">Laporan Tahunan</button>
       </div>
     </div>
     <div class="card hm-hide" id="hAll">
@@ -688,6 +689,12 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
       <div id="acSum"></div>
       <div class="acbtn" style="margin:2px 0 4px"><button class="btn sm soft" onclick="acReset()">Atur ulang filter</button><button class="btn sm" onclick="acExport()">Unduh Excel</button></div>
       <div id="acList" style="margin-top:8px"></div>
+    </div>
+    <div class="card hm-hide" id="hYear">
+      <h2><i class="hi"><svg class="ic" width="17" height="17"><use href="#i-list"/></svg></i>Laporan Tahunan</h2>
+      <label style="margin-top:0">Pilih Tahun</label>
+      <select id="selThn" onchange="loadTahun()"></select>
+      <div id="thnBody" style="margin-top:12px"></div>
     </div>
     <div class="card hm-b">
       <h2><i class="hi"><svg class="ic" width="17" height="17"><use href="#i-history"/></svg></i>Riwayat Bulanan</h2>
@@ -1512,7 +1519,14 @@ const EN = {
  "Nama pengguna": "Username",
  "Kata sandi": "Password",
  "Gagal masuk": "Login failed",
- "Kembali": "Back"
+ "Kembali": "Back",
+ "Laporan Tahunan": "Annual Report",
+ "Pilih Tahun": "Select Year",
+ "Belum ada data untuk tahun ini.": "No data for this year yet.",
+ "dibanding {0}": "vs {0}",
+ "Bulan terbaik": "Best month",
+ "Nilai Closing per Bulan": "Closing Value per Month",
+ "Bulan berjalan dihitung langsung; angka bertambah seiring follow up dan closing.": "The current month is calculated live; figures grow with follow-ups and closings."
 };
 const STEN = {Baru: 'New', Dihubungi: 'Contacted', Tertarik: 'Interested', Negosiasi: 'Negotiation', Closing: 'Deal\u200b', Batal: 'Cancelled'};
 const stL = s => LANG === 'en' ? (STEN[s] || DL(s)) : DL(s);           // label status untuk tampilan (nilai asli tetap Indonesia)
@@ -2455,12 +2469,41 @@ function renderHList() {
 const AC = {list: null, mode: 'bulan', st: 'ALL', sales: '', bulan: '', cur: '', al: ''};
 let acLim = 100;
 const acDone = s => s === 'Closing' || s === 'Batal';
+let THN = null;
+function loadTahun() { const sel = $('selThn'); run('getLaporanTahunan', [sel && sel.value || ''], d => { THN = d; renderTahun(); }); }
+function renderTahun() {
+  const d = THN; if (!d || !$('thnBody')) return; const t = d.total, p = d.prev, sel = $('selThn');
+  if (sel.options.length !== d.years.length || sel.value !== d.tahun) { sel.innerHTML = d.years.map(y => `<option value="${y}">${y}</option>`).join(''); sel.value = d.tahun; }
+  if (!d.months.length) { $('thnBody').innerHTML = emptyBox('folder', 'Belum ada data untuk tahun ini.'); return; }
+  let mt = '<tr><th>' + tx('Bulan') + '</th><th>Closing</th><th>' + tx('Estimasi') + '</th><th>' + tx('Nilai Closing') + '</th><th>' + stL('Batal') + '</th><th>Win Rate</th></tr>';
+  d.months.forEach(o => { mt += `<tr><td><b>${esc(monLong(o.bulan))}</b></td><td>${o.closing}</td><td>${rpa(o.est)}</td><td>${rpa(o.nilai)}</td><td>${o.batal}</td><td>${o.win}%</td></tr>`; });
+  mt += `<tr><td><b>TOTAL</b></td><td><b>${t.closing}</b></td><td><b>${rpa(t.est)}</b></td><td><b>${rpa(t.nilai)}</b></td><td><b>${t.batal}</b></td><td><b>${t.win}%</b></td></tr>`;
+  let st = '<tr><th>Sales</th><th>' + stL('Baru') + '</th><th>FU</th><th>Closing</th><th>' + tx('Nilai Closing') + '</th><th>' + stL('Batal') + '</th><th>Win Rate</th></tr>';
+  d.sales.forEach(o => { st += `<tr><td><b translate="no">${esc(o.sales)}</b></td><td>${o.baru}</td><td>${o.fu}</td><td>${o.closing}</td><td>${rpa(o.nilai)}</td><td>${o.batal}</td><td>${o.win}%</td></tr>`; });
+  $('thnBody').innerHTML = `<div class="bigval"><div><small>${tx('Total nilai closing')} ${esc(d.tahun)}</small><b>${rp(t.nilai)}</b>${d.prevAda ? `<small>${tx('dibanding {0}', d.prevTahun)} ${cmpDelta(p.nilai, t.nilai)}</small>` : ''}</div><div class="bv2"><span>${tx('{0} closing', t.closing)}</span><small>${tx('Win rate {0}%', t.win)}</small></div></div>
+    <div class="mini mini3" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px">
+      <div><b>${t.baru}</b><span>${tx('Customer baru')}</span></div><div><b>${t.fu}</b><span>${tx('Follow up')}</span></div><div><b>${CUR()} ${rpc(t.est)}</b><span>${tx('Estimasi nilai')}</span></div>
+    </div>
+    ${d.best ? `<p class="hint" style="margin:0 0 8px">${tx('Bulan terbaik')}: <b>${esc(monLong(d.best.bulan))}</b> &bull; ${rp(d.best.nilai)}</p>` : ''}
+    <div class="sublbl">${tx('Nilai Closing per Bulan')}</div><div style="height:190px;position:relative"><canvas id="thnCh"></canvas></div>
+    <div class="sublbl" style="margin-top:14px">${tx('Per Bulan')}</div><div class="wrap-x"><table>${mt}</table></div>
+    <div class="sublbl" style="margin-top:14px">${tx('Per Sales')}</div><div class="wrap-x"><table>${st}</table></div>
+    ${d.tahun === d.cur.slice(0, 4) ? `<p class="hint">${tx('Bulan berjalan dihitung langsung; angka bertambah seiring follow up dan closing.')}</p>` : ''}`;
+  try {
+    if (charts.thn) { charts.thn.destroy(); charts.thn = null; }
+    charts.thn = new Chart($('thnCh'), { type: 'bar', data: { labels: d.months.map(o => monLbl(o.bulan)), datasets: [{ data: d.months.map(o => o.nilai), backgroundColor: '#14b8a6', borderRadius: 6 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => rp(c.parsed.y) } } },
+        scales: { y: { beginAtZero: true, grid: { color: gridC() }, ticks: { callback: v => rpc(v) } }, x: { grid: { display: false } } } } });
+  } catch (e) {}
+}
 function setHMode(m) {
   AC.mode = m; beep('tap');
   $('hmBulan').classList.toggle('on', m === 'bulan'); $('hmAll').classList.toggle('on', m === 'all');
   document.querySelectorAll('.hm-b').forEach(e => e.classList.toggle('hm-hide', m !== 'bulan'));
   $('hAll').classList.toggle('hm-hide', m !== 'all');
+  $('hmThn').classList.toggle('on', m === 'tahun'); $('hYear').classList.toggle('hm-hide', m !== 'tahun');
   if (m === 'all') acLoad(true);
+  if (m === 'tahun') loadTahun();
 }
 function acLoad(force) {
   if (AC.list && !force) { acRender(); return; }
