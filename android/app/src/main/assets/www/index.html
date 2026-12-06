@@ -469,7 +469,8 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
 @keyframes ld{to{background-position:-200% 0}}
 @media(max-width:430px){.logo{height:42px}.brand{gap:8px}.brand .tt{padding-left:8px}.brand h1{font-size:14px}.brand small{font-size:10.5px}.hacts{gap:6px}.hbtn{width:36px;height:36px;border-radius:11px}.lang{height:36px;border-radius:11px}.lang button{min-width:28px;padding:0 5px;font-size:11px}}
 @media(max-width:350px){.logo{height:36px}.brand .tt{display:none}.brand{flex:none}}
-.cu{display:flex;justify-content:space-between;gap:.5em;white-space:nowrap;font-variant-numeric:tabular-nums}td .cu,th .cu{width:max-content;min-width:10em;margin-left:auto}.fws .fr .cu{width:100%;min-width:0}.fws .fr{grid-template-columns:minmax(70px,26%) minmax(0,1fr) 104px}.fws .fr>span{min-width:0;font-size:11.5px}.stl .stv .f{display:block}.stl .stv .f .cu{min-width:0}\n</style>
+.cu{display:flex;justify-content:space-between;gap:.5em;white-space:nowrap;font-variant-numeric:tabular-nums}td .cu,th .cu{width:max-content;min-width:10em;margin-left:auto}.fws .fr .cu{width:100%;min-width:0}.fws .fr{grid-template-columns:minmax(70px,26%) minmax(0,1fr) 104px}.fws .fr>span{min-width:0;font-size:11.5px}.stl .stv .f{display:block}.stl .stv .f .cu{min-width:0}\n.rlg .lgt{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;padding:2px 4px;border-radius:6px}.rlg .lgt.off{text-decoration:line-through;opacity:.5}
+</style>
 </head>
 <body>
 <!-- ===== SET IKON (garis, konsisten) ===== -->
@@ -536,7 +537,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Kata Sandi</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.12.07-bv</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.12.07-bw</div>
         </div>
       </div>
     </div>
@@ -2039,6 +2040,12 @@ function raceMon(d) {
   if (RACE_YM) { const ym = RACE_YM; raceGet(ym, x => { if (RACE_YM === ym) { RACE_D = x; paintRace(LAST); } }); }
   paintRace(LAST);
 }
+const RACE_OFF = { fu: false, wi: false };
+function raceTog(k) {
+  beep('tap'); RACE_OFF[k] = !RACE_OFF[k];
+  if (RACE_OFF.fu && RACE_OFF.wi) RACE_OFF[k === 'fu' ? 'wi' : 'fu'] = false;   // minimal satu tetap tampil
+  if (LAST) paintRace(LAST);
+}
 function paintRace(r) {
   const cur = (r.race && r.race.bulan) || r.bulan, ym = RACE_YM || cur, isCur = ym === cur, ms = (r.race && r.race.months) || [cur], i = ms.indexOf(ym);
   $('raceMon').innerHTML = ms.length > 1 ? `<button onclick="raceMon(-1)" ${i <= 0 ? 'disabled' : ''} aria-label="prev">‹</button><span>${esc(monLong(ym))}</span><button onclick="raceMon(1)" ${i >= ms.length - 1 ? 'disabled' : ''} aria-label="next">›</button>` : '';
@@ -2056,14 +2063,15 @@ function paintRace(r) {
     rows = RACE_D.sales.map(s => { const e = RACE_D.rows[s] || {}, fu = (e.fu || 0) * (RACE_D.fx || 1), total = Math.max(e.total || 0, fu), target = e.target || RACE_D.target || 125000000;
       return {s, fu, wi: Math.max(0, total - fu), total, target, pct: total / target * 100, past: true}; });
   } else { $('raceLg').innerHTML = ''; $('leader').innerHTML = '<div class="sub" style="padding:14px 0">' + esc(tx('Memuat...')) + '</div>'; return; }
-  rows.sort((a, b) => b.total - a.total || (b.cl || 0) - (a.cl || 0) || (b.tot || 0) - (a.tot || 0));
-  const tgtMax = Math.max(1, ...rows.map(x => x.target)), ax = Math.max(tgtMax, ...rows.map(x => x.total)) * 1.08;
+  rows.forEach(x => { x.val = (RACE_OFF.fu ? 0 : x.fu) + (RACE_OFF.wi ? 0 : x.wi); x.pctv = x.val / x.target * 100; });
+  rows.sort((a, b) => b.val - a.val || (b.cl || 0) - (a.cl || 0) || (b.tot || 0) - (a.tot || 0));
+  const tgtMax = Math.max(1, ...rows.map(x => x.target)), ax = Math.max(tgtMax, ...rows.map(x => x.val)) * 1.08;
   const seg = (v, c) => { const w = v / ax * 100; return `<i class="${c}" style="width:${w}%">${w >= 15 ? CUR() + ' ' + rpc(v) : ''}</i>`; };
-  $('raceLg').innerHTML = `<span><i class="fu"></i>Follow Up</span><span><i class="wi"></i>Walk In</span><span class="tg">┆ ${tx('Target')}</span><div class="rnote">${tx('Follow Up = nilai transaksi aplikasi ÷ 1,11. Walk In = selisih dari Pencapaian.')}</div>`;
+  $('raceLg').innerHTML = `<span class="lgt${RACE_OFF.fu ? ' off' : ''}" role="button" tabindex="0" onclick="raceTog('fu')"><i class="fu"></i>Follow Up</span><span class="lgt${RACE_OFF.wi ? ' off' : ''}" role="button" tabindex="0" onclick="raceTog('wi')"><i class="wi"></i>Walk In</span><span class="tg">┆ ${tx('Target')}</span><div class="rnote">${tx('Follow Up = nilai transaksi aplikasi ÷ 1,11. Walk In = selisih dari Pencapaian.')}</div>`;
   $('leader').innerHTML = rows.length ? rows.map((x, k) =>
     `<div class="lb"><div class="medal ${k < 3 ? 'm' + (k + 1) : ''}">${k < 3 ? ic('crown', 15) : k + 1}</div>
-     <div class="info" ${x.past ? '' : `onclick="goSales(${x.idx})"`}><div class="rh"><b>${esc(x.s)}</b><span class="rt">${rp(x.total)}<em>${Math.round(x.pct)}%</em></span></div>
-     <div class="rbar"><div class="rtrack">${seg(x.fu, 'fu')}${seg(x.wi, 'wi')}<u class="rtg" style="left:${x.target / ax * 100}%"></u></div>${x.past ? '' : `<button class="iconwa rw" title="${esc(tx('Kirim pengingat ke WA Sales'))}" onclick="event.stopPropagation();remindSales(${x.idx})">${ic('phone-chat', 22)}</button>`}</div>
+     <div class="info" ${x.past ? '' : `onclick="goSales(${x.idx})"`}><div class="rh"><b>${esc(x.s)}</b><span class="rt">${rp(x.val)}<em>${Math.round(x.pctv)}%</em></span></div>
+     <div class="rbar"><div class="rtrack">${RACE_OFF.fu ? '' : seg(x.fu, 'fu')}${RACE_OFF.wi ? '' : seg(x.wi, 'wi')}<u class="rtg" style="left:${x.target / ax * 100}%"></u></div>${x.past ? '' : `<button class="iconwa rw" title="${esc(tx('Kirim pengingat ke WA Sales'))}" onclick="event.stopPropagation();remindSales(${x.idx})">${ic('phone-chat', 22)}</button>`}</div>
      ${x.past ? '' : `<small>${tx('{0} customer • {1} closing • {2}', x.tot, x.cl, rp(x.fr))}</small>`}
      <small class="rsub">${tx('Follow Up {0} • Walk In {1} • Target {2}', rp(x.fu), rp(x.wi), rp(x.target))}</small></div></div>`).join('')
     : emptyBox('users', 'Isi nama Sales di menu Admin.');
