@@ -469,7 +469,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
 @keyframes ld{to{background-position:-200% 0}}
 @media(max-width:430px){.logo{height:42px}.brand{gap:8px}.brand .tt{padding-left:8px}.brand h1{font-size:14px}.brand small{font-size:10.5px}.hacts{gap:6px}.hbtn{width:36px;height:36px;border-radius:11px}.lang{height:36px;border-radius:11px}.lang button{min-width:28px;padding:0 5px;font-size:11px}}
 @media(max-width:350px){.logo{height:36px}.brand .tt{display:none}.brand{flex:none}}
-.cu{display:flex;justify-content:space-between;gap:.5em;white-space:nowrap;font-variant-numeric:tabular-nums}td .cu,th .cu{min-width:7.4em}.fws .fr{grid-template-columns:minmax(70px,26%) minmax(0,1fr) 104px}.fws .fr>span{min-width:0;font-size:11.5px}.stl .stv .f{display:block}.stl .stv .f .cu{min-width:0}\n</style>
+.cu{display:flex;justify-content:space-between;gap:.5em;white-space:nowrap;font-variant-numeric:tabular-nums}td .cu,th .cu{width:max-content;min-width:10em;margin-left:auto}.fws .fr .cu{width:100%;min-width:0}.fws .fr{grid-template-columns:minmax(70px,26%) minmax(0,1fr) 104px}.fws .fr>span{min-width:0;font-size:11.5px}.stl .stv .f{display:block}.stl .stv .f .cu{min-width:0}\n</style>
 </head>
 <body>
 <!-- ===== SET IKON (garis, konsisten) ===== -->
@@ -536,7 +536,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Kata Sandi</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.12.06-bu</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.12.07-bv</div>
         </div>
       </div>
     </div>
@@ -1525,8 +1525,12 @@ const EN = {
  "Belum ada data untuk tahun ini.": "No data for this year yet.",
  "dibanding {0}": "vs {0}",
  "Bulan terbaik": "Best month",
- "Nilai Closing per Bulan": "Closing Value per Month",
- "Bulan berjalan dihitung langsung; angka bertambah seiring follow up dan closing.": "The current month is calculated live; figures grow with follow-ups and closings."
+ "Nilai Closing per Bulan": "Deal Value per Month",
+ "Nilai Deal per Bulan": "Deal Value per Month",
+ "Nilai Transaksi per Bulan": "Deal Value per Month",
+ "Bulan berjalan dihitung langsung; angka bertambah seiring follow up dan closing.": "The current month is calculated live; figures grow with follow-ups and deals.",
+ "Bulan berjalan dihitung langsung; angka bertambah seiring follow up dan deal.": "The current month is calculated live; figures grow with follow-ups and deals.",
+ "Bulan berjalan dihitung langsung; angka bertambah seiring follow up dan transaksi.": "The current month is calculated live; figures grow with follow-ups and deals."
 };
 const STEN = {Baru: 'New', Dihubungi: 'Contacted', Tertarik: 'Interested', Negosiasi: 'Negotiation', Closing: 'Deal\u200b', Batal: 'Cancelled'};
 const stL = s => LANG === 'en' ? (STEN[s] || DL(s)) : DL(s);           // label status untuk tampilan (nilai asli tetap Indonesia)
@@ -1627,6 +1631,7 @@ function applyLang() {
   try { paintAlasan(); } catch (e) {}
   if (LAST) renderDash(LAST);
   try { if ($('pItems') && P && P.items && P.items.length && $('pItems').innerHTML) pRender(); } catch (e) {}
+  try { if (typeof THN !== 'undefined' && THN && $('thnBody') && $('thnBody').innerHTML) renderTahun(); } catch (e) {}
   if (CUST.length || $('custList').innerHTML) { renderChips(); renderCust(); }
   if (HIST) { renderBulan(); paintBulanOpts(); }
   try { if (AC.list) acRender(); } catch (er) {}
