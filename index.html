@@ -312,8 +312,8 @@ html[data-theme=dark] .rtg{border-left-color:rgba(255,255,255,.7)}
 .ndot{display:none;width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px var(--card,#fff)}
 .ndot.on{display:block}
 .hbtn .ndot{position:absolute;top:5px;right:5px}
-.bellbtn{position:absolute;top:calc(100% + 8px);right:0;z-index:40}
-@media(min-width:640px){header{padding-bottom:78px!important}.greet{padding-right:0}.bellbtn{top:0;right:130px}}
+.bellbtn{position:relative}
+@media(min-width:640px){header{padding-bottom:78px!important}.greet{padding-right:0}}
 .hmenu{z-index:70}
 .greet{padding-right:48px}
 @media(min-width:780px){.grid2.one{grid-template-columns:1fr}}
@@ -470,6 +470,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
 @media(max-width:430px){.logo{height:42px}.brand{gap:8px}.brand .tt{padding-left:8px}.brand h1{font-size:14px}.brand small{font-size:10.5px}.hacts{gap:6px}.hbtn{width:36px;height:36px;border-radius:11px}.lang{height:36px;border-radius:11px}.lang button{min-width:28px;padding:0 5px;font-size:11px}}
 @media(max-width:350px){.logo{height:36px}.brand .tt{display:none}.brand{flex:none}}
 .cu{display:flex;justify-content:space-between;gap:.5em;white-space:nowrap;font-variant-numeric:tabular-nums}td .cu,th .cu{width:max-content;min-width:10em;margin-left:auto}.fws .fr .cu{width:100%;min-width:0}.fws .fr{grid-template-columns:minmax(70px,26%) minmax(0,1fr) 104px}.fws .fr>span{min-width:0;font-size:11.5px}.stl .stv .f{display:block}.stl .stv .f .cu{min-width:0}\n.rlg .lgt{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;padding:2px 4px;border-radius:6px}.rlg .lgt.off{text-decoration:line-through;opacity:.5}
+.mechip .mav{width:46px;height:46px;border-radius:50%;position:relative;border:0;padding:0;cursor:pointer;background-size:cover;background-position:center;font-family:inherit;font-size:18px;overflow:visible}.mechip .cam{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:var(--card,#fff);color:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.3);font-style:normal}.mechip .fdel{display:inline-block;margin-top:2px;font-size:11px;color:var(--bad,#dc2626);cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -523,21 +524,18 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
     <div class="brand"><img class="logo" alt="Scandia Lifestyle & Home" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASsAAACUCAYAAADLTw+gAAAVMElEQVR42u2dTXLbSpaFj9WO6OhJE2/UQ+HVBsS3AsErEL0CwSswvQLBC6gQvQJBKzC9gTbYo549aAVFrsBgR01q0IEa4KIIw0wgM5EAk+L5IhgKkfhJZN48eW8if96UZQlCHDAHEBz5fisfQgbxlllALFkAiORzo3H8BkAGYA0gZ/YRU97QsyIGBACWAGIA1wOu8wJgBSBllhKKFRlDpJYAZg6vuwOQULQIxYq4IBIxuR7xHhvx1rbMbqLiillAOkgAfB9ZqADgFlU/1oJZTuhZEVNSAPeG3lEOoGh8F6J6S3hjcJ0PDAvJMfg2kAwRqmdUb/fWPccF4jXF4kV18dRIAyH0rIiSFYCPPcd8kRCxsLh+KELUJ1rvNUSQUKzIhbIA8LXj9xfxjnJH90qhfru4lxByy2IhFCvSDtW2HeKxEYEpHN5zLt7Tdcc9IxYNAfg2kBzo8nKeRTQKx/fMRbBeFL/fohrbRQg9KwKIEH3vCP3GEKq2h5UpxHKPqp+rYDHRsyJE5b3sRwj9VB5WrPht1vEboWdFLogQwN8Uv31C9XZwKtYA7o58v5N0EnpW5IJZKL7fTSxUXR7etYSKhGJFLhhViDVEqJY4vrZVH1sA3wzTSShW5AIIoJ4Kk1peLwPwKH9tvCHVfSMW12XDPqvLJsLxt4A245vm+PWN3l6ukxteS2WUb1hk9KzI5YrVMTKLsO9P/Dr0YCbXMg3hNvSuCMWK6KDrCQUStj12HDNDNTl5OcL9CcWKXAih4vtCM+zLob+MzKMIW6BxbGGYXkKxIhcqVrphn+mifPcSFgYTp5dQrMiZszU8PkA1cPNxwD1v5L7zCdJLKFbklYtV2BH23Wlcd9/ze1/He0CxIhQr0qTQFCuTsO+znP+iIVhPqBbxOyaMhPwEx1ldNhG6x1kFqDrFdb2pBX4e9pBCf3nkpYhnAOCHyl5ZZPSsyGWSK76/xWEwp45QbcSbylrfx6gmQ/fR7HhfKI55YXFRrMhlh4EqEdDdguszute7WqFaT72vH6vueFd5YhmLi2JF6F3ZsAfwDsf7nNqsRdB0+rEixW8pi4piRS6btcU53xRhX58oRlBPpeliB45qp1gxCyhWAP5hcPwn2K8eWohgPRuet2IxEYrVZROId/Tvmt7NH46EI0a187IO/w/gv1lUhGJ1uUSoOrRvNY79hsOgUFekqPq8+jre/w3A/4Bjry4ejrO6TBIAD5rH/gDwF4y3aUQI4H8B/JfGsR/AjnZ6VuQiCMU7ejA45zfovfGzpQDwH5rHPoH9VxQr8upZiFDdWJz7EeMtfLcC8J+GaVnDfuUGwjCQeMxKKvkQxtgOK4J6c9U+XlB11OcsXnpW5PWEfR81K/8fAL4ofr8eIRxMFd//HcD/9Zx7g+pNZsRipliR80c37HvGYS5gIl7UMR4celcJ1NN5/iq/6Yx4/w5u08UwkJw9fYW7R7XaQWoQntnsfKPy+GY94WYgIazuyg0ULXpW5BXyIqJzLBTLoB5lfutAFFKFUKF17UL+/6xxzXtwWAM9K/LqPKtaqIqOcwNUg0ZnCo8shN3YqwWArxbeUSxe1qzj2i68PkLPinhEoSE0RYdwzGC/Y3PaE5J2eWMR1P1phGJFLpg11Ksk3Fl4MUmHZ7TUENAcnHZDsSKkI/zad3g7geZ15lAPodgYeGoFi4RiRcgxtlBPcbmG/k7LXWK0ZDYTihVxQQL1mKcHjdBsCfV4r8/gKHRCsSIO6fJ+Vh2/hVCPfN+BE5MJxYo4JoN6Ks5th5it0D2mqmDWEooVGSMc3HX8FrS+i6DeyusbuGMNoViRkSg6PKj22KsA9mOqCKFYkcGsxSs6xh0Om5QuoZ6onKB6y0gIxYqMyhLqsVcrCf9Uq5G+gJ3qhGJFJmIL9Ru+a3TvRRgz+wjFikzJCuqxV6q3f1/AMVWEYkVOgImXtMe4G08QihUhSnKox14dE7aCWUYoVuRUJOhftmWD7n4sQihWZHSKnnBwD3aqE4oV8YQM6rFXK3BMFaFYEY+I8evYqx3YqU4oVsTDcDA5ImCEUKyId6xwWAb5GZyoTChWxGOW4ERlMgJvmQUXyS36N0Adyg9mM6FnRQihWBFCCMWKEEIoVoSQ1ww72F83mwt73oxF/np5U5Ylc4EQwjCQEEIoVoQQihUhhFCsCCGEYkUIoVgRQgjFihBC1LgaFDoHELS+yzx/9naafUtvZHh8Dve7xxwr16nTYJsfNmUaOUjnFu6XcQ5hvpBhOlI6QoPjCzjcJ9JmUOhCCnWOaqmRPnaSaZkkPMO0WzIFkl7dNO8knTmqHVlyTE8I4G+G5zzD/cqcmWYZ17xIPo9Rvjajl99McI+uvKjtfT0wTyIA3w3PeTdCA5wDuDE4fi+27MQedMUqRLWYWgz1brsmfJMCXGM84VpIeu8GXmcnrdQYLZWKFYCPhuc4NQxLsRpLNM9RrI7ZfAq7Lcl8ECubNADAB3nuwej0WSWiqB8dCRVEQJ6k8ieGoUYfsVz3qwOhAoBrAA/i6aSO06ryBG0q+0wE+tTcg2uvq2z+q9jm4gzTb1umiasEXPV4U7lU1NlIGTCT628dPFQoLcmTCMxYFXFsY1sMyO/EE8N+kpCbHG/8voqthmeS5kBs3/Z5ozHFam4Rn7oSLRsjjyW9txOl9asr1/YIy4EVIfLEwNcTeKHnzK3Y7Dl4WcuB5zvxtK8UKroe0Zvqq2x/GhbgSlryqdN7L8bmskJGDhoIX0Kwa3DLeN2Gz/ewOXZQVwZ7kcfEKh0xjNJlq3lcCvOOaJfciDsfeGIUzgzDofeQgOiEzb4K1sKRHgx+vqsjLfvdiTPnE/SGC6wGxNGuBctFSBg4fB6fDP8B59mhfArB8jGflr7YZFusTt0KbkSEdB78o0cFeucg75YO0+NbK53ifDqTmU8HQrjrB74eapdXIyXMhr3mw4SagjZ12rcDr+FSYK7hl2DNwA533XxKPUrP0vH1Btnk21ZsasMzfh3cGconMhDAWLPCpzhN57+KFxzeRp66X6Cdnz4Z/o00MjFIF7dSbzIP0hKP8GyhbcPeFKu5xfnv0f/GJ5DKuIT6Tdcz9N4cmYifinr0/LZhEFFDXE36jZ7luQrPWrDBhjES95LnKUgXCU4/BCUeySlIrEWwLMv6k5Vm5I1zdT/Rkftsy7IMNM83TWOTrCzLUOMeYVmWqcb1lhbPr7rfWKQD05aNlK65RVpsmOIeYxG16s2Q820++UjPVRjU958+Uy8Rk0mL8V76eeoQSMczGeJVPcv5Ol7GVpS/mcZ2/9QfDvvNliPm98LTfiL2X00fgpkwx3gDwq2nhQ0Rq5sBGbqWEOW9QV+P7b1sJ9auReCagrXBYRqSC4KRjdKX+YJtOGBUr6E5FaYN6N4iFJxUrIBqbEhq2d9VGBqsTeFtBopB3hCsL3C//MnCsF9gJ+I7umFMAAeM9jc0p+i3CmA+3s+0HK2mhb1thT82Yda9fHYiPhncr1kVWXb2uQixchHj7QiGYZq+laTn3sIwMg8r5AMO64bpNDxj49sO1uEZhJ97scu5oV3GpjbZXM9qCeDR4UM3Fx/LBlb2RAzbhG/we+R0BPP1gX6TRmALs6EOtqFwhvHH3u1HbAxeCza2YruelaltfRHtsEnj7ybl3gwDXfch3IjSPqFaCypvKLBNYZmSem6ApuLx3PBWVxbeb+hpPnDAqF+iaDreb9Vo2HZj1oGrlqKO6QbfoJoi86fca2lgoDaGvPbYKGz6BdKBQhx7nB838G9WwiVi2i2xaXlGqzFt8mpgYm25lpBzC73OOdPXqC+vzCh2LZe+gHlHe+x5ntxPaH/kV0KYL2KQDnQQjKaFtcUqR7XqwZQhwJBF91QUrywEXDkIc6eaL/hlwLmP8GfxwEvD1Db2R2xwi6qveJT7XikqxpeJM6pedC++AKNYWPQLHBOm0fsIBniNQzzbNbhCwzl4+6nh9ypudcv7qiPhH2A+2Gsovq7pc0qjeO7wFG0MYz7BM0YDbIcd7qfxqkyHBqUdjc1ujDpx1ZOYOcz7RoaSvuKWNYT5UIDU8jdXYmkbhg8J51wtaEjG8bjrYUmu7DLWaZz6RrBv5UK/i2hN4WnN8Gunu+l9bz01ClOhaHesw0EfwWIiryXHsP5PFwsakn7mFvVlNaCBVdX53ohKd7rNtqF+7ycQrvtWhcotC+HcW7CVxjE2hhFP9LyrgZ75A7j+lW8NaNNzVn3CMUJBm+3j24KwwGFrdpfr3zR3ck1hPi7pC/x6FR6j6pPzgZ1mqJ1ZtLrtXZADuY7tLP692Fd+wYISYZwR7IE4Ir4sZtmZ5qETmXMcFgoLUC2d8gluBpfOW5XGRhwCjwzOJ+Gccn/BQsqCHe7+sYBfq+7GLsJAE/FaSUX4TbyjneW1horVzGGfRz6wwswx3YaxPopnPjCcuwbwA0Bp+DGl9OwTjlwuiWc2ed9Vx/reBuYDMqzA4c3e0DeKW9iN3fnowINIRWjucFgy5py9qpo7TPvWdY3px++dMy8Yd3J3hNPvD2pUV6463LF7qaQ53GwfvXMgGraVZG5xXiDn3rda+O8wmwMVwI/9DY3d7pEMcQMypr37WvaD03WlUNynVjj1OMCraHpHQwvPpt9jhmp0vIngRvK8dx0eW64pgrHHFeIUHt/CQcN1CaxHvHbocQN6DcUwhqsjfSuqTLoRryKzqIAhzN8qbRVhpS31xOm4Iy5eyPN913CR663jlx4KgomQTy2mBbhDcx/PI4eAsefPv+wTqwB6e/LdiudViLDFHR5GAIsVAYX8yHcJho3vupa0/8BhK65M7lUC+GooqrXXuVYI4MLTfoFTG26O6uULOU5yoSFgU2PC9pdvW27njWFFvWuFSvuGyIQDK2qmaJUTuFnR9NqhkNyJ+AVnZhS1Ycwx/TimFOb7NF4CXybwqq7PIB+WbQ/rqmE4LqaozOQ6twMzZNdReVbws5M2ORL63p1JBVme8L4vIE27v3SvqpnOoO1ZxR62bn0FthAx86WFeMavbwhtBGCD4Rs7hBbluRDDKCbOt6JRljNcNnvo76E5xDZMnZKdI4FbG5ZxPV8wbYrV3LNCe0F/R3pt5JkHRv6iKEybAo4dhAABzEcm1x3tqxPk31bu/fXCxWo5QShu04Cu4WZnpLVFI7psasEVTrd2lap10a3kOYatm+RKqCKF6JiK6MZRX0UBu9feyxPm4xrA5wsWqg8Yf1xVYNmAumrAbK5z06xfzT6ryIP+A9PWJRfP8BTpfpZ7F44qvktjtTGMKecLqkL/b7gs9qgm76YT3MvU23bZgNZ11aaexm2xalb8U3hZQwptK5VsyqkcnzpaqTnM5wHu4XYQoK1hLE9ceWNczoDRjdhKNtH9Tt2A2l7vX/MFrxQXDMUt351JoRVSGO9G9rI2qBYiXI3QL1A4TquNdzX1fMFj5bjwpEtiLHbiEESYbmPXyLIB9UGs/lWnrjqMJhHD/TCSe74RcXFZaFnDO9ycIK0B7N6srkbIX1tPLT5xZc7xOrfkehG7DDH9ks3xhPbT1xg926bfZPG9QCrrAvZLnryIoKSYZhBiKA+6sEjvRgpsbSCmS5gPWH3BeG9kUwvx3OMwviXD8MX3pkz70LSUjvO/HoqyHmjvEewX3wtQzdgw5Y+R6qjNswDA+6ErhUatv6qWspgwNu9Lb9gR6uQiTLaFFFuEUdmIeTOH3Ty8FIchBabPkzhMfzLx+S7Snom9u6zooYV3VJehzbkFxh3GYpPP2VCxIoSQSbhiFhBCKFaEEEKxIoRQrAghhGJFCCEUK0IIxYoQQihWhBDSyVvP0xfJJ4XZ/MFEjk87fte5hio9XWToHpEeoxpVPJc0FuiejqFzz2P3DeVeBfonXgeKNNT3TgzLLXF0TBcBfl76Noeb+Wx1vnWVo84xzXQu5JwIh1kSaw2bru+DnjoQ4DCfUpUmHTvqqjOnpyxLnz9JWREZnleWZZn1/N5HV3q6SBTnzsuy3Hacl5VlGVjeU3XfXH5bKtIUy+95z71hkf82+av7CcuyLOQ6zTxdObC5qKccdY+p87foyIO1It/b9ynLskx77tNnfzp2lPmsB5ccBm5QTXRVfbp413GeymNYoVrg7jOA3xrHv5e03OL4HK5U7ld/Psn3z63vj7WIC1QTkx/x62TpuaRp3/DAfMlfHa9sJnkRNvIk9si+ljhsFvxBUeZ30J8XuoB6v0sTL7XLdiOfKyz7rKbjFtUKC0lLGNZiJB8U4dq24dpnjVCt/f1Wce6icZ+gETakUuGXmH4brqEEjWeqG4Idpt/woit8e5SGoO7GOFbm31CtBtInNrtGWR3rVriGnzs+UazOlL0Y5lLRQo7VV5CJN3fdqtw34p2lZ5iXacN7iXHY6SjxJH1xI315j/el4xGmIljHbGcptrV67RXo7QWLR9hh3H0djXGHy6zqCK3Dgkf5vIgh5zBbM8s2bIrEu8saXt7S0/ztoxaAjw3P4z3cLhgXdaQ/1DgXGiHettEFoFOGT/h5e6qo0ejoepVdtpvBj6WcKFYtrgE8dPS3dFWm+x5PZqsQsUwEYi4GeiPXepR7LkYMZRaSrltMs0fdkPztq2xPLY910RCwSI5JBjYAtxi+8a/LBmgt3lPSyLuk8TfUvE7fgobeihU72O06Grs6KbMe413K9d+gWo3xk3gGtyO78kUj3Fhh/PW/h+Rvl8fyJF7h76j6+WY4LGddP5uLTXs/d6T/nUZeA3orwAYG5beSRiBuNHjPhmVp83KIYkWQiwHOG97PmBRnnl9RI6SuQ8mmYK3EW/2M6TZj6PJOlhrPcwP9TU5W4kkuG9deXUploVhNQyAGHPe0rltmlXZ+NsPrWrA+ipd66gqciqjcd5R5eCSc02ls1o3ugw3O702uNefSZxUrQoctTvM2K4ZZJ2Uo3tMTDlti541QIWkYuY8kBs/afObE4pp9HsuD5FOCn/upauow6ZSCVUiaMinzGIcXLwEO/WozCePWhmVxPyAPu2x367ENno1Y3Xf0i6QepacdBjTDvXnD0No74OxR9V356tI/GDxrUzQeRhCrejza4xFbWMl160GwyxOGvnWZr1AN/mx31u9EONaG193isBt45th2T1WftPB9w4gQ3W85CoUbHKF7h5G+323TUxtTXzgXaVZ4VQg017zP0HP7nld1nUhTeIYQKdJRP2MtGMUIeWSaj800wcD2VPcJ5LM1SJOO7drUicn4J1g2KJBfwlwwAAAAAElFTkSuQmCC">
       <div class="tt"><h1 id="tokoNama">CRM Follow Up</h1><small id="tgl"></small></div></div>
     <div class="hacts">
-      <div class="lang" role="group" aria-label="Bahasa / Language">
-        <button id="lgId" onclick="setLang('id')" aria-pressed="true" title="Bahasa Indonesia">ID</button>
-        <button id="lgEn" onclick="setLang('en')" aria-pressed="false" title="English">EN</button>
-      </div>
+      <button class="hbtn bellbtn" id="btnNotif" onclick="openNotif()" title="Pemberitahuan" aria-label="Pemberitahuan"><svg class="ic" width="18" height="18"><use href="#i-bell"/></svg><i class="ndot" id="ndotBtn"></i></button>
       <div class="menuwrap">
         <button class="hbtn" id="btnMenu" onclick="toggleMenu(event)" title="Menu" aria-haspopup="true" aria-expanded="false"><svg class="ic" width="18" height="18"><use href="#i-more"/></svg></button>
-        <button class="hbtn bellbtn" id="btnNotif" onclick="openNotif()" title="Pemberitahuan" aria-label="Pemberitahuan"><svg class="ic" width="18" height="18"><use href="#i-bell"/></svg><i class="ndot" id="ndotBtn"></i></button>
         <div class="hmenu" id="hMenu" role="menu">
+          <div class="mechip"><button type="button" class="mav" id="meAv" onclick="pickFoto()" title="Ganti foto profil" aria-label="Ganti foto profil"><span id="meAvT"></span><i class="cam"><svg class="ic" width="11" height="11"><use href="#i-camera"/></svg></i></button><div style="min-width:0"><b id="meName" translate="no"></b><small id="meRole"></small><a id="fotoDel" class="fdel" role="button" tabindex="0" onclick="hapusFoto()" style="display:none">Hapus foto</a></div><input type="file" id="fotoIn" accept="image/*" hidden onchange="fotoPicked(this)"></div>
           <div class="themerow"><span>Tema</span><div class="seg tseg"><button data-th="system" onclick="setTheme('system')">Sistem</button><button data-th="dark" onclick="setTheme('dark')">Gelap</button><button data-th="light" onclick="setTheme('light')">Terang</button></div></div>
-          <div class="mechip"><span class="mav" id="meAv"></span><div style="min-width:0"><b id="meName" translate="no"></b><small id="meRole"></small></div></div>
+          <div class="themerow"><span>Bahasa</span><div class="seg tseg" style="grid-template-columns:repeat(2,1fr)"><button id="lgId" onclick="setLang('id')" aria-pressed="true">Indonesia</button><button id="lgEn" onclick="setLang('en')" aria-pressed="false">English</button></div></div>
           <button role="menuitem" onclick="menuRefresh()"><svg class="ic" width="18" height="18"><use href="#i-refresh"/></svg><span>Muat Ulang</span></button>
           <div class="hsep"></div>
           <button role="menuitem" id="btnAdmin" class="admin-only" onclick="closeMenu();show('admin')"><svg class="ic" width="18" height="18"><use href="#i-gear"/></svg><span>Pengaturan</span></button>
           <button role="menuitem" onclick="openPw()"><svg class="ic" width="18" height="18"><use href="#i-lock"/></svg><span>Ubah Kata Sandi</span></button>
-          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.12.07-bw</div>
+          <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button><div style="text-align:center;font-size:10px;color:#94a3b8;padding:6px 0 2px">v2026.12.09-by</div>
         </div>
       </div>
     </div>
@@ -1531,7 +1529,14 @@ const EN = {
  "Nilai Transaksi per Bulan": "Deal Value per Month",
  "Bulan berjalan dihitung langsung; angka bertambah seiring follow up dan closing.": "The current month is calculated live; figures grow with follow-ups and deals.",
  "Bulan berjalan dihitung langsung; angka bertambah seiring follow up dan deal.": "The current month is calculated live; figures grow with follow-ups and deals.",
- "Bulan berjalan dihitung langsung; angka bertambah seiring follow up dan transaksi.": "The current month is calculated live; figures grow with follow-ups and deals."
+ "Bulan berjalan dihitung langsung; angka bertambah seiring follow up dan transaksi.": "The current month is calculated live; figures grow with follow-ups and deals.",
+ "Bahasa": "Language",
+ "Ganti foto profil": "Change profile photo",
+ "Hapus foto": "Remove photo",
+ "Foto profil disimpan": "Profile photo saved",
+ "Foto profil dihapus": "Profile photo removed",
+ "Foto tidak dapat dibaca. Pilih gambar lain.": "The photo could not be read. Choose another image.",
+ "Foto terlalu besar. Pilih foto lain.": "The photo is too large. Choose another one."
 };
 const STEN = {Baru: 'New', Dihubungi: 'Contacted', Tertarik: 'Interested', Negosiasi: 'Negotiation', Closing: 'Deal\u200b', Batal: 'Cancelled'};
 const stL = s => LANG === 'en' ? (STEN[s] || DL(s)) : DL(s);           // label status untuk tampilan (nilai asli tetap Indonesia)
@@ -1792,7 +1797,7 @@ function show(t) {
 let BOOTED = false;
 function enterApp() {
   $('loginOv').classList.remove('show'); document.body.classList.remove('lg-open');
-  BOOTOK = false; applyRole();
+  BOOTOK = false; applyRole(); try { loadFoto(); } catch (e) {}
   let shown = false;
   runC('getInitData', [], d => { INIT = d; BOOTOK = true; fillSelects(); if (!shown) { shown = true; show('dash'); } });
 }
@@ -3444,6 +3449,39 @@ function lgSubmit() {
   const fail = e => { $('lgBtn').disabled = false; lgErr((e && e.message) || String(e || 'Gagal masuk')); try { $('lgPw').value = ''; $('lgPw').focus(); } catch (x) {} lgPaint(); if (reg) lgLoad(0); };
   reg ? run('register', [user, pw], done, fail) : run('login', [LG.role, user, pw], done, fail);
 }
+let FOTO = '';
+const FOTO_K = () => 'crmFoto_' + (AUTH.name || AUTH.role || '');
+function paintFoto() {
+  const a = $('meAv'); if (!a) return;
+  a.style.backgroundImage = FOTO ? 'url(' + FOTO + ')' : '';
+  $('meAvT').textContent = FOTO ? '' : (AUTH.name || '?').trim().charAt(0).toUpperCase();
+  $('fotoDel').style.display = FOTO ? '' : 'none';
+}
+function loadFoto() {
+  try { FOTO = localStorage.getItem(FOTO_K()) || ''; } catch (e) { FOTO = ''; }
+  paintFoto();
+  run('getFotoProfil', [], d => { FOTO = (d && d.foto) || ''; try { localStorage.setItem(FOTO_K(), FOTO); } catch (e) {} paintFoto(); }, () => {}, true);
+}
+function pickFoto() { const i = $('fotoIn'); i.value = ''; i.click(); }
+function saveFoto(data, msg) {
+  run('setFotoProfil', [data], d => { FOTO = (d && d.foto) || ''; try { localStorage.setItem(FOTO_K(), FOTO); } catch (e) {} paintFoto(); toast(msg, 'ok'); });
+}
+function fotoPicked(inp) {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  const url = URL.createObjectURL(f), im = new Image();
+  im.onerror = () => { URL.revokeObjectURL(url); toast('Foto tidak dapat dibaca. Pilih gambar lain.', 'bad'); };
+  im.onload = () => {
+    URL.revokeObjectURL(url);
+    const S = 96, c = document.createElement('canvas'); c.width = c.height = S;
+    const m = Math.min(im.width, im.height), sx = (im.width - m) / 2, sy = (im.height - m) / 2;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, S, S); x.drawImage(im, sx, sy, m, m, 0, 0, S, S);
+    let q = 0.75, d = c.toDataURL('image/jpeg', q);
+    while (d.length > 8000 && q > 0.3) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
+    saveFoto(d, 'Foto profil disimpan');
+  };
+  im.src = url;
+}
+function hapusFoto() { saveFoto('', 'Foto profil dihapus'); }
 function doLogout() { closeMenu(); setAuth(null); goLogin(); toast('Anda sudah keluar', 'ok'); }
 function applyRole() {
   const sales = AUTH.role === 'sales', open = sales && typeof INIT !== 'undefined' && !!(INIT && INIT.openAccess);
@@ -3452,7 +3490,7 @@ function applyRole() {
   if (!AUTH.token) return;
   $('meName').textContent = AUTH.role === 'admin' ? 'admin' : AUTH.name;
   $('meRole').textContent = tx(sales ? 'Sales' : 'Admin / Store Leader');
-  $('meAv').textContent = (AUTH.name || '?').trim().charAt(0).toUpperCase();
+  paintFoto();
   const f = $('fSales');
   if (sales && !open) { if (![...f.options].some(o => o.value === AUTH.name)) f.insertAdjacentHTML('beforeend', `<option value="${esc(AUTH.name)}">${esc(AUTH.name)}</option>`); f.value = AUTH.name; f.disabled = true; }
   else f.disabled = false;
