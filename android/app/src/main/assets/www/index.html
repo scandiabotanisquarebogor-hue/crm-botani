@@ -454,6 +454,43 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
 .sheet{background:#fff;width:100%;max-width:580px;border-radius:26px 26px 0 0;padding:8px 18px 20px;max-height:93vh;overflow:auto;animation:sl .28s ease}
 @keyframes sl{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
 @media(min-width:640px){.modal{align-items:center}.sheet{border-radius:26px}}
+
+/* PICKER (daftar pilihan buatan sendiri, pengganti menu bawaan browser) */
+#pkModal{z-index:400}
+#pkModal .sheet{padding:6px 0 calc(10px + env(safe-area-inset-bottom));max-height:78vh;display:flex;flex-direction:column;overflow:hidden}
+#pkModal .pk-h{padding:8px 20px 10px;font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#pkModal .pk-x{border:0;background:var(--soft);color:var(--accent3);width:32px;height:32px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+#pkModal .pk-q{margin:0 16px 8px;width:calc(100% - 32px);height:42px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;font-size:14px}
+#pkModal .pk-l{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 8px}
+#pkModal .pk-i{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:none;color:var(--text);font:inherit;font-size:14.5px;font-weight:600;text-align:left;padding:13px 12px;border-radius:12px;cursor:pointer}
+#pkModal .pk-i+.pk-i{border-top:1px solid var(--line);border-radius:0}
+#pkModal .pk-i:active{background:var(--soft)}
+#pkModal .pk-i.on{background:var(--soft);color:var(--accent3);border-radius:12px}
+#pkModal .pk-i[disabled]{opacity:.4;cursor:default}
+#pkModal .pk-r{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);position:relative}
+#pkModal .pk-i.on .pk-r{border-color:var(--accent2)}
+#pkModal .pk-i.on .pk-r:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent2)}
+#pkModal .pk-e{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+
+/* DATE PICKER (kalender buatan sendiri, pengganti pemilih tanggal bawaan browser) */
+#dpModal{z-index:410}
+#dpModal .sheet{padding:6px 14px calc(12px + env(safe-area-inset-bottom));max-width:380px}
+#dpModal .pk-h{padding:8px 6px 6px;font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#dpModal .pk-x{border:0;background:var(--soft);color:var(--accent3);width:32px;height:32px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+#dpModal .dp-n{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 0 8px}
+#dpModal .dp-n b{flex:1;text-align:center;font-size:15px;font-weight:800;text-transform:capitalize}
+#dpModal .dp-b{border:0;background:var(--soft);color:var(--accent3);min-width:38px;height:38px;border-radius:12px;font-size:18px;font-weight:800;line-height:1;cursor:pointer;font-family:inherit}
+#dpModal .dp-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+#dpModal .dp-w{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:6px 0}
+#dpModal .dp-d{border:0;background:none;color:var(--text);font:inherit;font-size:14px;font-weight:600;height:42px;border-radius:12px;cursor:pointer}
+#dpModal .dp-d:active{background:var(--soft)}
+#dpModal .dp-d.t{box-shadow:inset 0 0 0 1.5px var(--accent2)}
+#dpModal .dp-d.on{background:var(--accent2);color:#fff}
+#dpModal .dp-d[disabled]{opacity:.3;cursor:default}
+#dpModal .dp-f{display:flex;gap:8px;margin-top:10px}
+#dpModal .dp-f button{flex:1;height:42px;border:0;border-radius:12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;background:var(--soft);color:var(--accent3)}
+#dpModal .dp-f button.x{background:var(--bg);color:var(--muted)}
+#dpModal .dp-f button[disabled]{opacity:.4;cursor:default}
 .grab{width:42px;height:5px;background:#cbd5e1;border-radius:9px;margin:6px auto 12px}
 .sheet h2{margin:0;font-size:18px;font-weight:800}.sub{margin:2px 0 0;color:var(--muted);font-size:12.5px}
 .wabox{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:18px;padding:13px;margin-top:14px}
@@ -538,7 +575,7 @@ input[type=password]::-ms-reveal,input[type=password]::-ms-clear{display:none}
           <div class="prefrow"><span>Bahasa</span><div class="seg tseg lseg"><button id="lgId" onclick="setLang('id')" aria-pressed="true">Indonesia</button><button id="lgEn" onclick="setLang('en')" aria-pressed="false">English</button></div></div>
           <div class="hsep"></div>
           <button role="menuitem" onclick="doLogout()" style="color:var(--bad)"><svg class="ic" width="18" height="18"><use href="#i-logout"/></svg><span>Keluar</span></button>
-          <div class="hver"><span>v2026.12.27-cc</span><button type="button" class="hrf" onclick="menuRefresh()" title="Muat Ulang" aria-label="Muat Ulang"><svg class="ic" width="15" height="15"><use href="#i-refresh"/></svg></button></div>
+          <div class="hver"><span>v2026.12.30-ce</span><button type="button" class="hrf" onclick="menuRefresh()" title="Muat Ulang" aria-label="Muat Ulang"><svg class="ic" width="15" height="15"><use href="#i-refresh"/></svg></button></div>
         </div>
       </div>
     </div>
@@ -1787,6 +1824,148 @@ function paintSel(id) {
 function paintAllSel() { ['mChannel', 'mStatus', 'fStatus', 'fSales', 'pSales', 'fSumber', 'selSales', 'selBulan', 'psKat'].forEach(paintSel); }
 document.addEventListener('change', e => { if (e.target && e.target.tagName === 'SELECT') paintSel(e.target.id); });
 
+/* ===== DATE PICKER: ganti pemilih tanggal bawaan browser (input type=date) dengan kalender buatan sendiri =====
+   Nilai tetap lewat <input> aslinya (value yyyy-mm-dd + event input/change). Opt-out: data-native */
+(function () {
+  let cur = null, vy = 0, vm = 0;
+  const T = s => { try { return typeof tx === 'function' ? tx(s) : s; } catch (e) { return s; } };
+  const p2 = n => (n < 10 ? '0' : '') + n;
+  const iso = (y, m, d) => y + '-' + p2(m + 1) + '-' + p2(d);
+  const parse = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? { y: +m[1], m: +m[2] - 1, d: +m[3] } : null; };
+  const lang = () => { try { return LANG === 'en' ? 'en' : 'id'; } catch (e) { return 'id'; } };
+  const WD = { id: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'], en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] };
+  const MN = { id: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'], en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+  const todayISO = () => { const n = new Date(); return iso(n.getFullYear(), n.getMonth(), n.getDate()); };
+  function modal() {
+    let m = document.getElementById('dpModal');
+    if (!m) {
+      m = document.createElement('div'); m.className = 'modal'; m.id = 'dpModal';
+      m.setAttribute('onclick', 'if(event.target===this)dpClose()');
+      m.innerHTML = '<div class="sheet"><div class="pk-h"><span id="dpT"></span><button type="button" class="pk-x" aria-label="Tutup" onclick="dpClose()">&times;</button></div><div class="dp-n"><button type="button" class="dp-b" data-n="-12" aria-label="-1">&laquo;</button><button type="button" class="dp-b" data-n="-1" aria-label="-1">&lsaquo;</button><b id="dpM"></b><button type="button" class="dp-b" data-n="1" aria-label="+1">&rsaquo;</button><button type="button" class="dp-b" data-n="12" aria-label="+1">&raquo;</button></div><div class="dp-g" id="dpG"></div><div class="dp-f"><button type="button" id="dpClr" data-a="clr"></button><button type="button" id="dpNow" data-a="now"></button></div></div>';
+    }
+    document.body.appendChild(m);
+    return m;
+  }
+  function title(el) {
+    let t = el.getAttribute('aria-label') || '';
+    if (!t) { const p = el.parentElement; const lb = p && p.querySelector('label'); if (lb) t = lb.textContent; }
+    t = String(t || '').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+    return t || T('Pilih tanggal');
+  }
+  function draw() {
+    if (!cur) return;
+    const L = lang(), sel = parse(cur.value), mn = cur.min || '', mx = cur.max || '', td = todayISO();
+    $('dpM').textContent = MN[L][vm] + ' ' + vy;
+    const first = (new Date(vy, vm, 1).getDay() + 6) % 7, days = new Date(vy, vm + 1, 0).getDate();
+    let h = WD[L].map(w => '<div class="dp-w">' + w + '</div>').join('');
+    for (let i = 0; i < first; i++) h += '<div></div>';
+    for (let d = 1; d <= days; d++) {
+      const s = iso(vy, vm, d), off = (mn && s < mn) || (mx && s > mx);
+      h += '<button type="button" class="dp-d' + (sel && sel.y === vy && sel.m === vm && sel.d === d ? ' on' : '') + (s === td ? ' t' : '') + '" data-v="' + s + '"' + (off ? ' disabled' : '') + '>' + d + '</button>';
+    }
+    $('dpG').innerHTML = h;
+    $('dpClr').textContent = T('Hapus'); $('dpClr').style.display = cur.value ? '' : 'none';
+    $('dpNow').textContent = T('Hari ini'); $('dpNow').disabled = !!((mn && td < mn) || (mx && td > mx));
+  }
+  window.dpOpen = function (el) {
+    if (!el || el.disabled || el.readOnly || el.hasAttribute('data-native')) return false;
+    cur = el; const m = modal(), s = parse(el.value) || parse(todayISO());
+    vy = s.y; vm = s.m; $('dpT').textContent = title(el); draw(); m.classList.add('show');
+    return true;
+  };
+  window.dpClose = function () { const m = document.getElementById('dpModal'); if (m) m.classList.remove('show'); cur = null; };
+  function setV(v) {
+    const el = cur; dpClose(); el.value = v;
+    el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  document.addEventListener('click', e => {
+    const t = e.target, q = t.closest ? t.closest.bind(t) : null; if (!q) return;
+    if (q('#dpModal') && cur) {
+      const b = q('button'); if (!b) return;
+      if (b.hasAttribute('data-n')) { const k = vy * 12 + vm + (+b.getAttribute('data-n')); vy = Math.floor(k / 12); vm = k % 12; draw(); }
+      else if (b.hasAttribute('data-v') && !b.disabled) setV(b.getAttribute('data-v'));
+      else if (b.getAttribute('data-a') === 'now' && !b.disabled) setV(todayISO());
+      else if (b.getAttribute('data-a') === 'clr') setV('');
+      return;
+    }
+    const inp = q('input[type=date]');
+    if (inp && window.dpOpen(inp)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  document.addEventListener('mousedown', e => {
+    const inp = e.target.closest && e.target.closest('input[type=date]');
+    if (inp && !inp.disabled && !inp.readOnly && !inp.hasAttribute('data-native')) e.preventDefault();
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && cur) { dpClose(); return; }
+    const a = document.activeElement;
+    if (a && a.tagName === 'INPUT' && a.type === 'date' && (e.key === 'Enter' || e.key === ' ') && window.dpOpen(a)) e.preventDefault();
+  }, true);
+})();
+
+/* ===== PICKER: ganti menu <select> bawaan browser dengan daftar buatan sendiri =====
+   Nilai tetap lewat <select> aslinya (value + event change), jadi seluruh kode lama tetap bekerja. Opt-out: data-native */
+(function () {
+  let cur = null;
+  const T = s => { try { return typeof tx === 'function' ? tx(s) : s; } catch (e) { return s; } };
+  function modal() {
+    let m = document.getElementById('pkModal');
+    if (!m) {
+      m = document.createElement('div'); m.className = 'modal'; m.id = 'pkModal';
+      m.setAttribute('onclick', 'if(event.target===this)pkClose()');
+      m.innerHTML = '<div class="sheet" role="listbox"><div class="pk-h"><span id="pkT"></span><button type="button" class="pk-x" aria-label="Tutup" onclick="pkClose()">&times;</button></div><input class="pk-q" id="pkQ" type="search" autocomplete="off" style="display:none"><div class="pk-l" id="pkL"></div></div>';
+      m.querySelector('#pkQ').addEventListener('input', () => draw());
+    }
+    document.body.appendChild(m);   // selalu paling akhir di DOM, supaya tombol Kembali menutup yang ini dulu
+    return m;
+  }
+  function title(sel) {
+    let t = sel.getAttribute('aria-label') || '';
+    if (!t) { const p = sel.parentElement; const lb = p && p.querySelector('label'); if (lb) t = lb.textContent; }
+    t = String(t || '').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+    return t || T('Pilih');
+  }
+  function draw() {
+    if (!cur) return;
+    const q = ($('pkQ').value || '').trim().toLowerCase(), sel = cur, L = $('pkL'); let h = '', n = 0;
+    [...sel.options].forEach((o, i) => {
+      const txt = o.textContent.trim();
+      if (q && txt.toLowerCase().indexOf(q) < 0) return;
+      n++;
+      h += '<button type="button" class="pk-i' + (i === sel.selectedIndex ? ' on' : '') + '" data-i="' + i + '"' + (o.disabled ? ' disabled' : '') + '><span>' + (txt || '&nbsp;').replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span><i class="pk-r"></i></button>';
+    });
+    L.innerHTML = n ? h : '<div class="pk-e">' + T('Tidak ada hasil') + '</div>';
+  }
+  window.pkOpen = function (sel) {
+    if (!sel || sel.disabled || sel.multiple || sel.size > 1 || sel.hasAttribute('data-native')) return false;
+    cur = sel; const m = modal();
+    $('pkT').textContent = title(sel);
+    const q = $('pkQ'); q.value = ''; q.placeholder = T('Cari…'); q.style.display = sel.options.length > 10 ? '' : 'none';
+    draw(); m.classList.add('show');
+    const on = m.querySelector('.pk-i.on'); if (on) { try { on.scrollIntoView({ block: 'center' }); } catch (e) {} }
+    return true;
+  };
+  window.pkClose = function () { const m = document.getElementById('pkModal'); if (m) m.classList.remove('show'); cur = null; };
+  document.addEventListener('click', e => {
+    const it = e.target.closest && e.target.closest('#pkModal .pk-i');
+    if (it && cur && !it.disabled) {
+      const sel = cur; sel.selectedIndex = +it.getAttribute('data-i'); pkClose();
+      sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true }));
+      return;
+    }
+    const s = e.target.closest && e.target.closest('select');
+    if (s && !s.closest('#pkModal') && window.pkOpen(s)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  document.addEventListener('mousedown', e => {   // cegah menu bawaan terbuka (desktop & Android)
+    const s = e.target.closest && e.target.closest('select');
+    if (s && !s.disabled && !s.multiple && !(s.size > 1) && !s.hasAttribute('data-native')) e.preventDefault();
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && cur) { pkClose(); return; }
+    const s = document.activeElement;
+    if (s && s.tagName === 'SELECT' && (e.key === 'Enter' || e.key === ' ') && window.pkOpen(s)) e.preventDefault();
+  }, true);
+})();
+
 function show(t) {
   if (t === 'admin' && AUTH.role !== 'admin') t = 'dash';
   paintAllSel();
@@ -2206,7 +2385,7 @@ function openBatal(keep) {
 function closeBatal() { $('baModal').classList.remove('show'); }
 function goBatal(k, sales) {
   closeBatal(); statusFilter = 'Batal'; alF = k; alKeep = true; $('q').value = '';
-  if (AUTH.role !== 'sales') { const sel = $('selSales'); sel.value = sales || ''; if (sales && sel.value !== sales) sel.value = ''; }
+  if (AUTH.role !== 'sales') { const sel = $('selSales'); sel.value = sales || 'ALL'; if (sel.selectedIndex < 0) sel.value = 'ALL'; paintSel('selSales'); }
   show('cust'); renderChips(); renderCust();
 }
 function openNotif() { closeMenu(); $('ntModal').classList.add('show'); }
@@ -2305,7 +2484,7 @@ function drawCharts(r) {
 function goSales(i) { $('selSales').value = INIT.sales[i].nama; show('cust'); }
 
 /* ============ LIST CUSTOMER ============ */
-function loadCust() { runC('getCustomers', [$('selSales').value || 'ALL'], d => { CUST = d; alKeep = false; renderChips(); renderCust(); }); }
+function loadCust() { if ($('selSales').selectedIndex < 0) { $('selSales').value = 'ALL'; paintSel('selSales'); } runC('getCustomers', [$('selSales').value || 'ALL'], d => { CUST = d; alKeep = false; renderChips(); renderCust(); }); }
 function renderChips() {
   const cnt = {ALL: CUST.length}; INIT.statuses.forEach(s => cnt[s] = CUST.filter(c => c.status === s).length);
   $('chips').innerHTML = ['ALL'].concat(INIT.statuses).map(s =>
